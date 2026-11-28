@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>one grain — Brand Identity &amp; Motion</title>
+  <meta name="description" content="One Grain is an independent brand identity and logo motion studio working with companies worldwide." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Minimal Fixed Header -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand-logo" id="headerLogo" aria-label="one grain"></a>
+      <nav class="topbar-nav" aria-label="Navigation">
+        <a href="#work">Brand Identity</a>
+        <a href="#motion">Logo Motion</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Editorial Opening (#92ff5f + Caesura) -->
+    <section class="intro">
+      <div class="intro-inner">
+        <div class="intro-main">
+          <p class="intro-eyebrow">onegrain.net · Global Brand Studio</p>
+          <h1 class="intro-headline">
+            We make brands,<br />
+            We animate your logo
+          </h1>
+          <p class="intro-copy">
+            Independent identity, logo motion, and visual systems crafted directly with ambitious companies around the world.
+          </p>
+        </div>
+
+        <div class="intro-bottom">
+          <a href="#work" class="scroll-cue">
+            <span class="scroll-cue-line" aria-hidden="true"></span>
+            <span>Scroll to explore the exhibition</span>
+          </a>
+
+          <div class="intro-channels">
+            <a data-channel="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+            <a data-channel="telegram" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+            <a data-channel="email">Email ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: Brand Identity Stacking Cards -->
+    <section class="work-section" id="work" aria-label="Brand identity projects">
+      <div class="work-header">
+        <p class="work-header-index">01</p>
+        <p class="work-header-col">Brand Identity</p>
+        <p class="work-header-col">This makes brands memorable</p>
+      </div>
+
+      <div class="stack-track" id="workTrack">
+        <div class="stack-sticky" id="workSticky">
+          <div class="stack-deck" id="workDeck">
+            <!-- Populated dynamically from projects.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Logo Motion Stacking Cards -->
+    <section class="work-section work-section-motion" id="motion" aria-label="Logo motion projects">
+      <div class="work-header">
+        <p class="work-header-index">02</p>
+        <p class="work-header-col">Logo Motion</p>
+        <p class="work-header-col">Marks brought to life</p>
+      </div>
+
+      <div class="stack-track" id="motionTrack">
+        <div class="stack-sticky" id="motionSticky">
+          <div class="stack-deck" id="motionDeck">
+            <!-- Populated dynamically from projects.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-Bleed Lime Footer (Wise.design/brand style) -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-inner">
+      <a href="#top" class="footer-wordmark" id="footerLogo" aria-label="one grain — back to top"></a>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          ©2026<br />
+          onegrain.net
+        </p>
+
+        <div class="footer-links-wrap">
+          <div class="footer-link-col">
+            <a href="#work">Brand Identity</a>
+            <a href="#motion">Logo Motion</a>
+          </div>
+          <div class="footer-link-col">
+            <a data-channel="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a data-channel="telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a data-channel="email" id="footerEmailLink">Email</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="guideline-modal" id="guidelineModal" role="dialog" aria-modal="true" aria-labelledby="guidelineTitle" hidden></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

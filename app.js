@@ -1,0 +1,452 @@
+import { STUDIO_CONFIG } from "./config.js";
+import { PROJECTS, MOTION_PROJECTS } from "./projects.js";
+
+function escapeHtml(str = "") {
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function isVideo(src = "") {
+  return /\.(mp4|webm|mov)(\?.*)?$/i.test(src);
+}
+
+/* ================================
+   1. Load Extracted Vector Logos
+   ================================ */
+async function hydrateBrandSVGs() {
+  try {
+    const fullRes = await fetch("./assets/logo-full.svg");
+    const fullSvg = await fullRes.text();
+
+    const headerLogo = document.getElementById("headerLogo");
+    const footerLogo = document.getElementById("footerLogo");
+
+    if (headerLogo) headerLogo.innerHTML = fullSvg;
+    if (footerLogo) footerLogo.innerHTML = fullSvg;
+  } catch (err) {
+    console.warn("Could not load brand SVGs:", err);
+  }
+}
+
+/* ================================
+   2. Wire Global Contact Links
+   ================================ */
+function hydrateContacts() {
+  const { whatsappNumber, whatsappPrefill, telegramUsername, email, emailSubject } = STUDIO_CONFIG.contact;
+  const urls = {
+    whatsapp: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappPrefill)}`,
+    telegram: `https://t.me/${telegramUsername}`,
+    email: `mailto:${email}?subject=${encodeURIComponent(emailSubject)}`,
+  };
+
+  document.querySelectorAll("[data-channel]").forEach((el) => {
+    const ch = el.getAttribute("data-channel");
+    if (urls[ch]) el.setAttribute("href", urls[ch]);
+  });
+
+  const footerEmailLink = document.getElementById("footerEmailLink");
+  if (footerEmailLink) {
+    footerEmailLink.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+        showToast(`Copied ${email}`);
+      } catch {
+        // Fallback to mailto link naturally
+      }
+    });
+  }
+}
+
+let toastTimer;
+function showToast(msg) {
+  const toast = document.getElementById("toast");
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+}
+
+/* ================================
+   3. Brand Guideline Modal
+   ================================ */
+const guidelineModal = document.getElementById("guidelineModal");
+
+function closeGuideline(updateHash = true) {
+  if (!guidelineModal || guidelineModal.hidden) return;
+  guidelineModal.hidden = true;
+  document.body.style.overflow = "";
+  if (updateHash && window.location.hash.startsWith("#guideline/")) {
+    history.replaceState(null, "", "#work");
+  }
+}
+
+function openGuideline(projectId, updateHash = true) {
+  const idx = PROJECTS.findIndex((p) => p.id === projectId);
+  if (idx === -1 || !guidelineModal) return;
+
+  const p = PROJECTS[idx];
+  const g = p.guideline || {};
+  const prev = PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length];
+  const next = PROJECTS[(idx + 1) % PROJECTS.length];
+
+  const swatchesHtml = (g.colors || [])
+    .map(
+      (c) => `
+      <button type="button" class="guideline-swatch" data-copy-hex="${escapeHtml(c.hex)}" title="Copy ${escapeHtml(c.hex)}">
+        <span class="swatch-chip" style="background:${escapeHtml(c.hex)}"></span>
+        <span class="swatch-name">${escapeHtml(c.name)}</span>
+        <span class="swatch-hex">${escapeHtml(c.hex)}</span>
+      </button>
+    `
+    )
+    .join("");
+
+  const appsHtml = (g.applications || [])
+    .map((app) => `<span class="guideline-tag">${escapeHtml(app)}</span>`)
+    .join("");
+
+  guidelineModal.innerHTML = `
+    <div class="guideline-sheet">
+      <div class="guideline-topbar">
+        <span class="guideline-topbar-meta">Brand Guideline · ${String(idx + 1).padStart(2, "0")} / ${String(PROJECTS.length).padStart(2, "0")}</span>
+        <div class="guideline-topbar-actions">
+          <button type="button" class="guideline-nav-btn" data-open-guideline="${escapeHtml(prev.id)}">← Prev</button>
+          <button type="button" class="guideline-nav-btn" data-open-guideline="${escapeHtml(next.id)}">Next →</button>
+          <button type="button" class="guideline-close-btn" id="closeGuidelineBtn" aria-label="Close guideline">Close ✕</button>
+        </div>
+      </div>
+
+      <div class="guideline-body">
+        <div class="guideline-preview">
+          <img src="${escapeHtml(p.media)}" alt="${escapeHtml(p.client)} brand guideline visual" />
+        </div>
+
+        <div class="guideline-content">
+          <div>
+            <p class="guideline-topbar-meta">${escapeHtml(p.scope)} · ${escapeHtml(p.year)}</p>
+            <h2 class="guideline-title" id="guidelineTitle">${escapeHtml(p.client)}</h2>
+          </div>
+
+          <p class="guideline-summary">${escapeHtml(g.summary || p.description)}</p>
+
+          ${g.clearSpace ? `
+            <div class="guideline-block">
+              <p class="guideline-block-label">Clear Space &amp; Minimum Size</p>
+              <p class="guideline-block-text">${escapeHtml(g.clearSpace)}</p>
+            </div>
+          ` : ""}
+
+          ${swatchesHtml ? `
+            <div class="guideline-block">
+              <p class="guideline-block-label">Color Palette (Click to Copy)</p>
+              <div class="guideline-swatches">${swatchesHtml}</div>
+            </div>
+          ` : ""}
+
+          ${g.typography ? `
+            <div class="guideline-block">
+              <p class="guideline-block-label">Typography</p>
+              <p class="guideline-block-text">${escapeHtml(g.typography)}</p>
+            </div>
+          ` : ""}
+
+          ${appsHtml ? `
+            <div class="guideline-block">
+              <p class="guideline-block-label">Brand Applications</p>
+              <div class="guideline-tags">${appsHtml}</div>
+            </div>
+          ` : ""}
+
+          ${g.pdfUrl ? `
+            <a class="guideline-pdf-link" href="${escapeHtml(g.pdfUrl)}" target="_blank" rel="noopener noreferrer">
+              Open Full Brand Book PDF ↗
+            </a>
+          ` : ""}
+        </div>
+      </div>
+    </div>
+  `;
+
+  guidelineModal.hidden = false;
+  document.body.style.overflow = "hidden";
+
+  if (updateHash) {
+    history.replaceState(null, "", `#guideline/${p.id}`);
+  }
+
+  guidelineModal.querySelector("#closeGuidelineBtn")?.addEventListener("click", () => closeGuideline());
+
+  guidelineModal.querySelectorAll("[data-open-guideline]").forEach((btn) => {
+    btn.addEventListener("click", () => openGuideline(btn.getAttribute("data-open-guideline")));
+  });
+
+  guidelineModal.querySelectorAll("[data-copy-hex]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const hex = btn.getAttribute("data-copy-hex");
+      try {
+        await navigator.clipboard.writeText(hex);
+        showToast(`Copied ${hex}`);
+      } catch {
+        showToast(hex);
+      }
+    });
+  });
+}
+
+function initGuidelineModal() {
+  if (!guidelineModal) return;
+
+  guidelineModal.addEventListener("click", (e) => {
+    if (e.target === guidelineModal) closeGuideline();
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeGuideline();
+  });
+
+  const syncFromHash = () => {
+    const m = window.location.hash.match(/^#guideline\/([a-z0-9-]+)$/i);
+    if (m) {
+      openGuideline(m[1], false);
+    } else if (!guidelineModal.hidden) {
+      closeGuideline(false);
+    }
+  };
+
+  window.addEventListener("hashchange", syncFromHash);
+  syncFromHash();
+}
+
+/* ================================
+   4. Build Stacking Card Sections
+   ================================ */
+function buildVisualContent(project) {
+  const src = project.media || "";
+  if (isVideo(src)) {
+    return `
+      <div class="video-wrap">
+        <video src="${escapeHtml(src)}" autoplay loop muted playsinline preload="auto"
+          aria-label="${escapeHtml(project.client)}"
+          ${project.hasAudio ? 'data-has-audio="true"' : ""}
+        ></video>
+        ${project.hasAudio ? `<button type="button" class="sound-btn" aria-label="Toggle sound" title="Click to toggle sound">
+          <span class="sound-icon sound-icon--muted" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+            </svg>
+          </span>
+          <span class="sound-icon sound-icon--on" aria-hidden="true" style="display:none">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            </svg>
+          </span>
+        </button>` : ""}
+      </div>
+    `;
+  }
+  return `<img src="${escapeHtml(src)}" alt="${escapeHtml(project.client)} — ${escapeHtml(project.title)}" loading="eager" decoding="async" />`;
+}
+
+function wireAudioButtons(deckEl) {
+  deckEl.querySelectorAll(".video-wrap video").forEach((video) => {
+    const syncFit = () => {
+      const box = video.closest(".stack-card-visual");
+      if (box && video.videoWidth > video.videoHeight) {
+        box.classList.add("stack-card-visual--landscape");
+      }
+      video.style.objectFit = "cover";
+    };
+    if (video.readyState >= 1) {
+      syncFit();
+    } else {
+      video.addEventListener("loadedmetadata", syncFit, { once: true });
+    }
+  });
+
+  deckEl.querySelectorAll(".sound-btn").forEach((btn) => {
+    const wrap = btn.closest(".video-wrap");
+    const video = wrap?.querySelector("video");
+    if (!video) return;
+
+    btn.addEventListener("click", () => {
+      const willUnmute = video.muted;
+
+      // Mute all other videos first so audio tracks don't overlap
+      if (willUnmute) {
+        document.querySelectorAll(".video-wrap video").forEach((other) => {
+          if (other !== video && !other.muted) {
+            other.muted = true;
+            const otherBtn = other.closest(".video-wrap")?.querySelector(".sound-btn");
+            if (otherBtn) {
+              otherBtn.querySelector(".sound-icon--muted").style.display = "";
+              otherBtn.querySelector(".sound-icon--on").style.display = "none";
+              otherBtn.classList.remove("is-on");
+            }
+          }
+        });
+      }
+
+      video.muted = !willUnmute;
+      if (willUnmute && video.paused) video.play().catch(() => {});
+
+      btn.querySelector(".sound-icon--muted").style.display = video.muted ? "" : "none";
+      btn.querySelector(".sound-icon--on").style.display = video.muted ? "none" : "";
+      btn.classList.toggle("is-on", !video.muted);
+    });
+  });
+}
+
+function createStackSection({ trackId, stickyId, deckId, items }) {
+  const track = document.getElementById(trackId);
+  const stickyEl = document.getElementById(stickyId);
+  const deck = document.getElementById(deckId);
+  const count = items.length;
+  if (!track || !stickyEl || !deck || !count) return null;
+
+  const cardEls = items.map((project, idx) => {
+    const card = document.createElement("article");
+    card.className = "stack-card";
+    card.dataset.stackingCard = String(idx);
+    card.style.zIndex = String(idx + 1);
+    card.style.setProperty("--card-bg", project.bg || "#9FE870");
+    card.style.setProperty("--card-ink", project.ink || "#163300");
+
+    const guidelineControl = project.guidelineUrl
+      ? `<a class="guideline-link-btn" href="${escapeHtml(project.guidelineUrl)}" target="_blank" rel="noopener noreferrer"><span>Brand Guideline ↗</span></a>`
+      : project.guideline
+      ? `<button type="button" class="guideline-link-btn" data-guideline-id="${escapeHtml(project.id)}"><span>Brand Guideline ↗</span></button>`
+      : "";
+
+    card.innerHTML = `
+      <div class="stack-card-info">
+        <div class="stack-card-top">
+          <div class="stack-card-meta">
+            <span>${escapeHtml(project.scope)}</span>
+            <span>· ${escapeHtml(project.year)}</span>
+          </div>
+          <h3 class="stack-card-headline">${escapeHtml(project.client)}</h3>
+          <p class="stack-card-subtitle">${escapeHtml(project.title)}</p>
+        </div>
+
+        <div class="stack-card-details">
+          <p class="stack-card-desc">${escapeHtml(project.description)}</p>
+          ${guidelineControl}
+        </div>
+      </div>
+
+      <div class="stack-card-visual${project.landscape ? " stack-card-visual--landscape" : ""}">
+        ${buildVisualContent(project)}
+      </div>
+    `;
+
+    deck.appendChild(card);
+    return card;
+  });
+
+  deck.querySelectorAll("[data-guideline-id]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openGuideline(btn.getAttribute("data-guideline-id"));
+    });
+  });
+
+  wireAudioButtons(deck);
+
+  const CARD_GAP = 24;
+  let cardHeight = 560;
+  let travel = 1;
+
+  function measure() {
+    if (window.innerWidth <= 900) {
+      track.style.height = "auto";
+      cardEls.forEach((card) => {
+        card.style.transform = "";
+      });
+      return;
+    }
+
+    cardHeight = stickyEl.offsetHeight || 560;
+    const step = cardHeight + CARD_GAP;
+    travel = Math.max(1, (count - 1) * step);
+    track.style.height = `${cardHeight + travel}px`;
+  }
+
+  function update() {
+    if (window.innerWidth <= 900) return;
+
+    const rect = track.getBoundingClientRect();
+    const stickyTop = parseFloat(getComputedStyle(stickyEl).top) || 100;
+    const rawProgress = Math.min(1, Math.max(0, (stickyTop - rect.top) / travel));
+    const progressIndex = rawProgress * (count - 1);
+    const step = cardHeight + CARD_GAP;
+
+    for (let i = 0; i < count; i++) {
+      if (i === 0) {
+        cardEls[i].style.transform = "translate3d(0, 0, 0)";
+        continue;
+      }
+      const offset = Math.max(0, i - progressIndex) * step;
+      cardEls[i].style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
+    }
+  }
+
+  return { measure, update };
+}
+
+function initAllStackSections() {
+  const topbar = document.getElementById("topbar");
+  const sections = [
+    createStackSection({
+      trackId: "workTrack",
+      stickyId: "workSticky",
+      deckId: "workDeck",
+      items: PROJECTS,
+    }),
+    createStackSection({
+      trackId: "motionTrack",
+      stickyId: "motionSticky",
+      deckId: "motionDeck",
+      items: MOTION_PROJECTS,
+    }),
+  ].filter(Boolean);
+
+  function updateAll() {
+    topbar?.classList.toggle("is-scrolled", window.scrollY > 24);
+    sections.forEach((s) => s.update());
+  }
+
+  function measureAll() {
+    sections.forEach((s) => s.measure());
+    updateAll();
+  }
+
+  let ticking = false;
+  function requestUpdate() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(() => {
+        updateAll();
+        ticking = false;
+      });
+    }
+  }
+
+  measureAll();
+  window.addEventListener("scroll", requestUpdate, { passive: true });
+  window.addEventListener("resize", measureAll, { passive: true });
+}
+
+/* ================================
+   Init
+   ================================ */
+hydrateBrandSVGs();
+hydrateContacts();
+initGuidelineModal();
+initAllStackSections();

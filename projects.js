@@ -1,0 +1,248 @@
+/**
+ * One Grain — Brand Identity Projects & Logo Motion
+ *
+ * Brand Identity cards live in PROJECTS (with optional `guideline` object or `guidelineUrl`).
+ * Logo Motion cards live in MOTION_PROJECTS.
+ */
+export const PROJECTS = [
+  {
+    id: "cloud",
+    client: "Cloud",
+    title: "Playful character-led identity built for street recall.",
+    scope: "Brand Identity · Mascot & OOH",
+    year: "2026",
+    description:
+      "Friendly rounded wordmark paired with an approachable polar mascot and vibrant sky-blue visual language across urban touchpoints.",
+    media: "./assets/logos/logo-01.png",
+    bg: "#D9F3FC",
+    ink: "#063852",
+    guideline: {
+      summary:
+        "Cloud combines soft geometric letterforms with a subtle cloud motif inside the 'o', anchored by an expressive 3D polar bear mascot in knit winter cyan.",
+      clearSpace: "Minimum clear space equal to the cap-height of 'C' on all four sides. Minimum digital width: 96px.",
+      typography: "Primary display: Rounded Geometric Sans (Bold). Supporting UI copy: Inter Regular / Medium.",
+      applications: ["Bus Shelter OOH", "Mascot Key Visuals", "App Icon & Packaging", "Social Campaigns"],
+      colors: [
+        { name: "Sky Cyan", hex: "#0CA7D8" },
+        { name: "Ice Mist", hex: "#D9F3FC" },
+        { name: "Deep Arctic", hex: "#063852" },
+        { name: "Cloud White", hex: "#FFFFFF" },
+      ],
+    },
+  },
+  {
+    id: "nawand",
+    client: "ناوەند · Nawand",
+    title: "Kurdish typographic mark tailored for modern healthcare.",
+    scope: "Medical Identity · Calligraphy",
+    year: "2026",
+    description:
+      "Custom Kurdish calligraphic wordmark and soft organic medical cross engineered for crisp embroidery on uniforms, signage, and patient care.",
+    media: "./assets/logos/logo-02.png",
+    bg: "#FFF5F5",
+    ink: "#8C1219",
+    guideline: {
+      summary:
+        "At Nawand, our mission is to make high-quality healthcare and authentic pharmaceutical products accessible around the clock—uniting a bespoke Kurdish wordmark with a distinctive medical icon.",
+      clearSpace:
+        "SafeZone: 1/4 height of the logo (X) on all four sides. Available in Right-Aligned and Stacked Triangle lockups.",
+      typography:
+        "English: Noto Sans (Black, ExtraBold, Bold, Regular, Light). Kurdish & Arabic: SF Arabic Regular / Medium / Bold.",
+      applications: [
+        "Medical Scrubs & Uniforms",
+        "Pharmaceutical Packaging",
+        "Clinic Lightbox Signage",
+        "Co-Marketing & Social Media",
+      ],
+      colors: [
+        { name: "Nawand Red (179C)", hex: "#EA3424" },
+        { name: "Muted Red (1797C)", hex: "#D02C27" },
+        { name: "Dark Red (187C)", hex: "#9A1E16" },
+        { name: "White (000C)", hex: "#FFFFFF" },
+        { name: "Off White (2C)", hex: "#E3E4E5" },
+        { name: "Grey (7C)", hex: "#A4A6A9" },
+      ],
+      pdfUrl: "./assets/guidelines/nawand-guideline.pdf",
+    },
+  },
+  {
+    id: "al-najah",
+    client: "النجاح · Al-Najah",
+    title: "Continuous-line Arabic mark inspired by rest and comfort.",
+    scope: "Arabic Lettering · Hospitality",
+    year: "2026",
+    description:
+      "Bespoke monoline lettering seamlessly integrating a pillow silhouette with fluid Arabic typography for bedding and sleep interiors.",
+      media: "./assets/logos/logo-03.png",
+    bg: "#261F1A",
+    ink: "#F3ECE2",
+    guideline: {
+      summary:
+        "Al-Najah unites an architectural pillow outline directly with the strokes of Arabic calligraphy in a single continuous monoline weight.",
+      clearSpace: "Preserve generous breathing room (1.5x stroke height) around the outer pillow contour; avoid busy backgrounds without a soft dim overlay.",
+      typography: "Custom Monoline Arabic Calligraphy paired with clean sans-serif sub-labels in warm linen or charcoal.",
+      applications: ["Showroom Signage", "Woven Bedding Labels", "Packaging Ribbons", "Interior Lookbooks"],
+      colors: [
+        { name: "Pure Linen", hex: "#F3ECE2" },
+        { name: "Warm Taupe", hex: "#A89984" },
+        { name: "Espresso Wood", hex: "#261F1A" },
+        { name: "Crisp White", hex: "#FFFFFF" },
+      ],
+    },
+  },
+  {
+    id: "one-grain",
+    client: "One Grain",
+    title: "Independent brand identity tested down to wearable scale.",
+    scope: "Studio Identity · Digital Systems",
+    year: "2026",
+    description:
+      "High-contrast serif wordmark, leaf-grain emblem, and modular UI pills crafted to stay legible from billboards to smartwatch screens.",
+    media: "./assets/logos/logo-04.png",
+    bg: "#9FE870",
+    ink: "#163300",
+    guideline: {
+      summary:
+        "One Grain pairs Cæsura's sharp calligraphic serif cuts with a two-part organic grain/leaf symbol and high-contrast botanical lime and deep pine.",
+      clearSpace: "Clear space equals the height of the leaf mark. Use the standalone leaf emblem for avatars and wrist-scale UI below 72px.",
+      typography: "Wordmark: Cæsura Bold. Editorial Display: Fraunces. UI & Technical Specs: Inter & JetBrains Mono.",
+      applications: ["Wearable & Social UI", "Outdoor Billboards", "Interactive Motion Systems", "Studio Guidelines"],
+      colors: [
+        { name: "Signal Lime", hex: "#92FF5F" },
+        { name: "Studio Lime", hex: "#9FE870" },
+        { name: "Botanical Pine", hex: "#163300" },
+        { name: "Warm Cream", hex: "#F6F5EF" },
+      ],
+      pdfUrl: "./one%20grain%20branding3.pdf",
+    },
+  },
+  {
+    id: "brmz",
+    client: "BRMZ",
+    title: "Organic reed emblem paired with rounded geometric type.",
+    scope: "Visual Identity · Botanical Mark",
+    year: "2026",
+    description:
+      "A calm, nature-rooted brand system combining flowing botanical linework and custom-constructed letterforms in deep forest green.",
+    media: "./assets/logos/logo-05.png",
+    bg: "#E6F4E7",
+    ink: "#0D2D21",
+    guideline: {
+      summary:
+        "BRMZ balances a wind-swept organic branch icon above custom monoline rounded letterforms, evoking natural resilience and clean craftsmanship.",
+      clearSpace: "Keep clear space equal to the height of the 'B' glyph around the stacked emblem + wordmark lockup.",
+      typography: "Custom Rounded Monoline Display paired with minimal sans-serif body typography in deep evergreen.",
+      applications: ["Eco Packaging", "Woven Tags", "Botanical Print Collateral", "Digital Storefront"],
+      colors: [
+        { name: "Deep Evergreen", hex: "#0D2D21" },
+        { name: "Mint Mist", hex: "#E6F4E7" },
+        { name: "Moss Accent", hex: "#6F8A3A" },
+        { name: "Bark Warmth", hex: "#8B6B4A" },
+      ],
+    },
+  },
+  {
+    id: "concept",
+    client: "Concept",
+    title: "Sculpted silhouette expressing grace, touch, and ritual.",
+    scope: "Luxury Beauty · Symbol & Type",
+    year: "2026",
+    description:
+      "Twin-hand negative-space emblem framing a perfume vessel silhouette, paired with clean understated typography on warm ivory.",
+    media: "./assets/logos/logo-06.png",
+    bg: "#4D0835",
+    ink: "#F4EDE0",
+    guideline: {
+      summary:
+        "Concept captures elegance through dual sculpted hands forming a delicate vessel in negative space, anchored in rich burgundy plum and warm cream.",
+      clearSpace: "Minimum clear space equals 25% of the symbol's total height on all sides to preserve the negative-space silhouette.",
+      typography: "Clean Modern Sans (Medium, tight natural tracking) in Plum Wine (#4D0835) on Warm Ivory (#F4EDE0).",
+      applications: ["Fragrance Flacons", "Rigid Gift Boxes", "Editorial Lookbooks", "Boutique Signage"],
+      colors: [
+        { name: "Plum Wine", hex: "#4D0835" },
+        { name: "Warm Ivory", hex: "#F4EDE0" },
+        { name: "Rose Skin", hex: "#D6A995" },
+        { name: "Deep Velvet", hex: "#2A031D" },
+      ],
+    },
+  },
+  {
+    id: "hawen",
+    client: "هەوێن · Hawen.media",
+    title: "Expressive Kurdish media identity on tactile print collateral.",
+    scope: "Media Identity · Kurdish Wordmark",
+    year: "2026",
+    description:
+      "Fluid bespoke Kurdish lettering paired with crisp Latin domain typography, contrasting warm gold against textured charcoal stock.",
+    media: "./assets/logos/logo-07.png",
+    bg: "#FFB100",
+    ink: "#1A1815",
+    guideline: {
+      summary:
+        "Hawen.media pairs bold calligraphic Kurdish script with clean modern Latin domain lockups on high-contrast golden amber and matte charcoal.",
+      clearSpace: "Clear space equals the height of the diacritic dots above 'هەوێن'. Always apply gold foil or #FFB100 ink on dark charcoal surfaces.",
+      typography: "Custom Kurdish Calligraphic Wordmark + Inter SemiBold for Latin web domain (Hawen.media).",
+      applications: ["Press Folders & Stationery", "Broadcast Graphics", "Editorial Thumbnails", "Social Media Systems"],
+      colors: [
+        { name: "Hawen Gold", hex: "#FFB100" },
+        { name: "Charcoal Stock", hex: "#1A1815" },
+        { name: "Graphite Slate", hex: "#3B3A37" },
+        { name: "Paper Highlight", hex: "#F6F4EF" },
+      ],
+    },
+  },
+];
+
+export const MOTION_PROJECTS = [
+  {
+    client: "Film Weston",
+    title: "Playful festival mark brought to life in motion.",
+    scope: "Logo Motion · Film Festival",
+    year: "2026",
+    description:
+      "Custom timing curves, weight balance, and seamless loop pacing crafted to give the Film Weston emblem an unmistakable kinetic signature.",
+    media: "./assets/motions/01-lovely-animation.mp4",
+    bg: "#111A16",
+    ink: "#92FF5F",
+    hasAudio: true,
+  },
+  {
+    client: "Fresh Days",
+    title: "Organic rhythm for a fresh, nature-forward brand.",
+    scope: "Logo Motion · Brand Identity",
+    year: "2026",
+    description:
+      "Smooth frame choreography and natural easing bring the Fresh Days mark to life across digital touchpoints with clarity and warmth.",
+    media: "./assets/motions/02-fresh-days.mp4",
+    landscape: true,
+    bg: "#1A2E1A",
+    ink: "#B8E87A",
+    hasAudio: true,
+  },
+  {
+    client: "Oberspies Heimer",
+    title: "Sophisticated motion language for a distinguished mark.",
+    scope: "Logo Motion · Brand Reveal",
+    year: "2026",
+    description:
+      "Precise timing, controlled opacity, and architectural reveal choreography that reflects the brand's refined, detail-driven identity.",
+    media: "./assets/motions/03-oberspies-heimer.mp4",
+    landscape: true,
+    bg: "#F0EDE4",
+    ink: "#2A2015",
+    hasAudio: true,
+  },
+  {
+    client: "Webauthor",
+    title: "Digital-native mark animated for modern interfaces.",
+    scope: "Logo Motion · Digital Brand",
+    year: "2026",
+    description:
+      "Fluid transitions and crisp loop engineering built for SaaS product intros, loading screens, and brand moments across web and mobile.",
+    media: "./assets/motions/04-webauthor.mp4",
+    landscape: true,
+    bg: "#0D0D1A",
+    ink: "#7B8CFF",
+    hasAudio: true,
+  },
+];
