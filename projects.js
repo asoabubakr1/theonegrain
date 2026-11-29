@@ -117,8 +117,8 @@ export const PROJECTS = [
     },
   },
   {
-    id: "briiz",
-    client: "BRiiZ",
+    id: "BRIIZ",
+    client: "BRIIZ",
     title: "Organic reed emblem paired with rounded geometric type.",
     scope: "Visual Identity · Botanical Mark",
     year: "2026",
@@ -129,7 +129,7 @@ export const PROJECTS = [
     ink: "#0D2D21",
     guideline: {
       summary:
-        "BRiizZ balances a wind-swept organic branch icon above custom monoline rounded letterforms, evoking natural resilience and clean craftsmanship.",
+        "BRIIZ balances a wind-swept organic branch icon above custom monoline rounded letterforms, evoking natural resilience and clean craftsmanship.",
       clearSpace: "Keep clear space equal to the height of the 'B' glyph around the stacked emblem + wordmark lockup.",
       typography: "Custom Rounded Monoline Display paired with minimal sans-serif body typography in deep evergreen.",
       applications: ["Eco Packaging", "Woven Tags", "Botanical Print Collateral", "Digital Storefront"],
