@@ -191,6 +191,60 @@ export const PROJECTS = [
       ],
     },
   },
+  {
+    id: "editorial-mark",
+    client: "Ink & Page",
+    title: "Symbolic emblem uniting open pages, ink nib, and human insight.",
+    scope: "Brand Identity · Symbol Design",
+    year: "2026",
+    description:
+      "Minimal high-contrast mark merging an open book, fountain pen nib, and rising human silhouette crafted for education, culture, and publishing.",
+    media: "./assets/logos/logo-08.jpg",
+    bg: "#0B1622",
+    ink: "#E8F1F8",
+    guideline: {
+      summary:
+        "Built from balanced symmetrical arcs, the emblem combines an open book base with a fountain pen nib and ink drop forming an abstract human silhouette.",
+      clearSpace:
+        "Maintain minimum clear space equal to the width of the top arc on all four sides. Always render in crisp white on dark surfaces or deep ink on light paper.",
+      typography:
+        "Clean geometric sans-serif for editorial headers paired with neutral sans-serif body copy.",
+      applications: ["Editorial & Publishing", "Academic Collateral", "Digital Platforms", "Stationery & Signage"],
+      colors: [
+        { name: "Midnight Ink", hex: "#0B1622" },
+        { name: "Steel Blue", hex: "#2D4A62" },
+        { name: "Mist White", hex: "#E8F1F8" },
+        { name: "Pure White", hex: "#FFFFFF" },
+      ],
+    },
+  },
+  {
+    id: "sayo-nutrition",
+    client: "Sayo Nutrition",
+    title: "Bold angular monogram built for performance and strength.",
+    scope: "Sports Nutrition · Monogram Mark",
+    year: "2026",
+    description:
+      "Sharp geometric SN crest engineered to stand out on supplement jars, athletic apparel, and high-energy fitness touchpoints.",
+    media: "./assets/logos/logo-09.jpg",
+    bg: "#0B291E",
+    ink: "#E8F5EE",
+    guideline: {
+      summary:
+        "Sayo Nutrition fuses bold angular 'S' and 'N' letterforms into a symmetrical shield-like emblem that projects vitality, discipline, and modern athletic energy.",
+      clearSpace:
+        "Preserve clear space equal to the height of the lower chevron block on all four sides to keep the emblem sharp at packaging and apparel scale.",
+      typography:
+        "Heavy condensed athletic display typography paired with clean geometric sans-serif product specs.",
+      applications: ["Supplement Jars & Labels", "Athletic Apparel", "Gym Signage", "Digital Campaigns"],
+      colors: [
+        { name: "Deep Emerald", hex: "#0B291E" },
+        { name: "Kinetic Jade", hex: "#1E6B52" },
+        { name: "Crisp Mint", hex: "#E8F5EE" },
+        { name: "Pure White", hex: "#FFFFFF" },
+      ],
+    },
+  },
 ];
 
 export const MOTION_PROJECTS = [
