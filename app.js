@@ -96,8 +96,6 @@ function openGuideline(projectId, updateHash = true) {
 
   const p = PROJECTS[idx];
   const g = p.guideline || {};
-  const prev = PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length];
-  const next = PROJECTS[(idx + 1) % PROJECTS.length];
 
   const swatchesHtml = (g.colors || [])
     .map(
@@ -120,8 +118,6 @@ function openGuideline(projectId, updateHash = true) {
       <div class="guideline-topbar">
         <span class="guideline-topbar-meta">Brand Guideline · ${String(idx + 1).padStart(2, "0")} / ${String(PROJECTS.length).padStart(2, "0")}</span>
         <div class="guideline-topbar-actions">
-          <button type="button" class="guideline-nav-btn" data-open-guideline="${escapeHtml(prev.id)}">← Prev</button>
-          <button type="button" class="guideline-nav-btn" data-open-guideline="${escapeHtml(next.id)}">Next →</button>
           <button type="button" class="guideline-close-btn" id="closeGuidelineBtn" aria-label="Close guideline">Close ✕</button>
         </div>
       </div>
@@ -185,10 +181,6 @@ function openGuideline(projectId, updateHash = true) {
   }
 
   guidelineModal.querySelector("#closeGuidelineBtn")?.addEventListener("click", () => closeGuideline());
-
-  guidelineModal.querySelectorAll("[data-open-guideline]").forEach((btn) => {
-    btn.addEventListener("click", () => openGuideline(btn.getAttribute("data-open-guideline")));
-  });
 
   guidelineModal.querySelectorAll("[data-copy-hex]").forEach((btn) => {
     btn.addEventListener("click", async () => {
