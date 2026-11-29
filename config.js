@@ -11,14 +11,14 @@ export const STUDIO_CONFIG = {
 
   contact: {
     // Replace with your WhatsApp number in international format (no +, spaces, or dashes)
-    whatsappNumber: "905550000000",
+    whatsappNumber: "9647701114273",
     whatsappPrefill: "Hi One Grain! I saw your portfolio exhibition and would love to discuss a branding project.",
 
     // Replace with your Telegram username (without @)
-    telegramUsername: "onegrainstudio",
+    telegramUsername: "Akarhadi",
 
     // Replace with your studio email
-    email: "hello@onegrain.net",
+    email: "asoabubakr@icloud.com",
     emailSubject: "New Branding Inquiry — One Grain",
   },
 };
