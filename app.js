@@ -19,13 +19,18 @@ function isVideo(src = "") {
    ================================ */
 async function hydrateBrandSVGs() {
   try {
-    const fullRes = await fetch("./assets/logo-full.svg");
-    const fullSvg = await fullRes.text();
+    const [fullRes, markRes] = await Promise.all([
+      fetch("./assets/logo-full.svg"),
+      fetch("./assets/logo-mark.svg"),
+    ]);
+    const [fullSvg, markSvg] = await Promise.all([fullRes.text(), markRes.text()]);
 
     const headerLogo = document.getElementById("headerLogo");
     const footerLogo = document.getElementById("footerLogo");
 
-    if (headerLogo) headerLogo.innerHTML = fullSvg;
+    if (headerLogo) {
+      headerLogo.innerHTML = `<span class="brand-logo-full">${fullSvg}</span><span class="brand-logo-mark">${markSvg}</span>`;
+    }
     if (footerLogo) footerLogo.innerHTML = fullSvg;
   } catch (err) {
     console.warn("Could not load brand SVGs:", err);
@@ -359,33 +364,24 @@ function createStackSection({ trackId, stickyId, deckId, items }) {
 
   wireAudioButtons(deck);
 
-  const CARD_GAP = 24;
+  let cardGap = 24;
   let cardHeight = 560;
   let travel = 1;
 
   function measure() {
-    if (window.innerWidth <= 900) {
-      track.style.height = "auto";
-      cardEls.forEach((card) => {
-        card.style.transform = "";
-      });
-      return;
-    }
-
+    cardGap = window.innerWidth <= 768 ? 16 : 24;
     cardHeight = stickyEl.offsetHeight || 560;
-    const step = cardHeight + CARD_GAP;
+    const step = cardHeight + cardGap;
     travel = Math.max(1, (count - 1) * step);
     track.style.height = `${cardHeight + travel}px`;
   }
 
   function update() {
-    if (window.innerWidth <= 900) return;
-
     const rect = track.getBoundingClientRect();
     const stickyTop = parseFloat(getComputedStyle(stickyEl).top) || 100;
     const rawProgress = Math.min(1, Math.max(0, (stickyTop - rect.top) / travel));
     const progressIndex = rawProgress * (count - 1);
-    const step = cardHeight + CARD_GAP;
+    const step = cardHeight + cardGap;
 
     for (let i = 0; i < count; i++) {
       if (i === 0) {

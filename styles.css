@@ -87,6 +87,16 @@ button {
   align-items: center;
 }
 
+.brand-logo-full {
+  display: inline-flex;
+  align-items: center;
+}
+
+.brand-logo-mark {
+  display: none;
+  align-items: center;
+}
+
 .brand-logo svg {
   height: 25px;
   width: auto;
@@ -928,48 +938,41 @@ button {
     width: auto;
   }
 
-  .stack-track {
-    height: auto !important;
-    overflow: visible;
-  }
-
   .stack-sticky {
-    position: static;
-    height: auto;
+    top: 84px;
+    height: clamp(500px, calc(100svh - 104px), 660px);
   }
 
-  .stack-deck {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    height: auto;
+  .work-section-motion .stack-sticky {
+    height: clamp(450px, calc(100svh - 130px), 560px);
   }
 
   .stack-card {
-    position: static;
-    height: auto;
-    transform: none !important;
     flex-direction: column;
     align-items: stretch;
-    gap: 24px;
-    padding: 28px 24px;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 24px 22px;
   }
 
   .stack-card-info {
-    flex: none;
+    flex: 0 0 auto;
     height: auto;
     padding-right: 0;
-    gap: 24px;
+    gap: 14px;
   }
 
   .stack-card-visual {
-    flex: none;
+    flex: 1 1 0%;
     width: 100%;
-    aspect-ratio: 4 / 5;
-    height: auto;
+    min-height: 200px;
+    aspect-ratio: auto;
   }
 
   .stack-card-visual--landscape {
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: 0;
     aspect-ratio: 16 / 9;
   }
 
@@ -1006,5 +1009,257 @@ button {
     grid-template-columns: 1fr;
     padding: 20px 18px 28px;
     gap: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .topbar-inner {
+    width: calc(100% - 32px);
+    height: 60px;
+  }
+
+  .brand-logo-full {
+    display: none;
+  }
+
+  .brand-logo-mark {
+    display: inline-flex;
+  }
+
+  .brand-logo-mark svg {
+    height: 26px;
+    width: auto;
+  }
+
+  .topbar-nav {
+    gap: 12px;
+    font-size: 0.8rem;
+  }
+
+  .topbar-nav a {
+    white-space: nowrap;
+  }
+
+  .topbar-nav .nav-cta {
+    padding: 7px 14px;
+    font-size: 0.78rem;
+  }
+
+  .intro {
+    min-height: 100svh;
+    padding: 88px 0 28px;
+  }
+
+  .intro-inner {
+    width: calc(100% - 32px);
+    gap: 32px;
+  }
+
+  .intro-eyebrow {
+    margin-bottom: 14px;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+  }
+
+  .intro-headline {
+    margin-bottom: 18px;
+    font-size: clamp(2.35rem, 11vw, 3.2rem);
+    line-height: 0.98;
+  }
+
+  .intro-copy {
+    font-size: 0.96rem;
+    line-height: 1.55;
+  }
+
+  .intro-bottom {
+    gap: 16px;
+    padding-top: 18px;
+    font-size: 0.84rem;
+  }
+
+  .scroll-cue {
+    gap: 10px;
+  }
+
+  .intro-channels {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .work-section {
+    padding: 40px 16px 56px;
+    gap: 24px;
+  }
+
+  .work-section-motion {
+    padding: 44px 16px 64px;
+    gap: 24px;
+  }
+
+  .work-header {
+    gap: 4px;
+  }
+
+  .work-header p {
+    font-size: 1.12rem;
+    line-height: 1.25;
+  }
+
+  .work-header-index {
+    font-size: 0.85rem;
+    opacity: 0.65;
+  }
+
+  .stack-sticky {
+    top: 72px;
+    height: clamp(490px, calc(100svh - 88px), 640px);
+  }
+
+  .work-section-motion .stack-sticky {
+    height: clamp(430px, calc(100svh - 140px), 530px);
+  }
+
+  .stack-card {
+    border-radius: 18px;
+    padding: 20px 18px;
+    gap: 14px;
+  }
+
+  .stack-card-info {
+    gap: 12px;
+  }
+
+  .stack-card-top {
+    gap: 6px;
+  }
+
+  .stack-card-meta {
+    font-size: 0.72rem;
+    gap: 6px;
+  }
+
+  .stack-card-headline {
+    font-size: clamp(1.55rem, 6.8vw, 2.05rem);
+    line-height: 1.06;
+  }
+
+  .stack-card-subtitle {
+    font-size: 0.92rem;
+    line-height: 1.3;
+  }
+
+  .stack-card-details {
+    padding-top: 10px;
+    gap: 10px;
+  }
+
+  .stack-card-desc {
+    font-size: 0.82rem;
+    line-height: 1.44;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .guideline-link-btn {
+    padding: 8px 14px;
+    font-size: 0.78rem;
+  }
+
+  .stack-card-visual {
+    min-height: 180px;
+    border-radius: 14px;
+  }
+
+  .stack-card-visual--landscape {
+    border-radius: 14px;
+  }
+
+  .sound-btn {
+    width: 36px;
+    height: 36px;
+    bottom: 10px;
+    right: 10px;
+  }
+
+  .sound-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .site-footer {
+    padding: 56px 16px 36px;
+  }
+
+  .footer-inner {
+    gap: 32px;
+  }
+
+  .footer-bottom {
+    gap: 24px;
+  }
+
+  .footer-copyright {
+    font-size: 15px;
+  }
+
+  .footer-links-wrap {
+    gap: 40px;
+  }
+
+  .footer-link-col {
+    gap: 4px;
+  }
+
+  .footer-link-col a {
+    font-size: 15px;
+  }
+
+  .guideline-modal {
+    padding: 10px;
+  }
+
+  .guideline-sheet {
+    max-height: 92svh;
+    border-radius: 18px;
+  }
+
+  .guideline-topbar {
+    padding: 12px 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .guideline-topbar-meta {
+    font-size: 0.7rem;
+  }
+
+  .guideline-topbar-actions {
+    gap: 6px;
+  }
+
+  .guideline-nav-btn,
+  .guideline-close-btn {
+    padding: 6px 11px;
+    font-size: 0.76rem;
+  }
+
+  .guideline-body {
+    padding: 16px 14px 24px;
+    gap: 20px;
+  }
+
+  .guideline-title {
+    font-size: 1.85rem;
+  }
+
+  .guideline-summary {
+    font-size: 0.92rem;
+  }
+
+  .guideline-swatches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
