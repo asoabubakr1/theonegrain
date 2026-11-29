@@ -4,7 +4,7 @@
  */
 export const STUDIO_CONFIG = {
   brandName: "one grain",
-  domain: "onegrain.net",
+  domain: "theonegrain.com",
   handle: "@onegrain.net",
   location: "Global · Remote Worldwide",
   availability: "Booking Q1–Q2 Projects",
