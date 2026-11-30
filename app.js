@@ -27,40 +27,30 @@ async function hydrateBrandSVGs() {
 
     const headerLogo = document.getElementById("headerLogo");
     const footerLogo = document.getElementById("footerLogo");
-    const preloaderMark = document.getElementById("preloaderMark");
 
     if (headerLogo) {
       headerLogo.innerHTML = `<span class="brand-logo-full">${fullSvg}</span><span class="brand-logo-mark">${markSvg}</span>`;
     }
     if (footerLogo) footerLogo.innerHTML = fullSvg;
-    if (preloaderMark) preloaderMark.innerHTML = markSvg;
   } catch (err) {
     console.warn("Could not load brand SVGs:", err);
   }
 }
 
 function initOpeningSequence() {
-  const preloader = document.getElementById("sitePreloader");
   const strip = document.getElementById("heroStrip");
+  if (!strip) return;
+
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  const revealSite = () => {
-    if (preloader) {
-      preloader.classList.add("is-leaving");
-      setTimeout(() => preloader.remove(), 560);
-    }
-    requestAnimationFrame(() => {
-      strip?.classList.add("is-entered");
-    });
-  };
-
   if (reducedMotion) {
-    revealSite();
+    strip.classList.add("is-entered");
     return;
   }
 
-  // Let the One Grain mark draw in on white, then open the website & glide in the logo strip
-  setTimeout(revealSite, 950);
+  // Glide the logo strip in smoothly right after the hero text fades up
+  setTimeout(() => {
+    strip.classList.add("is-entered");
+  }, 260);
 }
 
 /* ================================

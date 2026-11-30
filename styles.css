@@ -54,85 +54,49 @@ button {
 }
 
 /* ================================
-   Wise-style Opening Preloader
+   Hero Text Entrance Animation
    ================================ */
-.site-preloader {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  background: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), visibility 520ms ease;
-}
-
-.site-preloader.is-leaving {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.preloader-mark {
-  width: 78px;
-  height: 78px;
-  color: var(--pine);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transform: scale(0.76);
-  animation: preloaderMarkIn 780ms cubic-bezier(0.22, 1, 0.36, 1) 80ms forwards;
-}
-
-.preloader-mark svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.preloader-mark svg path {
-  transform-box: fill-box;
-  transform-origin: center;
-  opacity: 0;
-  animation: preloaderPathReveal 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.preloader-mark svg path:nth-child(1) {
-  animation-delay: 120ms;
-}
-
-.preloader-mark svg path:nth-child(2) {
-  animation-delay: 240ms;
-}
-
-.preloader-mark svg path:nth-child(3) {
-  animation-delay: 360ms;
-}
-
-@keyframes preloaderMarkIn {
+@keyframes heroRiseIn {
   0% {
     opacity: 0;
-    transform: scale(0.76) rotate(-6deg);
-  }
-  65% {
-    opacity: 1;
-    transform: scale(1.04) rotate(0deg);
+    transform: translate3d(0, 26px, 0);
   }
   100% {
     opacity: 1;
-    transform: scale(1) rotate(0deg);
+    transform: translate3d(0, 0, 0);
   }
 }
 
-@keyframes preloaderPathReveal {
-  0% {
-    opacity: 0;
-    filter: blur(4px);
-  }
-  100% {
+.intro-eyebrow,
+.intro-headline,
+.intro-copy {
+  opacity: 0;
+  animation: heroRiseIn 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.intro-eyebrow {
+  animation-duration: 680ms;
+  animation-delay: 60ms;
+}
+
+.intro-headline {
+  animation-duration: 860ms;
+  animation-delay: 160ms;
+}
+
+.intro-copy {
+  animation-duration: 820ms;
+  animation-delay: 300ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-eyebrow,
+  .intro-headline,
+  .intro-copy {
     opacity: 1;
-    filter: blur(0);
+    animation: none;
+    transform: none;
   }
 }
 
@@ -1343,12 +1307,18 @@ button {
   }
 
   .hero-strip-media {
+    display: block;
     position: relative;
     top: 0 !important;
     left: 0 !important;
     width: 100% !important;
     height: 100% !important;
     border-radius: 18px;
+    overflow: hidden;
+  }
+
+  .hero-strip-media img {
+    border-radius: inherit;
   }
 
   .hero-strip-item.is-active .hero-strip-media {
