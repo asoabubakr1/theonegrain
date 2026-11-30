@@ -1,6 +1,6 @@
-import { STUDIO_CONFIG } from "./config.js";
-import { PROJECTS, MOTION_PROJECTS } from "./projects.js";
-import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js";
+import { STUDIO_CONFIG } from "./config.js?v=4";
+import { PROJECTS, MOTION_PROJECTS, SHOWCASE_SLIDES } from "./projects.js?v=4";
+import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js?v=4";
 
 let currentLang = getSavedLang();
 function t(key) {
@@ -798,14 +798,6 @@ function initHeroLogoStrip() {
     });
   }
 
-  function jumpToProject(idx) {
-    if (workStackSection?.scrollToIndex) {
-      workStackSection.scrollToIndex(idx);
-    } else {
-      document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
-    }
-  }
-
   items.forEach(({ btn, idx }) => {
     btn.addEventListener("mouseenter", () => {
       if (window.innerWidth > 768) setActive(idx);
@@ -818,13 +810,13 @@ function initHeroLogoStrip() {
     btn.addEventListener("click", () => {
       if (window.innerWidth <= 768) {
         if (activeIndex === idx) {
-          jumpToProject(idx);
+          jumpToStackItem("work", idx);
         } else {
           setActive(idx);
           btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
         }
       } else {
-        jumpToProject(idx);
+        jumpToStackItem("work", idx);
       }
     });
   });
@@ -1061,6 +1053,109 @@ function initVideoVisibilityPlayback() {
   videos.forEach((v) => observer.observe(v));
 }
 
+function initMotionGallery() {
+  const gallery = document.getElementById("motionGallery");
+  const dotsWrap = document.getElementById("motionDots");
+  const prevBtn = document.getElementById("motionPrev");
+  const nextBtn = document.getElementById("motionNext");
+  const motionSection = document.getElementById("motion");
+  if (!gallery || !MOTION_PROJECTS.length) return null;
+
+  const slides = MOTION_PROJECTS.map((project, idx) => {
+    const slide = document.createElement("article");
+    slide.className = `motion-slide${project.landscape ? "" : " motion-slide--reel"}`;
+    slide.dataset.motionIndex = String(idx);
+    slide.style.setProperty("--slide-bg", project.bg || "#0d0d12");
+
+    slide.innerHTML = `
+      <div class="motion-slide-stage">
+        ${buildVisualContent(project)}
+      </div>
+      <div class="motion-slide-body">
+        <div class="motion-slide-meta">
+          <span>${escapeHtml(project.scope)}</span>
+          <span>· ${escapeHtml(project.year)}</span>
+        </div>
+        <h3 class="motion-slide-title">${escapeHtml(project.client)}</h3>
+        <p class="motion-slide-desc">${escapeHtml(project.description)}</p>
+      </div>
+    `;
+    gallery.appendChild(slide);
+    return slide;
+  });
+
+  wireAudioButtons(gallery);
+
+  const dots = [];
+  if (dotsWrap) {
+    dotsWrap.innerHTML = "";
+    slides.forEach((_, idx) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = `motion-dot${idx === 0 ? " is-active" : ""}`;
+      dot.setAttribute("aria-label", `Show ${MOTION_PROJECTS[idx].client}`);
+      dot.addEventListener("click", () => scrollToSlide(idx, false));
+      dotsWrap.appendChild(dot);
+      dots.push(dot);
+    });
+  }
+
+  let activeIdx = 0;
+
+  function syncActiveUI(idx) {
+    activeIdx = Math.max(0, Math.min(slides.length - 1, idx));
+    dots.forEach((d, i) => d.classList.toggle("is-active", i === activeIdx));
+    if (prevBtn) prevBtn.disabled = activeIdx === 0;
+    if (nextBtn) nextBtn.disabled = activeIdx === slides.length - 1;
+  }
+
+  function scrollToSlide(idx, scrollPage = true) {
+    const clamped = Math.max(0, Math.min(slides.length - 1, idx));
+    if (scrollPage && motionSection) {
+      motionSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    const targetSlide = slides[clamped];
+    if (targetSlide) {
+      const leftOffset = targetSlide.offsetLeft - gallery.offsetLeft;
+      const padStart = parseFloat(getComputedStyle(gallery).paddingInlineStart) || 32;
+      gallery.scrollTo({ left: Math.max(0, leftOffset - padStart), behavior: "smooth" });
+    }
+    syncActiveUI(clamped);
+  }
+
+  prevBtn?.addEventListener("click", () => scrollToSlide(activeIdx - 1, false));
+  nextBtn?.addEventListener("click", () => scrollToSlide(activeIdx + 1, false));
+
+  let scrollTimer = null;
+  gallery.addEventListener(
+    "scroll",
+    () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const galleryRect = gallery.getBoundingClientRect();
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        slides.forEach((slide, i) => {
+          const dist = Math.abs(slide.getBoundingClientRect().left - galleryRect.left);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestIdx = i;
+          }
+        });
+        syncActiveUI(bestIdx);
+      }, 60);
+    },
+    { passive: true }
+  );
+
+  syncActiveUI(0);
+  return {
+    measure() {},
+    update() {},
+    scrollToIndex: (idx) => scrollToSlide(idx, true),
+  };
+}
+
 function initAllStackSections() {
   const topbar = document.getElementById("topbar");
 
@@ -1071,14 +1166,9 @@ function initAllStackSections() {
     items: PROJECTS,
   });
 
-  motionStackSection = createStackSection({
-    trackId: "motionTrack",
-    stickyId: "motionSticky",
-    deckId: "motionDeck",
-    items: MOTION_PROJECTS,
-  });
+  motionStackSection = initMotionGallery();
 
-  const sections = [workStackSection, motionStackSection].filter(Boolean);
+  const sections = [workStackSection].filter(Boolean);
   let lastScrolledState = false;
   let lastViewportWidth = window.innerWidth;
 
@@ -1273,12 +1363,121 @@ function initLanguageSwitcher() {
   applyLanguage(currentLang);
 }
 
+function initShowcaseSection() {
+  const track = document.getElementById("showcaseTrack");
+  const dotsWrap = document.getElementById("showcaseDots");
+  const playToggle = document.getElementById("showcasePlayToggle");
+  if (!track || !SHOWCASE_SLIDES.length) return;
+
+  const slides = SHOWCASE_SLIDES.map((item, idx) => {
+    const el = document.createElement("article");
+    el.className = `showcase-slide${idx === 0 ? " is-active" : ""}`;
+    el.style.setProperty("--slide-bg", item.bg || "#163300");
+    el.innerHTML = `
+      <img src="${escapeHtml(item.media)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" />
+      <div class="showcase-slide-caption">
+        <span class="showcase-slide-tag">${escapeHtml(item.tag)}</span>
+        <span class="showcase-slide-title">${escapeHtml(item.title)}</span>
+      </div>
+    `;
+    el.addEventListener("click", () => goToSlide(idx));
+    track.appendChild(el);
+    return el;
+  });
+
+  const dots = [];
+  if (dotsWrap) {
+    dotsWrap.innerHTML = "";
+    slides.forEach((_, idx) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = `showcase-dot${idx === 0 ? " is-active" : ""}`;
+      dot.setAttribute("aria-label", `Slide ${idx + 1}`);
+      dot.addEventListener("click", () => goToSlide(idx));
+      dotsWrap.appendChild(dot);
+      dots.push(dot);
+    });
+  }
+
+  let activeIdx = 0;
+  let isPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let autoTimer = null;
+
+  function syncActive(idx) {
+    activeIdx = idx;
+    slides.forEach((s, i) => s.classList.toggle("is-active", i === activeIdx));
+    dots.forEach((d, i) => d.classList.toggle("is-active", i === activeIdx));
+  }
+
+  function goToSlide(idx) {
+    const target = ((idx % slides.length) + slides.length) % slides.length;
+    const el = slides[target];
+    if (el) {
+      const targetLeft = el.offsetLeft - (track.clientWidth - el.clientWidth) / 2;
+      track.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+    }
+    syncActive(target);
+  }
+
+  function startAuto() {
+    clearInterval(autoTimer);
+    if (isPaused) return;
+    autoTimer = setInterval(() => {
+      goToSlide(activeIdx + 1);
+    }, 4500);
+  }
+
+  function updatePlayUI() {
+    if (!playToggle) return;
+    playToggle.setAttribute("aria-pressed", String(isPaused));
+    playToggle.setAttribute("aria-label", isPaused ? "Play gallery" : "Pause gallery");
+    const pauseIcon = playToggle.querySelector(".icon-pause");
+    const playIcon = playToggle.querySelector(".icon-play");
+    if (pauseIcon) pauseIcon.style.display = isPaused ? "none" : "";
+    if (playIcon) playIcon.style.display = isPaused ? "" : "none";
+  }
+
+  playToggle?.addEventListener("click", () => {
+    isPaused = !isPaused;
+    updatePlayUI();
+    if (isPaused) clearInterval(autoTimer);
+    else startAuto();
+  });
+
+  let scrollTimer = null;
+  track.addEventListener(
+    "scroll",
+    () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const centerX = track.scrollLeft + track.clientWidth / 2;
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        slides.forEach((s, i) => {
+          const slideCenter = s.offsetLeft + s.clientWidth / 2;
+          const dist = Math.abs(slideCenter - centerX);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestIdx = i;
+          }
+        });
+        syncActive(bestIdx);
+      }, 70);
+    },
+    { passive: true }
+  );
+
+  updatePlayUI();
+  startAuto();
+}
+
 /* ================================
    Init
    ================================ */
 hydrateBrandSVGs();
 hydrateContacts();
 initAllStackSections();
+initShowcaseSection();
 initNavigationExperience();
 initPageTransitions();
 initMobileTagline();

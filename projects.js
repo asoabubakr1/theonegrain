@@ -302,3 +302,37 @@ export const MOTION_PROJECTS = [
     hasAudio: true,
   },
 ];
+
+// Section 03: Apple-style Visual Showcase
+export const SHOWCASE_SLIDES = [
+  {
+    tag: "Perspective",
+    title: "Beyond the familiar",
+    media: "./assets/showcase/showcase-01.jpg",
+    bg: "#071824",
+  },
+  {
+    tag: "Journey",
+    title: "Timeless momentum",
+    media: "./assets/showcase/showcase-02.jpg",
+    bg: "#162414",
+  },
+  {
+    tag: "Clarity",
+    title: "Pure form & contrast",
+    media: "./assets/showcase/showcase-03.jpg",
+    bg: "#093A48",
+  },
+  {
+    tag: "Vision",
+    title: "Built for the long horizon",
+    media: "./assets/showcase/showcase-04.jpg",
+    bg: "#080A0D",
+  },
+  {
+    tag: "Craft",
+    title: "Depth in every detail",
+    media: "./assets/showcase/showcase-05.jpg",
+    bg: "#1A130C",
+  },
+];
