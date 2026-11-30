@@ -264,7 +264,7 @@ function initHeroLogoStrip() {
     return { btn, project, idx };
   });
 
-  const DESKTOP_SHIFT = 68; // (232 - 96) / 2
+  const DESKTOP_SHIFT = 78; // (274 - 118) / 2
   let activeIndex = -1;
 
   function setActive(index) {
