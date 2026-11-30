@@ -20,6 +20,9 @@ export const STUDIO_CONFIG = {
     // Replace with your studio email
     email: "asoabubakr@icloud.com",
     emailSubject: "New Branding Inquiry — One Grain",
+
+    // Studio Instagram profile
+    instagramUrl: "https://www.instagram.com/theonegrain?jplx=bHVlMmswbXc2bGdl&utm_source=qr",
   },
 
   // Yearly Logo Portfolio PDFs (add your PDF paths inside ./assets/guidelines/ when ready)

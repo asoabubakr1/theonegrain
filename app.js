@@ -57,11 +57,12 @@ function initOpeningSequence() {
    2. Wire Global Contact Links
    ================================ */
 function hydrateContacts() {
-  const { whatsappNumber, whatsappPrefill, telegramUsername, email, emailSubject } = STUDIO_CONFIG.contact;
+  const { whatsappNumber, whatsappPrefill, telegramUsername, email, emailSubject, instagramUrl } = STUDIO_CONFIG.contact;
   const urls = {
     whatsapp: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappPrefill)}`,
     telegram: `https://t.me/${telegramUsername}`,
     email: `mailto:${email}?subject=${encodeURIComponent(emailSubject)}`,
+    instagram: instagramUrl || "https://www.instagram.com/theonegrain",
   };
 
   document.querySelectorAll("[data-channel]").forEach((el) => {
@@ -1078,6 +1079,32 @@ function initAllStackSections() {
   }
 }
 
+function initMobileTagline() {
+  const el = document.getElementById("mobileTagline");
+  if (!el) return;
+
+  const phrases = [
+    "Brand Identity & Motion",
+    "We make brands",
+    "We animate your logo",
+    "Crafted worldwide",
+    "Marks built to last",
+  ];
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reducedMotion) return;
+
+  let index = 0;
+  setInterval(() => {
+    el.classList.add("is-switching");
+    setTimeout(() => {
+      index = (index + 1) % phrases.length;
+      el.textContent = phrases[index];
+      el.classList.remove("is-switching");
+    }, 340);
+  }, 3500);
+}
+
 /* ================================
    Init
    ================================ */
@@ -1086,6 +1113,7 @@ hydrateContacts();
 initAllStackSections();
 initNavigationExperience();
 initPageTransitions();
+initMobileTagline();
 initGuidelineModal();
 initHeroLogoStrip();
 initOpeningSequence();
