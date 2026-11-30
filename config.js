@@ -21,4 +21,10 @@ export const STUDIO_CONFIG = {
     email: "asoabubakr@icloud.com",
     emailSubject: "New Branding Inquiry — One Grain",
   },
+
+  // Yearly Logo Portfolio PDFs (add your PDF paths inside ./assets/guidelines/ when ready)
+  portfolioPdfs: [
+    { year: "2025–2026", pdfUrl: "" },
+    { year: "2026–2027", pdfUrl: "" },
+  ],
 };

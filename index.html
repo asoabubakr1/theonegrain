@@ -36,9 +36,51 @@
         <a href="#work" class="switcher-pill is-active" data-section="work">Brand Identity</a>
         <a href="#motion" class="switcher-pill" data-section="motion">Logo Motion</a>
       </nav>
-      <a href="#contact" class="nav-cta">Contact</a>
+      <div class="topbar-right">
+        <a href="#contact" class="nav-cta">Contact</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="sideDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
   </header>
+
+  <!-- Slide-out Side Drawer -->
+  <div class="side-drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="side-drawer" id="sideDrawer" aria-label="Studio Menu" aria-hidden="true">
+    <div class="side-drawer-header">
+      <span class="side-drawer-label">Menu</span>
+      <button type="button" class="side-drawer-close" id="drawerClose" aria-label="Close menu">✕</button>
+    </div>
+
+    <nav class="side-drawer-nav" aria-label="Drawer navigation">
+      <div class="drawer-accordion" id="portfolioAccordion">
+        <button type="button" class="drawer-item drawer-accordion-btn" id="portfolioToggle" aria-expanded="false" aria-controls="portfolioYears">
+          <span>Logo Portfolio</span>
+          <span class="drawer-chevron" aria-hidden="true">+</span>
+        </button>
+        <div class="drawer-sublist" id="portfolioYears" hidden>
+          <!-- Populated from STUDIO_CONFIG.portfolioPdfs -->
+        </div>
+      </div>
+
+      <a href="./about.html" class="drawer-item">
+        <span>About Us</span>
+        <span class="drawer-arrow" aria-hidden="true">↗</span>
+      </a>
+    </nav>
+
+    <div class="side-drawer-footer">
+      <p class="side-drawer-foot-label">Direct Contact</p>
+      <div class="side-drawer-channels">
+        <a data-channel="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+        <a data-channel="telegram" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+        <a data-channel="email">Email ↗</a>
+      </div>
+    </div>
+  </aside>
 
   <main id="top">
     <!-- Editorial Opening (#92ff5f + Caesura) -->

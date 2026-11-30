@@ -93,6 +93,98 @@ function showToast(msg) {
 }
 
 /* ================================
+   2b. Slide-out Side Drawer Menu
+   ================================ */
+function initSideDrawer() {
+  const toggleBtn = document.getElementById("menuToggle");
+  const closeBtn = document.getElementById("drawerClose");
+  const drawer = document.getElementById("sideDrawer");
+  const backdrop = document.getElementById("drawerBackdrop");
+  const accordion = document.getElementById("portfolioAccordion");
+  const portfolioToggle = document.getElementById("portfolioToggle");
+  const portfolioYears = document.getElementById("portfolioYears");
+
+  if (!toggleBtn || !drawer || !backdrop) return;
+
+  // Populate yearly Logo Portfolio PDFs from config.js
+  if (portfolioYears) {
+    const years = STUDIO_CONFIG.portfolioPdfs || [
+      { year: "2025–2026", pdfUrl: "" },
+      { year: "2026–2027", pdfUrl: "" },
+    ];
+
+    portfolioYears.innerHTML = years
+      .map((item) => {
+        if (item.pdfUrl) {
+          return `
+            <a class="drawer-year-btn" href="${escapeHtml(item.pdfUrl)}" target="_blank" rel="noopener noreferrer">
+              <span>${escapeHtml(item.year)}</span>
+              <span class="drawer-year-tag">PDF ↗</span>
+            </a>
+          `;
+        }
+        return `
+          <button type="button" class="drawer-year-btn" data-pending-year="${escapeHtml(item.year)}">
+            <span>${escapeHtml(item.year)}</span>
+            <span class="drawer-year-tag">PDF</span>
+          </button>
+        `;
+      })
+      .join("");
+
+    portfolioYears.querySelectorAll("[data-pending-year]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const yr = btn.getAttribute("data-pending-year");
+        showToast(`${yr} Logo Portfolio PDF — coming soon`);
+      });
+    });
+  }
+
+  function openDrawer() {
+    backdrop.hidden = false;
+    requestAnimationFrame(() => {
+      backdrop.classList.add("is-open");
+      drawer.classList.add("is-open");
+    });
+    drawer.setAttribute("aria-hidden", "false");
+    toggleBtn.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeDrawer() {
+    backdrop.classList.remove("is-open");
+    drawer.classList.remove("is-open");
+    drawer.setAttribute("aria-hidden", "true");
+    toggleBtn.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+    setTimeout(() => {
+      if (!drawer.classList.contains("is-open")) {
+        backdrop.hidden = true;
+      }
+    }, 300);
+  }
+
+  toggleBtn.addEventListener("click", openDrawer);
+  closeBtn?.addEventListener("click", closeDrawer);
+  backdrop.addEventListener("click", closeDrawer);
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+      closeDrawer();
+    }
+  });
+
+  if (portfolioToggle && portfolioYears && accordion) {
+    portfolioToggle.addEventListener("click", () => {
+      const expanded = portfolioToggle.getAttribute("aria-expanded") === "true";
+      portfolioToggle.setAttribute("aria-expanded", String(!expanded));
+      accordion.classList.toggle("is-expanded", !expanded);
+      portfolioYears.hidden = expanded;
+    });
+  }
+}
+
+/* ================================
    3. Brand Guideline Modal
    ================================ */
 const guidelineModal = document.getElementById("guidelineModal");
@@ -584,6 +676,7 @@ function initAllStackSections() {
    ================================ */
 hydrateBrandSVGs();
 hydrateContacts();
+initSideDrawer();
 initGuidelineModal();
 initAllStackSections();
 initHeroLogoStrip();
