@@ -36,10 +36,10 @@
       <span class="mobile-tagline" id="mobileTagline" aria-hidden="true">Brand Identity &amp; Motion</span>
 
       <nav class="topbar-nav" id="topbarNav" aria-label="Primary">
-        <a href="./index.html#work" class="nav-link" data-menu="work" data-page-transition>Brand Identity</a>
-        <a href="./index.html#motion" class="nav-link" data-menu="motion" data-page-transition>Logo Motion</a>
-        <button type="button" class="nav-link" data-menu="portfolio">Logo Portfolio</button>
-        <a href="./about.html" class="nav-link" data-menu="about" data-page-transition>About Us</a>
+        <a href="./index.html#work" class="nav-link" data-menu="work" data-page-transition data-i18n="navBrandIdentity">Brand Identity</a>
+        <a href="./index.html#motion" class="nav-link" data-menu="motion" data-page-transition data-i18n="navLogoMotion">Logo Motion</a>
+        <button type="button" class="nav-link" data-menu="portfolio" data-i18n="navLogoPortfolio">Logo Portfolio</button>
+        <a href="./about.html" class="nav-link" data-menu="about" data-page-transition data-i18n="navAbout">About Us</a>
       </nav>
 
       <div class="topbar-right">
@@ -49,7 +49,7 @@
             <line x1="20.5" y1="20.5" x2="16.2" y2="16.2" />
           </svg>
         </button>
-        <a href="./contact.html" class="nav-cta" aria-current="page">Contact</a>
+        <a href="./contact.html" class="nav-cta" aria-current="page" data-i18n="navContact">Contact</a>
         <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileSheet">
           <span></span>
           <span></span>
@@ -70,7 +70,7 @@
       <nav class="mobile-nav" aria-label="Mobile navigation">
         <div class="mobile-accordion" data-mobile-group="work">
           <button type="button" class="mobile-nav-item" aria-expanded="false">
-            <span>Brand Identity</span>
+            <span data-i18n="navBrandIdentity">Brand Identity</span>
             <span class="mobile-chevron" aria-hidden="true"></span>
           </button>
           <div class="mobile-sublist" id="mobileWorkList" hidden></div>
@@ -78,7 +78,7 @@
 
         <div class="mobile-accordion" data-mobile-group="motion">
           <button type="button" class="mobile-nav-item" aria-expanded="false">
-            <span>Logo Motion</span>
+            <span data-i18n="navLogoMotion">Logo Motion</span>
             <span class="mobile-chevron" aria-hidden="true"></span>
           </button>
           <div class="mobile-sublist" id="mobileMotionList" hidden></div>
@@ -86,19 +86,19 @@
 
         <div class="mobile-accordion" data-mobile-group="portfolio">
           <button type="button" class="mobile-nav-item" aria-expanded="false">
-            <span>Logo Portfolio</span>
+            <span data-i18n="navLogoPortfolio">Logo Portfolio</span>
             <span class="mobile-chevron" aria-hidden="true"></span>
           </button>
           <div class="mobile-sublist" id="mobilePortfolioList" hidden></div>
         </div>
 
         <a href="./about.html" class="mobile-nav-item" data-page-transition>
-          <span>About Us</span>
+          <span data-i18n="navAbout">About Us</span>
           <span class="mobile-arrow" aria-hidden="true">↗</span>
         </a>
 
         <a href="./contact.html" class="mobile-nav-item is-current" aria-current="page" data-close-mobile>
-          <span>Contact</span>
+          <span data-i18n="navContact">Contact</span>
           <span class="mobile-arrow" aria-hidden="true">↗</span>
         </a>
       </nav>
@@ -115,12 +115,12 @@
   <main id="top" class="about-main">
     <section class="about-hero contact-hero">
       <div class="about-inner">
-        <p class="intro-eyebrow">theonegrain.com · Contact</p>
-        <h1 class="intro-headline">
+        <p class="intro-eyebrow" data-i18n="contactEyebrow">theonegrain.com · Contact</p>
+        <h1 class="intro-headline" data-i18n-html="contactHeadline">
           Let’s build your<br />
           next brand together
         </h1>
-        <p class="intro-copy about-lead">
+        <p class="intro-copy about-lead" data-i18n="contactLead">
           Reach out directly for brand identity, logo motion, or complete visual systems. Global, remote worldwide — fast and direct communication with the studio.
         </p>
       </div>
@@ -134,7 +134,7 @@
             <span class="contact-card-arrow" aria-hidden="true">↗</span>
           </div>
           <h2 class="contact-card-title">WhatsApp</h2>
-          <p class="contact-card-desc">Fastest way to start a conversation, share references, or discuss timelines.</p>
+          <p class="contact-card-desc" data-i18n="contactWhatsappDesc">Fastest way to start a conversation, share references, or discuss timelines.</p>
         </a>
 
         <a class="contact-card" data-channel="telegram" target="_blank" rel="noopener noreferrer">
@@ -143,7 +143,7 @@
             <span class="contact-card-arrow" aria-hidden="true">↗</span>
           </div>
           <h2 class="contact-card-title">Telegram</h2>
-          <p class="contact-card-desc">Direct studio chat for quick project briefs, logo motion previews, and files.</p>
+          <p class="contact-card-desc" data-i18n="contactTelegramDesc">Direct studio chat for quick project briefs, logo motion previews, and files.</p>
         </a>
 
         <a class="contact-card" data-channel="instagram" target="_blank" rel="noopener noreferrer">
@@ -152,7 +152,7 @@
             <span class="contact-card-arrow" aria-hidden="true">↗</span>
           </div>
           <h2 class="contact-card-title">Instagram</h2>
-          <p class="contact-card-desc">Follow our latest brand identities, logo motion drops, and studio work.</p>
+          <p class="contact-card-desc" data-i18n="contactInstagramDesc">Follow our latest brand identities, logo motion drops, and studio work.</p>
         </a>
 
         <a class="contact-card" data-channel="email" id="contactEmailCard">
@@ -161,7 +161,7 @@
             <span class="contact-card-arrow" aria-hidden="true">↗</span>
           </div>
           <h2 class="contact-card-title">Email</h2>
-          <p class="contact-card-desc">Send your full project scope, deck, or proposal directly to our studio inbox.</p>
+          <p class="contact-card-desc" data-i18n="contactEmailDesc">Send your full project scope, deck, or proposal directly to our studio inbox.</p>
         </a>
       </div>
     </section>
@@ -173,15 +173,10 @@
       <a href="./index.html" class="footer-wordmark" id="footerLogo" aria-label="One Grain — home" data-page-transition></a>
 
       <div class="footer-bottom">
-        <p class="footer-copyright">
-          ©2026<br />
-          theonegrain.com
-        </p>
-
         <div class="footer-links-wrap">
           <div class="footer-link-col">
-            <a href="./index.html#work" data-page-transition>Brand Identity</a>
-            <a href="./index.html#motion" data-page-transition>Logo Motion</a>
+            <a href="./index.html#work" data-page-transition data-i18n="navBrandIdentity">Brand Identity</a>
+            <a href="./index.html#motion" data-page-transition data-i18n="navLogoMotion">Logo Motion</a>
           </div>
           <div class="footer-link-col">
             <a data-channel="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -190,6 +185,17 @@
             <a data-channel="email" id="footerEmailLink">Email</a>
           </div>
         </div>
+      </div>
+
+      <div class="footer-legal-row">
+        <div class="footer-legal-left">
+          <p class="footer-copyright">©2026 theonegrain.com</p>
+          <nav class="footer-legal-links" aria-label="Legal">
+            <a href="./legal.html#privacy" data-page-transition data-i18n="footerPrivacy">Privacy Policy</a>
+            <a href="./legal.html#legal" data-page-transition data-i18n="footerLegal">Legal &amp; Copyright</a>
+          </nav>
+        </div>
+        <div class="footer-lang-picker" id="footerLangBar" aria-label="Language switcher"></div>
       </div>
     </div>
   </footer>

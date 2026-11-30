@@ -1,5 +1,11 @@
 import { STUDIO_CONFIG } from "./config.js";
 import { PROJECTS, MOTION_PROJECTS } from "./projects.js";
+import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js";
+
+let currentLang = getSavedLang();
+function t(key) {
+  return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.en[key] || "";
+}
 
 function escapeHtml(str = "") {
   return String(str)
@@ -233,10 +239,10 @@ function initNavigationExperience() {
     ).join("");
 
     return `
-      <p class="curtain-eyebrow">Brand Identity · ${PROJECTS.length} Selected Marks</p>
+      <p class="curtain-eyebrow">${escapeHtml(t("navBrandIdentity"))} · ${PROJECTS.length}</p>
       <div class="curtain-grid">${cards}</div>
       <div class="curtain-footer">
-        <a href="${workStackSection ? "#work" : "./index.html#work"}" class="curtain-all-link" data-close-curtain ${workStackSection ? "" : "data-page-transition"}>Explore All Brand Identity →</a>
+        <a href="${workStackSection ? "#work" : "./index.html#work"}" class="curtain-all-link" data-close-curtain ${workStackSection ? "" : "data-page-transition"}>${escapeHtml(t("exploreBrandIdentity"))}</a>
       </div>
     `;
   }
@@ -252,10 +258,10 @@ function initNavigationExperience() {
     ).join("");
 
     return `
-      <p class="curtain-eyebrow">Logo Motion</p>
+      <p class="curtain-eyebrow">${escapeHtml(t("navLogoMotion"))}</p>
       <div class="curtain-list">${items}</div>
       <div class="curtain-footer">
-        <a href="${motionStackSection ? "#motion" : "./index.html#motion"}" class="curtain-all-link" data-close-curtain ${motionStackSection ? "" : "data-page-transition"}>Explore All Logo Motion →</a>
+        <a href="${motionStackSection ? "#motion" : "./index.html#motion"}" class="curtain-all-link" data-close-curtain ${motionStackSection ? "" : "data-page-transition"}>${escapeHtml(t("exploreLogoMotion"))}</a>
       </div>
     `;
   }
@@ -267,7 +273,7 @@ function initNavigationExperience() {
         if (item.pdfUrl) {
           return `
             <a class="curtain-text-item" href="${escapeHtml(item.pdfUrl)}" target="_blank" rel="noopener noreferrer" data-close-curtain>
-              <span class="curtain-text-title">Logo Portfolio</span>
+              <span class="curtain-text-title">${escapeHtml(t("navLogoPortfolio"))}</span>
               <span class="curtain-text-year">${escapeHtml(shortYear)}</span>
               <span class="curtain-text-sub">${escapeHtml(item.year)}</span>
             </a>
@@ -275,7 +281,7 @@ function initNavigationExperience() {
         }
         return `
           <button type="button" class="curtain-text-item" data-pending-year="${escapeHtml(item.year)}">
-            <span class="curtain-text-title">Logo Portfolio</span>
+            <span class="curtain-text-title">${escapeHtml(t("navLogoPortfolio"))}</span>
             <span class="curtain-text-year">${escapeHtml(shortYear)}</span>
             <span class="curtain-text-sub">${escapeHtml(item.year)}</span>
           </button>
@@ -284,22 +290,18 @@ function initNavigationExperience() {
       .join("");
 
     return `
-      <p class="curtain-eyebrow">Logo Portfolio</p>
+      <p class="curtain-eyebrow">${escapeHtml(t("navLogoPortfolio"))}</p>
       <div class="curtain-list">${items}</div>
     `;
   }
 
   function renderAboutMenu() {
     return `
-      <p class="curtain-eyebrow">About One Grain</p>
+      <p class="curtain-eyebrow">${escapeHtml(t("aboutCurtainEyebrow"))}</p>
       <div class="curtain-about-wrap">
-        <p class="curtain-about-lead">
-          An independent brand identity and logo motion studio working directly with ambitious companies worldwide.
-        </p>
-        <p class="curtain-about-sub">
-          From bespoke symbols and typography to kinetic logo reveals — crafted with clarity across English, Kurdish, and Arabic brand systems.
-        </p>
-        <a href="./about.html" class="curtain-see-more" data-close-curtain data-page-transition>See more →</a>
+        <p class="curtain-about-lead">${escapeHtml(t("aboutCurtainLead"))}</p>
+        <p class="curtain-about-sub">${escapeHtml(t("aboutCurtainSub"))}</p>
+        <a href="./about.html" class="curtain-see-more" data-close-curtain data-page-transition>${escapeHtml(t("seeMore"))}</a>
       </div>
     `;
   }
@@ -311,12 +313,10 @@ function initNavigationExperience() {
       : allSearchable.slice(0, 6);
 
     if (!matches.length) {
-      return `<p class="search-empty">No projects found for "${escapeHtml(query.trim())}".</p>`;
+      return `<p class="search-empty">${escapeHtml(t("searchNoResults"))} "${escapeHtml(query.trim())}".</p>`;
     }
 
-    const label = q
-      ? `${matches.length} ${matches.length === 1 ? "result" : "results"}`
-      : "Quick Links";
+    const label = q ? `${matches.length}` : t("searchQuickLinks");
 
     const cards = matches
       .map(
@@ -347,7 +347,7 @@ function initNavigationExperience() {
           <circle cx="11" cy="11" r="7.2" />
           <line x1="20.5" y1="20.5" x2="16.2" y2="16.2" />
         </svg>
-        <input type="search" class="search-input" id="projectSearchInput" placeholder="Search projects..." autocomplete="off" spellcheck="false" />
+        <input type="search" class="search-input" id="projectSearchInput" placeholder="${escapeHtml(t("searchPlaceholder"))}" autocomplete="off" spellcheck="false" />
       </div>
       <div id="searchResultsWrap">${renderSearchResults("")}</div>
     `;
@@ -1141,19 +1141,15 @@ function initMobileTagline() {
   const el = document.getElementById("mobileTagline");
   if (!el) return;
 
-  const phrases = [
-    "Brand Identity & Motion",
-    "We make brands",
-    "We animate your logo",
-    "Crafted worldwide",
-    "Marks built to last",
-  ];
+  const getPhrases = () => (TRANSLATIONS[currentLang]?.taglines || TRANSLATIONS.en.taglines);
+  el.textContent = getPhrases()[0];
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reducedMotion) return;
 
   let index = 0;
   setInterval(() => {
+    const phrases = getPhrases();
     el.classList.add("is-switching");
     setTimeout(() => {
       index = (index + 1) % phrases.length;
@@ -1161,6 +1157,120 @@ function initMobileTagline() {
       el.classList.remove("is-switching");
     }, 340);
   }, 3500);
+}
+
+function applyLanguage(code) {
+  if (!TRANSLATIONS[code]) code = "en";
+  currentLang = code;
+  setSavedLang(code);
+
+  const langMeta = LANGUAGES.find((l) => l.code === code) || LANGUAGES[0];
+  document.documentElement.lang = langMeta.code;
+  document.documentElement.dir = langMeta.dir;
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    const val = t(key);
+    if (val) el.textContent = val;
+  });
+
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-html");
+    const val = t(key);
+    if (val) el.innerHTML = val;
+  });
+
+  // Update dynamic Brand Guideline buttons on stacking cards
+  document.querySelectorAll(".guideline-link-btn span").forEach((span) => {
+    span.textContent = t("brandGuidelineBtn");
+  });
+
+  // Update mobile rotating tagline immediately
+  const mobileTagline = document.getElementById("mobileTagline");
+  if (mobileTagline) {
+    mobileTagline.textContent = (TRANSLATIONS[currentLang]?.taglines || TRANSLATIONS.en.taglines)[0];
+  }
+
+  // Highlight active language button & update trigger label in footer
+  const activeLabel = document.getElementById("footerLangCurrent");
+  if (activeLabel) activeLabel.textContent = langMeta.label;
+
+  document.querySelectorAll(".footer-lang-btn").forEach((btn) => {
+    const isActive = btn.dataset.lang === currentLang;
+    btn.classList.toggle("is-active", isActive);
+    btn.setAttribute("aria-pressed", String(isActive));
+  });
+}
+
+function initLanguageSwitcher() {
+  const picker = document.getElementById("footerLangBar");
+  if (picker) {
+    const activeMeta = LANGUAGES.find((l) => l.code === currentLang) || LANGUAGES[0];
+    const buttons = LANGUAGES.map(
+      (l) => `
+      <button type="button" class="footer-lang-btn${l.code === currentLang ? " is-active" : ""}" data-lang="${l.code}" aria-pressed="${l.code === currentLang}">
+        <span>${escapeHtml(l.label)}</span>
+        <span class="footer-lang-check" aria-hidden="true">✓</span>
+      </button>
+    `
+    ).join("");
+
+    picker.innerHTML = `
+      <button type="button" class="footer-lang-trigger" id="footerLangTrigger" aria-expanded="false" aria-haspopup="listbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5"/>
+          <path d="M2.5 12h19"/>
+          <path d="M12 2.5a14.5 14.5 0 0 1 0 19"/>
+          <path d="M12 2.5a14.5 14.5 0 0 0 0 19"/>
+        </svg>
+        <span id="footerLangCurrent">${escapeHtml(activeMeta.label)}</span>
+      </button>
+      <div class="footer-lang-menu" role="listbox" aria-label="Choose language">
+        ${buttons}
+      </div>
+    `;
+
+    const trigger = picker.querySelector("#footerLangTrigger");
+    let hideTimer = null;
+
+    const setOpen = (open) => {
+      clearTimeout(hideTimer);
+      picker.classList.toggle("is-open", open);
+      trigger?.setAttribute("aria-expanded", String(open));
+    };
+
+    picker.addEventListener("mouseenter", () => {
+      if (window.innerWidth > 768) setOpen(true);
+    });
+
+    picker.addEventListener("mouseleave", () => {
+      if (window.innerWidth > 768) {
+        hideTimer = setTimeout(() => setOpen(false), 160);
+      }
+    });
+
+    trigger?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setOpen(!picker.classList.contains("is-open"));
+    });
+
+    picker.querySelectorAll(".footer-lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyLanguage(btn.dataset.lang);
+        setOpen(false);
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!picker.contains(e.target)) setOpen(false);
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setOpen(false);
+    });
+  }
+
+  applyLanguage(currentLang);
 }
 
 /* ================================
@@ -1174,4 +1284,5 @@ initPageTransitions();
 initMobileTagline();
 initGuidelineModal();
 initHeroLogoStrip();
+initLanguageSwitcher();
 initOpeningSequence();

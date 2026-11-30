@@ -36,10 +36,10 @@
       <span class="mobile-tagline" id="mobileTagline" aria-hidden="true">Brand Identity &amp; Motion</span>
 
       <nav class="topbar-nav" id="topbarNav" aria-label="Primary">
-        <a href="./index.html#work" class="nav-link" data-menu="work" data-page-transition>Brand Identity</a>
-        <a href="./index.html#motion" class="nav-link" data-menu="motion" data-page-transition>Logo Motion</a>
-        <button type="button" class="nav-link" data-menu="portfolio">Logo Portfolio</button>
-        <a href="./about.html" class="nav-link is-current" data-menu="about" aria-current="page">About Us</a>
+        <a href="./index.html#work" class="nav-link" data-menu="work" data-page-transition data-i18n="navBrandIdentity">Brand Identity</a>
+        <a href="./index.html#motion" class="nav-link" data-menu="motion" data-page-transition data-i18n="navLogoMotion">Logo Motion</a>
+        <button type="button" class="nav-link" data-menu="portfolio" data-i18n="navLogoPortfolio">Logo Portfolio</button>
+        <a href="./about.html" class="nav-link is-current" data-menu="about" aria-current="page" data-i18n="navAbout">About Us</a>
       </nav>
 
       <div class="topbar-right">
@@ -49,7 +49,7 @@
             <line x1="20.5" y1="20.5" x2="16.2" y2="16.2" />
           </svg>
         </button>
-        <a href="./contact.html" class="nav-cta" data-page-transition>Contact</a>
+        <a href="./contact.html" class="nav-cta" data-page-transition data-i18n="navContact">Contact</a>
         <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileSheet">
           <span></span>
           <span></span>
@@ -71,7 +71,7 @@
       <nav class="mobile-nav" aria-label="Mobile navigation">
         <div class="mobile-accordion" data-mobile-group="work">
           <button type="button" class="mobile-nav-item" aria-expanded="false">
-            <span>Brand Identity</span>
+            <span data-i18n="navBrandIdentity">Brand Identity</span>
             <span class="mobile-chevron" aria-hidden="true"></span>
           </button>
           <div class="mobile-sublist" id="mobileWorkList" hidden></div>
@@ -79,7 +79,7 @@
 
         <div class="mobile-accordion" data-mobile-group="motion">
           <button type="button" class="mobile-nav-item" aria-expanded="false">
-            <span>Logo Motion</span>
+            <span data-i18n="navLogoMotion">Logo Motion</span>
             <span class="mobile-chevron" aria-hidden="true"></span>
           </button>
           <div class="mobile-sublist" id="mobileMotionList" hidden></div>
@@ -87,19 +87,19 @@
 
         <div class="mobile-accordion" data-mobile-group="portfolio">
           <button type="button" class="mobile-nav-item" aria-expanded="false">
-            <span>Logo Portfolio</span>
+            <span data-i18n="navLogoPortfolio">Logo Portfolio</span>
             <span class="mobile-chevron" aria-hidden="true"></span>
           </button>
           <div class="mobile-sublist" id="mobilePortfolioList" hidden></div>
         </div>
 
         <a href="./about.html" class="mobile-nav-item is-current" aria-current="page" data-close-mobile>
-          <span>About Us</span>
+          <span data-i18n="navAbout">About Us</span>
           <span class="mobile-arrow" aria-hidden="true">↗</span>
         </a>
 
         <a href="./contact.html" class="mobile-nav-item" data-page-transition>
-          <span>Contact</span>
+          <span data-i18n="navContact">Contact</span>
           <span class="mobile-arrow" aria-hidden="true">↗</span>
         </a>
       </nav>
@@ -116,12 +116,12 @@
   <main id="top" class="about-main">
     <section class="about-hero">
       <div class="about-inner">
-        <p class="intro-eyebrow">theonegrain.com · About Us</p>
-        <h1 class="intro-headline">
+        <p class="intro-eyebrow" data-i18n="aboutEyebrow">theonegrain.com · About Us</p>
+        <h1 class="intro-headline" data-i18n-html="aboutHeadline">
           We make brands,<br />
           We animate your logo
         </h1>
-        <p class="intro-copy about-lead">
+        <p class="intro-copy about-lead" data-i18n="aboutLead">
           One Grain is an independent brand identity and logo motion studio. We partner directly with founders and ambitious companies around the world to craft memorable marks, cohesive visual systems, and kinetic logos built to last.
         </p>
       </div>
@@ -131,24 +131,24 @@
       <div class="about-inner about-grid">
         <article class="about-block">
           <p class="about-block-index">01</p>
-          <h2 class="about-block-title">Craft over noise</h2>
-          <p class="about-block-text">
+          <h2 class="about-block-title" data-i18n="aboutBlock1Title">Craft over noise</h2>
+          <p class="about-block-text" data-i18n="aboutBlock1Text">
             Every strong brand begins with a single clear idea — one grain. We strip away visual clutter to build distinctive symbols, bespoke typography, and clear guidelines that hold up from billboards to mobile icons.
           </p>
         </article>
 
         <article class="about-block">
           <p class="about-block-index">02</p>
-          <h2 class="about-block-title">Marks in motion</h2>
-          <p class="about-block-text">
+          <h2 class="about-block-title" data-i18n="aboutBlock2Title">Marks in motion</h2>
+          <p class="about-block-text" data-i18n="aboutBlock2Text">
             Static logos live in a moving world. Alongside brand identity systems, we animate your logo with custom timing curves, weight, and rhythm so your brand feels unmistakable across screens, films, and digital products.
           </p>
         </article>
 
         <article class="about-block">
           <p class="about-block-index">03</p>
-          <h2 class="about-block-title">Direct collaboration</h2>
-          <p class="about-block-text">
+          <h2 class="about-block-title" data-i18n="aboutBlock3Title">Direct collaboration</h2>
+          <p class="about-block-text" data-i18n="aboutBlock3Text">
             No layers of account managers. You work directly with the studio from first sketch to final brand book and motion master files — remote worldwide, across English, Kurdish, and Arabic brand systems.
           </p>
         </article>
@@ -162,15 +162,10 @@
       <a href="./index.html" class="footer-wordmark" id="footerLogo" aria-label="one grain — home"></a>
 
       <div class="footer-bottom">
-        <p class="footer-copyright">
-          ©2026<br />
-          theonegrain.com
-        </p>
-
         <div class="footer-links-wrap">
           <div class="footer-link-col">
-            <a href="./index.html#work">Brand Identity</a>
-            <a href="./index.html#motion">Logo Motion</a>
+            <a href="./index.html#work" data-i18n="navBrandIdentity">Brand Identity</a>
+            <a href="./index.html#motion" data-i18n="navLogoMotion">Logo Motion</a>
           </div>
           <div class="footer-link-col">
             <a data-channel="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -179,6 +174,17 @@
             <a data-channel="email" id="footerEmailLink">Email</a>
           </div>
         </div>
+      </div>
+
+      <div class="footer-legal-row">
+        <div class="footer-legal-left">
+          <p class="footer-copyright">©2026 theonegrain.com</p>
+          <nav class="footer-legal-links" aria-label="Legal">
+            <a href="./legal.html#privacy" data-page-transition data-i18n="footerPrivacy">Privacy Policy</a>
+            <a href="./legal.html#legal" data-page-transition data-i18n="footerLegal">Legal &amp; Copyright</a>
+          </nav>
+        </div>
+        <div class="footer-lang-picker" id="footerLangBar" aria-label="Language switcher"></div>
       </div>
     </div>
   </footer>
