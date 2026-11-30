@@ -28,59 +28,87 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body class="about-page">
-  <!-- Minimal Fixed Header -->
+  <!-- Clean Fixed Header (Apple-grade clarity + One Grain identity) -->
   <header class="topbar" id="topbar">
     <div class="topbar-inner">
-      <a href="./index.html" class="brand-logo" id="headerLogo" aria-label="one grain"></a>
-      <nav class="topbar-switcher" aria-label="Sections">
-        <a href="./index.html#work" class="switcher-pill">Brand Identity</a>
-        <a href="./index.html#motion" class="switcher-pill">Logo Motion</a>
+      <a href="./index.html" class="brand-logo" id="headerLogo" aria-label="One Grain" data-page-transition></a>
+
+      <nav class="topbar-nav" id="topbarNav" aria-label="Primary">
+        <a href="./index.html#work" class="nav-link" data-menu="work" data-page-transition>Brand Identity</a>
+        <a href="./index.html#motion" class="nav-link" data-menu="motion" data-page-transition>Logo Motion</a>
+        <button type="button" class="nav-link" data-menu="portfolio">Logo Portfolio</button>
+        <a href="./about.html" class="nav-link is-current" data-menu="about" aria-current="page">About Us</a>
       </nav>
+
       <div class="topbar-right">
-        <a href="#contact" class="nav-cta">Contact</a>
-        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="sideDrawer">
-          <span></span>
+        <button type="button" class="icon-btn search-toggle" id="searchToggle" aria-label="Search projects" aria-expanded="false" aria-controls="navCurtain">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.2" />
+            <line x1="20.5" y1="20.5" x2="16.2" y2="16.2" />
+          </svg>
+        </button>
+        <a href="./contact.html" class="nav-cta" data-page-transition>Contact</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileSheet">
           <span></span>
           <span></span>
         </button>
       </div>
+    </div>
+
+    <!-- Frosted-glass Dropdown Curtain (Hover menus & Live Search) -->
+    <div class="nav-curtain" id="navCurtain" aria-hidden="true">
+      <div class="nav-curtain-inner" id="navCurtainInner"></div>
     </div>
   </header>
 
-  <!-- Slide-out Side Drawer -->
-  <div class="side-drawer-backdrop" id="drawerBackdrop" hidden></div>
-  <aside class="side-drawer" id="sideDrawer" aria-label="Studio Menu" aria-hidden="true">
-    <div class="side-drawer-header">
-      <span class="side-drawer-label">Menu</span>
-      <button type="button" class="side-drawer-close" id="drawerClose" aria-label="Close menu">✕</button>
-    </div>
+  <div class="nav-scrim" id="navScrim" hidden></div>
 
-    <nav class="side-drawer-nav" aria-label="Drawer navigation">
-      <div class="drawer-accordion" id="portfolioAccordion">
-        <button type="button" class="drawer-item drawer-accordion-btn" id="portfolioToggle" aria-expanded="false" aria-controls="portfolioYears">
-          <span>Logo Portfolio</span>
-          <span class="drawer-chevron" aria-hidden="true">+</span>
-        </button>
-        <div class="drawer-sublist" id="portfolioYears" hidden>
-          <!-- Populated from STUDIO_CONFIG.portfolioPdfs -->
+  <!-- Apple-style Clean Full-Screen Mobile Menu Sheet -->
+  <div class="mobile-sheet" id="mobileSheet" aria-label="Mobile menu" aria-hidden="true">
+    <div class="mobile-sheet-inner">
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <div class="mobile-accordion" data-mobile-group="work">
+          <button type="button" class="mobile-nav-item" aria-expanded="false">
+            <span>Brand Identity</span>
+            <span class="mobile-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="mobile-sublist" id="mobileWorkList" hidden></div>
         </div>
-      </div>
 
-      <a href="./about.html" class="drawer-item is-current" aria-current="page">
-        <span>About Us</span>
-        <span class="drawer-arrow" aria-hidden="true">↗</span>
-      </a>
-    </nav>
+        <div class="mobile-accordion" data-mobile-group="motion">
+          <button type="button" class="mobile-nav-item" aria-expanded="false">
+            <span>Logo Motion</span>
+            <span class="mobile-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="mobile-sublist" id="mobileMotionList" hidden></div>
+        </div>
 
-    <div class="side-drawer-footer">
-      <p class="side-drawer-foot-label">Direct Contact</p>
-      <div class="side-drawer-channels">
+        <div class="mobile-accordion" data-mobile-group="portfolio">
+          <button type="button" class="mobile-nav-item" aria-expanded="false">
+            <span>Logo Portfolio</span>
+            <span class="mobile-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="mobile-sublist" id="mobilePortfolioList" hidden></div>
+        </div>
+
+        <a href="./about.html" class="mobile-nav-item is-current" aria-current="page" data-close-mobile>
+          <span>About Us</span>
+          <span class="mobile-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a href="./contact.html" class="mobile-nav-item" data-page-transition>
+          <span>Contact</span>
+          <span class="mobile-arrow" aria-hidden="true">↗</span>
+        </a>
+      </nav>
+
+      <div class="mobile-sheet-footer">
         <a data-channel="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
         <a data-channel="telegram" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
         <a data-channel="email">Email ↗</a>
       </div>
     </div>
-  </aside>
+  </div>
 
   <main id="top" class="about-main">
     <section class="about-hero">

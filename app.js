@@ -69,9 +69,10 @@ function hydrateContacts() {
     if (urls[ch]) el.setAttribute("href", urls[ch]);
   });
 
-  const footerEmailLink = document.getElementById("footerEmailLink");
-  if (footerEmailLink) {
-    footerEmailLink.addEventListener("click", async () => {
+  ["footerEmailLink", "contactEmailCard"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(email);
         showToast(`Copied ${email}`);
@@ -79,7 +80,7 @@ function hydrateContacts() {
         // Fallback to mailto link naturally
       }
     });
-  }
+  });
 }
 
 let toastTimer;
@@ -93,95 +94,514 @@ function showToast(msg) {
 }
 
 /* ================================
-   2b. Slide-out Side Drawer Menu
+   2b. Unified Navigation Experience
+   (Hover Curtains, Live Search, Mobile 2-Line Sheet, Smooth Page Transitions)
    ================================ */
-function initSideDrawer() {
-  const toggleBtn = document.getElementById("menuToggle");
-  const closeBtn = document.getElementById("drawerClose");
-  const drawer = document.getElementById("sideDrawer");
-  const backdrop = document.getElementById("drawerBackdrop");
-  const accordion = document.getElementById("portfolioAccordion");
-  const portfolioToggle = document.getElementById("portfolioToggle");
-  const portfolioYears = document.getElementById("portfolioYears");
+let workStackSection = null;
+let motionStackSection = null;
 
-  if (!toggleBtn || !drawer || !backdrop) return;
+function navigateWithTransition(href) {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reducedMotion) {
+    window.location.href = href;
+    return;
+  }
+  document.body.classList.add("is-page-leaving");
+  setTimeout(() => {
+    window.location.href = href;
+  }, 220);
+}
 
-  // Populate yearly Logo Portfolio PDFs from config.js
-  if (portfolioYears) {
-    const years = STUDIO_CONFIG.portfolioPdfs || [
-      { year: "2025–2026", pdfUrl: "" },
-      { year: "2026–2027", pdfUrl: "" },
-    ];
+function jumpToStackItem(section, idx) {
+  const targetSection = section === "motion" ? motionStackSection : workStackSection;
+  if (targetSection?.scrollToIndex) {
+    targetSection.scrollToIndex(idx);
+  } else {
+    navigateWithTransition(`./index.html#project=${section}:${idx}`);
+  }
+}
 
-    portfolioYears.innerHTML = years
+function initPageTransitions() {
+  document.querySelectorAll("a[data-page-transition]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      const href = link.getAttribute("href");
+      if (!href || href.startsWith("#")) return;
+      e.preventDefault();
+      navigateWithTransition(href);
+    });
+  });
+
+  // Reset if user navigates back via browser bfcache
+  window.addEventListener("pageshow", () => {
+    document.body.classList.remove("is-page-leaving");
+  });
+}
+
+function initNavigationExperience() {
+  const topbar = document.getElementById("topbar");
+  const curtain = document.getElementById("navCurtain");
+  const curtainInner = document.getElementById("navCurtainInner");
+  const scrim = document.getElementById("navScrim");
+  const searchToggle = document.getElementById("searchToggle");
+  const navTriggers = Array.from(document.querySelectorAll("#topbarNav [data-menu]"));
+
+  const menuToggle = document.getElementById("menuToggle");
+  const mobileSheet = document.getElementById("mobileSheet");
+  const mobileWorkList = document.getElementById("mobileWorkList");
+  const mobileMotionList = document.getElementById("mobileMotionList");
+  const mobilePortfolioList = document.getElementById("mobilePortfolioList");
+
+  const portfolioYears = STUDIO_CONFIG.portfolioPdfs || [
+    { year: "2025–2026", pdfUrl: "" },
+    { year: "2026–2027", pdfUrl: "" },
+  ];
+
+  const allSearchable = [
+    ...PROJECTS.map((p, idx) => ({
+      section: "work",
+      sectionLabel: "Brand Identity",
+      idx,
+      client: p.client,
+      title: p.title,
+      scope: p.scope,
+      year: p.year,
+      bg: p.bg,
+      media: p.media,
+      isVideo: false,
+      searchText: `${p.client} ${p.title} ${p.scope} ${p.description} ${p.id}`.toLowerCase(),
+    })),
+    ...MOTION_PROJECTS.map((p, idx) => ({
+      section: "motion",
+      sectionLabel: "Logo Motion",
+      idx,
+      client: p.client,
+      title: p.title,
+      scope: p.scope,
+      year: p.year,
+      bg: p.bg,
+      media: p.media,
+      isVideo: true,
+      searchText: `${p.client} ${p.title} ${p.scope} ${p.description}`.toLowerCase(),
+    })),
+  ];
+
+  let activeMenu = null;
+  let closeTimer = null;
+
+  function setScrimVisible(visible) {
+    if (!scrim) return;
+    if (visible) {
+      scrim.hidden = false;
+      requestAnimationFrame(() => scrim.classList.add("is-open"));
+    } else {
+      scrim.classList.remove("is-open");
+      setTimeout(() => {
+        if (!curtain?.classList.contains("is-open")) {
+          scrim.hidden = true;
+        }
+      }, 280);
+    }
+  }
+
+  function closeCurtain() {
+    clearTimeout(closeTimer);
+    activeMenu = null;
+    curtain?.classList.remove("is-open");
+    curtain?.setAttribute("aria-hidden", "true");
+    topbar?.classList.remove("is-curtain-open");
+    searchToggle?.classList.remove("is-active");
+    searchToggle?.setAttribute("aria-expanded", "false");
+    navTriggers.forEach((t) => t.classList.remove("is-active"));
+    setScrimVisible(false);
+  }
+
+  function renderWorkMenu() {
+    const cards = PROJECTS.map(
+      (p, idx) => `
+      <button type="button" class="curtain-card" data-jump-section="work" data-jump-idx="${idx}">
+        <span class="curtain-thumb" style="--thumb-bg:${escapeHtml(p.bg || "#163300")}">
+          <img src="${escapeHtml(p.media)}" alt="${escapeHtml(p.client)}" loading="lazy" />
+        </span>
+        <span class="curtain-card-text">
+          <span class="curtain-card-title">${escapeHtml(p.client)}</span>
+          <span class="curtain-card-sub">${escapeHtml(p.scope)}</span>
+        </span>
+      </button>
+    `
+    ).join("");
+
+    return `
+      <p class="curtain-eyebrow">Brand Identity · ${PROJECTS.length} Selected Marks</p>
+      <div class="curtain-grid">${cards}</div>
+      <div class="curtain-footer">
+        <a href="${workStackSection ? "#work" : "./index.html#work"}" class="curtain-all-link" data-close-curtain ${workStackSection ? "" : "data-page-transition"}>Explore All Brand Identity →</a>
+      </div>
+    `;
+  }
+
+  function renderMotionMenu() {
+    const items = MOTION_PROJECTS.map(
+      (p, idx) => `
+      <button type="button" class="curtain-text-item" data-jump-section="motion" data-jump-idx="${idx}">
+        <span class="curtain-text-title">${escapeHtml(p.client)}</span>
+        <span class="curtain-text-sub">${escapeHtml(p.scope)}</span>
+      </button>
+    `
+    ).join("");
+
+    return `
+      <p class="curtain-eyebrow">Logo Motion</p>
+      <div class="curtain-list">${items}</div>
+      <div class="curtain-footer">
+        <a href="${motionStackSection ? "#motion" : "./index.html#motion"}" class="curtain-all-link" data-close-curtain ${motionStackSection ? "" : "data-page-transition"}>Explore All Logo Motion →</a>
+      </div>
+    `;
+  }
+
+  function renderPortfolioMenu() {
+    const items = portfolioYears
       .map((item) => {
+        const shortYear = (item.year.match(/(\d{2})\s*$/) || ["", item.year])[1];
         if (item.pdfUrl) {
           return `
-            <a class="drawer-year-btn" href="${escapeHtml(item.pdfUrl)}" target="_blank" rel="noopener noreferrer">
-              <span>${escapeHtml(item.year)}</span>
-              <span class="drawer-year-tag">PDF ↗</span>
+            <a class="curtain-text-item" href="${escapeHtml(item.pdfUrl)}" target="_blank" rel="noopener noreferrer" data-close-curtain>
+              <span class="curtain-text-title">Logo Portfolio</span>
+              <span class="curtain-text-year">${escapeHtml(shortYear)}</span>
+              <span class="curtain-text-sub">${escapeHtml(item.year)}</span>
             </a>
           `;
         }
         return `
-          <button type="button" class="drawer-year-btn" data-pending-year="${escapeHtml(item.year)}">
-            <span>${escapeHtml(item.year)}</span>
-            <span class="drawer-year-tag">PDF</span>
+          <button type="button" class="curtain-text-item" data-pending-year="${escapeHtml(item.year)}">
+            <span class="curtain-text-title">Logo Portfolio</span>
+            <span class="curtain-text-year">${escapeHtml(shortYear)}</span>
+            <span class="curtain-text-sub">${escapeHtml(item.year)}</span>
           </button>
         `;
       })
       .join("");
 
-    portfolioYears.querySelectorAll("[data-pending-year]").forEach((btn) => {
+    return `
+      <p class="curtain-eyebrow">Logo Portfolio</p>
+      <div class="curtain-list">${items}</div>
+    `;
+  }
+
+  function renderAboutMenu() {
+    return `
+      <p class="curtain-eyebrow">About One Grain</p>
+      <div class="curtain-about-wrap">
+        <p class="curtain-about-lead">
+          An independent brand identity and logo motion studio working directly with ambitious companies worldwide.
+        </p>
+        <p class="curtain-about-sub">
+          From bespoke symbols and typography to kinetic logo reveals — crafted with clarity across English, Kurdish, and Arabic brand systems.
+        </p>
+        <a href="./about.html" class="curtain-see-more" data-close-curtain data-page-transition>See more →</a>
+      </div>
+    `;
+  }
+
+  function renderSearchResults(query = "") {
+    const q = query.trim().toLowerCase();
+    const matches = q
+      ? allSearchable.filter((item) => item.searchText.includes(q))
+      : allSearchable.slice(0, 6);
+
+    if (!matches.length) {
+      return `<p class="search-empty">No projects found for "${escapeHtml(query.trim())}".</p>`;
+    }
+
+    const label = q
+      ? `${matches.length} ${matches.length === 1 ? "result" : "results"}`
+      : "Quick Links";
+
+    const cards = matches
+      .map(
+        (item) => `
+      <button type="button" class="curtain-card" data-jump-section="${item.section}" data-jump-idx="${item.idx}">
+        <span class="curtain-thumb" style="--thumb-bg:${escapeHtml(item.bg || "#163300")}">
+          ${item.isVideo ? "▶" : `<img src="${escapeHtml(item.media)}" alt="${escapeHtml(item.client)}" loading="lazy" />`}
+        </span>
+        <span class="curtain-card-text">
+          <span class="curtain-card-title">${escapeHtml(item.client)}</span>
+          <span class="curtain-card-sub">${escapeHtml(item.sectionLabel)} · ${escapeHtml(item.scope)}</span>
+        </span>
+      </button>
+    `
+      )
+      .join("");
+
+    return `
+      <p class="curtain-eyebrow">${escapeHtml(label)}</p>
+      <div class="curtain-grid">${cards}</div>
+    `;
+  }
+
+  function renderSearchMenu() {
+    return `
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7.2" />
+          <line x1="20.5" y1="20.5" x2="16.2" y2="16.2" />
+        </svg>
+        <input type="search" class="search-input" id="projectSearchInput" placeholder="Search projects..." autocomplete="off" spellcheck="false" />
+      </div>
+      <div id="searchResultsWrap">${renderSearchResults("")}</div>
+    `;
+  }
+
+  function bindCurtainActions() {
+    if (!curtainInner) return;
+
+    curtainInner.querySelectorAll("[data-jump-section]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sec = btn.getAttribute("data-jump-section");
+        const idx = Number(btn.getAttribute("data-jump-idx"));
+        closeCurtain();
+        jumpToStackItem(sec, idx);
+      });
+    });
+
+    curtainInner.querySelectorAll("[data-pending-year]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const yr = btn.getAttribute("data-pending-year");
         showToast(`${yr} Logo Portfolio PDF — coming soon`);
       });
     });
-  }
 
-  function openDrawer() {
-    backdrop.hidden = false;
-    requestAnimationFrame(() => {
-      backdrop.classList.add("is-open");
-      drawer.classList.add("is-open");
+    curtainInner.querySelectorAll("[data-close-curtain]").forEach((el) => {
+      el.addEventListener("click", () => closeCurtain());
     });
-    drawer.setAttribute("aria-hidden", "false");
-    toggleBtn.setAttribute("aria-expanded", "true");
-    document.body.style.overflow = "hidden";
+
+    curtainInner.querySelectorAll("a[data-page-transition]").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        const href = link.getAttribute("href");
+        if (!href || href.startsWith("#")) return;
+        e.preventDefault();
+        closeCurtain();
+        navigateWithTransition(href);
+      });
+    });
+
+    const searchInput = curtainInner.querySelector("#projectSearchInput");
+    const resultsWrap = curtainInner.querySelector("#searchResultsWrap");
+    const closeSearchBtn = curtainInner.querySelector("#searchCloseBtn");
+
+    if (searchInput && resultsWrap) {
+      searchInput.addEventListener("input", () => {
+        resultsWrap.innerHTML = renderSearchResults(searchInput.value);
+        resultsWrap.querySelectorAll("[data-jump-section]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const sec = btn.getAttribute("data-jump-section");
+            const idx = Number(btn.getAttribute("data-jump-idx"));
+            closeCurtain();
+            jumpToStackItem(sec, idx);
+          });
+        });
+      });
+
+      requestAnimationFrame(() => searchInput.focus());
+    }
+
+    closeSearchBtn?.addEventListener("click", closeCurtain);
   }
 
-  function closeDrawer() {
-    backdrop.classList.remove("is-open");
-    drawer.classList.remove("is-open");
-    drawer.setAttribute("aria-hidden", "true");
-    toggleBtn.setAttribute("aria-expanded", "false");
-    document.body.style.overflow = "";
-    setTimeout(() => {
-      if (!drawer.classList.contains("is-open")) {
-        backdrop.hidden = true;
-      }
-    }, 300);
+  function openCurtain(menuType) {
+    if (!curtain || !curtainInner) return;
+    clearTimeout(closeTimer);
+    closeMobileSheet();
+
+    const wasAlreadyOpen = curtain.classList.contains("is-open");
+    if (activeMenu === menuType && wasAlreadyOpen) return;
+    activeMenu = menuType;
+
+    if (menuType === "work") curtainInner.innerHTML = renderWorkMenu();
+    else if (menuType === "motion") curtainInner.innerHTML = renderMotionMenu();
+    else if (menuType === "portfolio") curtainInner.innerHTML = renderPortfolioMenu();
+    else if (menuType === "about") curtainInner.innerHTML = renderAboutMenu();
+    else if (menuType === "search") curtainInner.innerHTML = renderSearchMenu();
+
+    bindCurtainActions();
+
+    if (wasAlreadyOpen) {
+      curtainInner.classList.remove("is-swapping");
+      void curtainInner.offsetWidth;
+      curtainInner.classList.add("is-swapping");
+    } else {
+      curtainInner.classList.remove("is-swapping");
+    }
+
+    navTriggers.forEach((t) => t.classList.toggle("is-active", t.dataset.menu === menuType));
+    searchToggle?.classList.toggle("is-active", menuType === "search");
+    searchToggle?.setAttribute("aria-expanded", String(menuType === "search"));
+
+    curtain.classList.add("is-open");
+    curtain.setAttribute("aria-hidden", "false");
+    topbar?.classList.add("is-curtain-open");
+    setScrimVisible(true);
   }
 
-  toggleBtn.addEventListener("click", openDrawer);
-  closeBtn?.addEventListener("click", closeDrawer);
-  backdrop.addEventListener("click", closeDrawer);
+  function scheduleClose() {
+    if (activeMenu === "search") return;
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => closeCurtain(), 150);
+  }
 
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && drawer.classList.contains("is-open")) {
-      closeDrawer();
+  navTriggers.forEach((trigger) => {
+    const menuType = trigger.dataset.menu;
+    trigger.addEventListener("mouseenter", () => {
+      if (window.innerWidth > 768) openCurtain(menuType);
+    });
+    trigger.addEventListener("focus", () => {
+      if (window.innerWidth > 768) openCurtain(menuType);
+    });
+    if (trigger.tagName === "BUTTON") {
+      trigger.addEventListener("click", () => {
+        if (activeMenu === menuType) closeCurtain();
+        else openCurtain(menuType);
+      });
+    } else {
+      trigger.addEventListener("click", () => closeCurtain());
     }
   });
 
-  if (portfolioToggle && portfolioYears && accordion) {
-    portfolioToggle.addEventListener("click", () => {
-      const expanded = portfolioToggle.getAttribute("aria-expanded") === "true";
-      portfolioToggle.setAttribute("aria-expanded", String(!expanded));
-      accordion.classList.toggle("is-expanded", !expanded);
-      portfolioYears.hidden = expanded;
-    });
+  topbar?.addEventListener("mouseenter", () => clearTimeout(closeTimer));
+  topbar?.addEventListener("mouseleave", scheduleClose);
+  scrim?.addEventListener("click", closeCurtain);
+
+  searchToggle?.addEventListener("click", () => {
+    if (activeMenu === "search") closeCurtain();
+    else openCurtain("search");
+  });
+
+  // Keyboard shortcuts: Escape closes curtain/mobile sheet; Cmd/Ctrl+K opens search
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (activeMenu) closeCurtain();
+      if (mobileSheet?.classList.contains("is-open")) closeMobileSheet();
+    } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (activeMenu === "search") closeCurtain();
+      else openCurtain("search");
+    }
+  });
+
+  // Mobile 2-line Apple-style Menu Sheet
+  function openMobileSheet() {
+    if (!mobileSheet || !menuToggle) return;
+    closeCurtain();
+    mobileSheet.classList.add("is-open");
+    mobileSheet.setAttribute("aria-hidden", "false");
+    menuToggle.classList.add("is-open");
+    menuToggle.setAttribute("aria-expanded", "true");
+    topbar?.classList.add("is-mobile-open");
+    document.body.style.overflow = "hidden";
   }
+
+  function closeMobileSheet() {
+    if (!mobileSheet || !menuToggle) return;
+    mobileSheet.classList.remove("is-open");
+    mobileSheet.setAttribute("aria-hidden", "true");
+    menuToggle.classList.remove("is-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    topbar?.classList.remove("is-mobile-open");
+    document.body.style.overflow = "";
+  }
+
+  menuToggle?.addEventListener("click", () => {
+    if (mobileSheet?.classList.contains("is-open")) closeMobileSheet();
+    else openMobileSheet();
+  });
+
+  // Populate Mobile Sublists (Brand Identity, Logo Motion, Logo Portfolio)
+  if (mobileWorkList) {
+    mobileWorkList.innerHTML = PROJECTS.map(
+      (p, idx) => `
+      <button type="button" class="mobile-sub-btn" data-mobile-jump="work" data-jump-idx="${idx}">
+        <span class="mobile-sub-thumb" style="--thumb-bg:${escapeHtml(p.bg || "#163300")}">
+          <img src="${escapeHtml(p.media)}" alt="${escapeHtml(p.client)}" loading="lazy" />
+        </span>
+        <span>${escapeHtml(p.client)}</span>
+      </button>
+    `
+    ).join("");
+  }
+
+  if (mobileMotionList) {
+    mobileMotionList.innerHTML = MOTION_PROJECTS.map(
+      (p, idx) => `
+      <button type="button" class="mobile-sub-btn" data-mobile-jump="motion" data-jump-idx="${idx}">
+        <span>${escapeHtml(p.client)}</span>
+      </button>
+    `
+    ).join("");
+  }
+
+  if (mobilePortfolioList) {
+    mobilePortfolioList.innerHTML = portfolioYears
+      .map((item) => {
+        const shortYear = (item.year.match(/(\d{2})\s*$/) || ["", item.year])[1];
+        if (item.pdfUrl) {
+          return `
+            <a class="mobile-sub-btn" href="${escapeHtml(item.pdfUrl)}" target="_blank" rel="noopener noreferrer" data-close-mobile>
+              <span>Logo Portfolio</span>
+              <span class="curtain-text-year">${escapeHtml(shortYear)}</span>
+            </a>
+          `;
+        }
+        return `
+          <button type="button" class="mobile-sub-btn" data-pending-year="${escapeHtml(item.year)}">
+            <span>Logo Portfolio</span>
+            <span class="curtain-text-year">${escapeHtml(shortYear)}</span>
+          </button>
+        `;
+      })
+      .join("");
+  }
+
+  mobileSheet?.querySelectorAll(".mobile-accordion").forEach((acc) => {
+    const btn = acc.querySelector(".mobile-nav-item");
+    const list = acc.querySelector(".mobile-sublist");
+    btn?.addEventListener("click", () => {
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!expanded));
+      acc.classList.toggle("is-expanded", !expanded);
+      if (list) list.hidden = expanded;
+    });
+  });
+
+  mobileSheet?.querySelectorAll("[data-mobile-jump]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const sec = btn.getAttribute("data-mobile-jump");
+      const idx = Number(btn.getAttribute("data-jump-idx"));
+      closeMobileSheet();
+      jumpToStackItem(sec, idx);
+    });
+  });
+
+  mobileSheet?.querySelectorAll("[data-pending-year]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const yr = btn.getAttribute("data-pending-year");
+      showToast(`${yr} Logo Portfolio PDF — coming soon`);
+    });
+  });
+
+  mobileSheet?.querySelectorAll("[data-close-mobile]").forEach((el) => {
+    el.addEventListener("click", closeMobileSheet);
+  });
+
+  window.addEventListener(
+    "resize",
+    () => {
+      if (window.innerWidth > 768 && mobileSheet?.classList.contains("is-open")) {
+        closeMobileSheet();
+      }
+    },
+    { passive: true }
+  );
 }
 
 /* ================================
@@ -226,7 +646,7 @@ function openGuideline(projectId, updateHash = true) {
       <div class="guideline-topbar">
         <span class="guideline-topbar-meta">Brand Guideline · ${String(idx + 1).padStart(2, "0")} / ${String(PROJECTS.length).padStart(2, "0")}</span>
         <div class="guideline-topbar-actions">
-          <button type="button" class="guideline-close-btn" id="closeGuidelineBtn" aria-label="Close guideline">Close ✕</button>
+          <button type="button" class="guideline-close-btn" id="closeGuidelineBtn" aria-label="Close guideline">✕</button>
         </div>
       </div>
 
@@ -331,8 +751,6 @@ function initGuidelineModal() {
    3b. Hero Interactive Logo Strip
    (Wise.design hover-expand strip)
    ================================ */
-let workStackSection = null;
-
 function initHeroLogoStrip() {
   const strip = document.getElementById("heroStrip");
   if (!strip || !PROJECTS.length) return;
@@ -610,8 +1028,6 @@ function createStackSection({ trackId, stickyId, deckId, items }) {
 
 function initAllStackSections() {
   const topbar = document.getElementById("topbar");
-  const switcherPills = Array.from(document.querySelectorAll("#topbarSwitcher .switcher-pill"));
-  const motionSectionEl = document.getElementById("motion");
 
   workStackSection = createStackSection({
     trackId: "workTrack",
@@ -620,7 +1036,7 @@ function initAllStackSections() {
     items: PROJECTS,
   });
 
-  const motionStackSection = createStackSection({
+  motionStackSection = createStackSection({
     trackId: "motionTrack",
     stickyId: "motionSticky",
     deckId: "motionDeck",
@@ -629,25 +1045,9 @@ function initAllStackSections() {
 
   const sections = [workStackSection, motionStackSection].filter(Boolean);
 
-  function syncSwitcher() {
-    if (!switcherPills.length || !motionSectionEl) return;
-    const motionTop = motionSectionEl.getBoundingClientRect().top;
-    const activeSection = motionTop <= window.innerHeight * 0.45 ? "motion" : "work";
-    switcherPills.forEach((pill) => {
-      pill.classList.toggle("is-active", pill.dataset.section === activeSection);
-    });
-  }
-
-  switcherPills.forEach((pill) => {
-    pill.addEventListener("click", () => {
-      switcherPills.forEach((p) => p.classList.toggle("is-active", p === pill));
-    });
-  });
-
   function updateAll() {
     topbar?.classList.toggle("is-scrolled", window.scrollY > 24);
     sections.forEach((s) => s.update());
-    syncSwitcher();
   }
 
   function measureAll() {
@@ -669,6 +1069,13 @@ function initAllStackSections() {
   measureAll();
   window.addEventListener("scroll", requestUpdate, { passive: true });
   window.addEventListener("resize", measureAll, { passive: true });
+
+  // Support cross-page deep jumps like index.html#project=work:4
+  const projectMatch = window.location.hash.match(/^#project=(work|motion):(\d+)$/);
+  if (projectMatch) {
+    const [, sec, idxStr] = projectMatch;
+    setTimeout(() => jumpToStackItem(sec, Number(idxStr)), 160);
+  }
 }
 
 /* ================================
@@ -676,8 +1083,9 @@ function initAllStackSections() {
    ================================ */
 hydrateBrandSVGs();
 hydrateContacts();
-initSideDrawer();
-initGuidelineModal();
 initAllStackSections();
+initNavigationExperience();
+initPageTransitions();
+initGuidelineModal();
 initHeroLogoStrip();
 initOpeningSequence();

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — One Grain</title>
+  <meta name="description" content="Start a brand identity or logo motion project directly with One Grain." />
+  <link rel="canonical" href="https://theonegrain.com/contact.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://theonegrain.com/contact.html" />
+  <meta property="og:site_name" content="One Grain" />
+  <meta property="og:title" content="Contact — One Grain" />
+  <meta property="og:description" content="Start a brand identity or logo motion project directly with One Grain." />
+  <meta property="og:image" content="https://theonegrain.com/assets/favicon-192x192.png" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="shortcut icon" href="./favicon.ico?v=2" />
+  <link rel="icon" href="./favicon.ico?v=2" sizes="any" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16x16.png?v=2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png?v=2" />
+  <link rel="icon" type="image/png" sizes="48x48" href="./assets/favicon-48x48.png?v=2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicon-192x192.png?v=2" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=2" />
+  <link rel="mask-icon" href="./assets/logo-mark.svg?v=2" color="#163300" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="about-page contact-page">
+  <!-- Clean Fixed Header -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a href="./index.html" class="brand-logo" id="headerLogo" aria-label="One Grain" data-page-transition></a>
+
+      <nav class="topbar-nav" id="topbarNav" aria-label="Primary">
+        <a href="./index.html#work" class="nav-link" data-menu="work" data-page-transition>Brand Identity</a>
+        <a href="./index.html#motion" class="nav-link" data-menu="motion" data-page-transition>Logo Motion</a>
+        <button type="button" class="nav-link" data-menu="portfolio">Logo Portfolio</button>
+        <a href="./about.html" class="nav-link" data-menu="about" data-page-transition>About Us</a>
+      </nav>
+
+      <div class="topbar-right">
+        <button type="button" class="icon-btn search-toggle" id="searchToggle" aria-label="Search projects" aria-expanded="false" aria-controls="navCurtain">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.2" />
+            <line x1="20.5" y1="20.5" x2="16.2" y2="16.2" />
+          </svg>
+        </button>
+        <a href="./contact.html" class="nav-cta" aria-current="page">Contact</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileSheet">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-curtain" id="navCurtain" aria-hidden="true">
+      <div class="nav-curtain-inner" id="navCurtainInner"></div>
+    </div>
+  </header>
+
+  <div class="nav-scrim" id="navScrim" hidden></div>
+
+  <!-- Apple-style Clean Full-Screen Mobile Menu Sheet -->
+  <div class="mobile-sheet" id="mobileSheet" aria-label="Mobile menu" aria-hidden="true">
+    <div class="mobile-sheet-inner">
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <div class="mobile-accordion" data-mobile-group="work">
+          <button type="button" class="mobile-nav-item" aria-expanded="false">
+            <span>Brand Identity</span>
+            <span class="mobile-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="mobile-sublist" id="mobileWorkList" hidden></div>
+        </div>
+
+        <div class="mobile-accordion" data-mobile-group="motion">
+          <button type="button" class="mobile-nav-item" aria-expanded="false">
+            <span>Logo Motion</span>
+            <span class="mobile-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="mobile-sublist" id="mobileMotionList" hidden></div>
+        </div>
+
+        <div class="mobile-accordion" data-mobile-group="portfolio">
+          <button type="button" class="mobile-nav-item" aria-expanded="false">
+            <span>Logo Portfolio</span>
+            <span class="mobile-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="mobile-sublist" id="mobilePortfolioList" hidden></div>
+        </div>
+
+        <a href="./about.html" class="mobile-nav-item" data-page-transition>
+          <span>About Us</span>
+          <span class="mobile-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a href="./contact.html" class="mobile-nav-item is-current" aria-current="page" data-close-mobile>
+          <span>Contact</span>
+          <span class="mobile-arrow" aria-hidden="true">↗</span>
+        </a>
+      </nav>
+
+      <div class="mobile-sheet-footer">
+        <a data-channel="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+        <a data-channel="telegram" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+        <a data-channel="email">Email ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="top" class="about-main">
+    <section class="about-hero contact-hero">
+      <div class="about-inner">
+        <p class="intro-eyebrow">theonegrain.com · Contact</p>
+        <h1 class="intro-headline">
+          Let’s build your<br />
+          next brand together
+        </h1>
+        <p class="intro-copy about-lead">
+          Reach out directly for brand identity, logo motion, or complete visual systems. Global, remote worldwide — fast and direct communication with the studio.
+        </p>
+      </div>
+    </section>
+
+    <section class="about-details" aria-label="Direct contact channels">
+      <div class="about-inner contact-grid">
+        <a class="contact-card" data-channel="whatsapp" target="_blank" rel="noopener noreferrer">
+          <div class="contact-card-top">
+            <span class="contact-card-index">01</span>
+            <span class="contact-card-arrow" aria-hidden="true">↗</span>
+          </div>
+          <h2 class="contact-card-title">WhatsApp</h2>
+          <p class="contact-card-meta">+964 770 111 4273</p>
+          <p class="contact-card-desc">Fastest way to start a conversation, share references, or discuss timelines.</p>
+        </a>
+
+        <a class="contact-card" data-channel="telegram" target="_blank" rel="noopener noreferrer">
+          <div class="contact-card-top">
+            <span class="contact-card-index">02</span>
+            <span class="contact-card-arrow" aria-hidden="true">↗</span>
+          </div>
+          <h2 class="contact-card-title">Telegram</h2>
+          <p class="contact-card-meta">@Akarhadi</p>
+          <p class="contact-card-desc">Direct studio chat for quick project briefs, logo motion previews, and files.</p>
+        </a>
+
+        <a class="contact-card" data-channel="email" id="contactEmailCard">
+          <div class="contact-card-top">
+            <span class="contact-card-index">03</span>
+            <span class="contact-card-arrow" aria-hidden="true">↗</span>
+          </div>
+          <h2 class="contact-card-title">Email</h2>
+          <p class="contact-card-meta">asoabubakr@icloud.com</p>
+          <p class="contact-card-desc">Send your full project scope, deck, or proposal directly to our studio inbox.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-Bleed Lime Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-inner">
+      <a href="./index.html" class="footer-wordmark" id="footerLogo" aria-label="One Grain — home" data-page-transition></a>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          ©2026<br />
+          theonegrain.com
+        </p>
+
+        <div class="footer-links-wrap">
+          <div class="footer-link-col">
+            <a href="./index.html#work" data-page-transition>Brand Identity</a>
+            <a href="./index.html#motion" data-page-transition>Logo Motion</a>
+          </div>
+          <div class="footer-link-col">
+            <a data-channel="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a data-channel="telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a data-channel="email" id="footerEmailLink">Email</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
