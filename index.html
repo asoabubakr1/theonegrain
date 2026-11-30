@@ -28,15 +28,20 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <!-- Wise-style Opening Preloader -->
+  <div class="site-preloader" id="sitePreloader" aria-hidden="true">
+    <div class="preloader-mark" id="preloaderMark"></div>
+  </div>
+
   <!-- Minimal Fixed Header -->
   <header class="topbar" id="topbar">
     <div class="topbar-inner">
       <a href="#top" class="brand-logo" id="headerLogo" aria-label="one grain"></a>
-      <nav class="topbar-nav" aria-label="Navigation">
-        <a href="#work">Brand Identity</a>
-        <a href="#motion">Logo Motion</a>
-        <a href="#contact" class="nav-cta">Contact</a>
+      <nav class="topbar-switcher" id="topbarSwitcher" aria-label="Sections">
+        <a href="#work" class="switcher-pill is-active" data-section="work">Brand Identity</a>
+        <a href="#motion" class="switcher-pill" data-section="motion">Logo Motion</a>
       </nav>
+      <a href="#contact" class="nav-cta">Contact</a>
     </div>
   </header>
 
@@ -53,6 +58,13 @@
           <p class="intro-copy">
             Independent identity, logo motion, and visual systems crafted directly with ambitious companies around the world.
           </p>
+        </div>
+
+        <!-- Wise.design-inspired Interactive Expanding Logo Strip -->
+        <div class="hero-strip-wrap" aria-label="Featured brand logos">
+          <div class="hero-strip" id="heroStrip">
+            <!-- Populated dynamically from projects.js -->
+          </div>
         </div>
 
         <div class="intro-bottom">

@@ -27,14 +27,40 @@ async function hydrateBrandSVGs() {
 
     const headerLogo = document.getElementById("headerLogo");
     const footerLogo = document.getElementById("footerLogo");
+    const preloaderMark = document.getElementById("preloaderMark");
 
     if (headerLogo) {
       headerLogo.innerHTML = `<span class="brand-logo-full">${fullSvg}</span><span class="brand-logo-mark">${markSvg}</span>`;
     }
     if (footerLogo) footerLogo.innerHTML = fullSvg;
+    if (preloaderMark) preloaderMark.innerHTML = markSvg;
   } catch (err) {
     console.warn("Could not load brand SVGs:", err);
   }
+}
+
+function initOpeningSequence() {
+  const preloader = document.getElementById("sitePreloader");
+  const strip = document.getElementById("heroStrip");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const revealSite = () => {
+    if (preloader) {
+      preloader.classList.add("is-leaving");
+      setTimeout(() => preloader.remove(), 560);
+    }
+    requestAnimationFrame(() => {
+      strip?.classList.add("is-entered");
+    });
+  };
+
+  if (reducedMotion) {
+    revealSite();
+    return;
+  }
+
+  // Let the One Grain mark draw in on white, then open the website & glide in the logo strip
+  setTimeout(revealSite, 950);
 }
 
 /* ================================
@@ -220,6 +246,108 @@ function initGuidelineModal() {
 }
 
 /* ================================
+   3b. Hero Interactive Logo Strip
+   (Wise.design hover-expand strip)
+   ================================ */
+let workStackSection = null;
+
+function initHeroLogoStrip() {
+  const strip = document.getElementById("heroStrip");
+  if (!strip || !PROJECTS.length) return;
+
+  const items = PROJECTS.map((project, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "hero-strip-item";
+    btn.style.setProperty("--item-bg", project.bg || "#163300");
+    btn.setAttribute("aria-label", `${project.client} — Jump to project`);
+    btn.innerHTML = `
+      <span class="hero-strip-media">
+        <img src="${escapeHtml(project.media)}" alt="${escapeHtml(project.client)}" loading="eager" decoding="async" />
+      </span>
+      <span class="hero-strip-meta">
+        <span class="hero-strip-title">${escapeHtml(project.client)}</span>
+        <span class="hero-strip-scope">${escapeHtml(project.scope)}</span>
+      </span>
+    `;
+    strip.appendChild(btn);
+    return { btn, project, idx };
+  });
+
+  const DESKTOP_SHIFT = 68; // (232 - 96) / 2
+  let activeIndex = -1;
+
+  function setActive(index) {
+    activeIndex = index;
+    const isMobile = window.innerWidth <= 768;
+
+    items.forEach(({ btn }, i) => {
+      const isCurrent = i === activeIndex;
+      btn.classList.toggle("is-active", isCurrent);
+
+      if (isMobile || activeIndex === -1) {
+        btn.style.transform = "";
+      } else if (i < activeIndex) {
+        btn.style.transform = `translateX(-${DESKTOP_SHIFT}px)`;
+      } else if (i > activeIndex) {
+        btn.style.transform = `translateX(${DESKTOP_SHIFT}px)`;
+      } else {
+        btn.style.transform = "translateX(0)";
+      }
+    });
+  }
+
+  function jumpToProject(idx) {
+    if (workStackSection?.scrollToIndex) {
+      workStackSection.scrollToIndex(idx);
+    } else {
+      document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+
+  items.forEach(({ btn, idx }) => {
+    btn.addEventListener("mouseenter", () => {
+      if (window.innerWidth > 768) setActive(idx);
+    });
+
+    btn.addEventListener("focus", () => {
+      if (window.innerWidth > 768) setActive(idx);
+    });
+
+    btn.addEventListener("click", () => {
+      if (window.innerWidth <= 768) {
+        if (activeIndex === idx) {
+          jumpToProject(idx);
+        } else {
+          setActive(idx);
+          btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
+      } else {
+        jumpToProject(idx);
+      }
+    });
+  });
+
+  strip.addEventListener("mouseleave", () => {
+    if (window.innerWidth > 768) setActive(-1);
+  });
+
+  strip.addEventListener("focusout", (e) => {
+    if (window.innerWidth > 768 && !strip.contains(e.relatedTarget)) {
+      setActive(-1);
+    }
+  });
+
+  window.addEventListener(
+    "resize",
+    () => {
+      if (activeIndex !== -1) setActive(activeIndex);
+    },
+    { passive: true }
+  );
+}
+
+/* ================================
    4. Build Stacking Card Sections
    ================================ */
 function buildVisualContent(project) {
@@ -385,29 +513,59 @@ function createStackSection({ trackId, stickyId, deckId, items }) {
     }
   }
 
-  return { measure, update };
+  function scrollToIndex(idx) {
+    measure();
+    const clampedIdx = Math.max(0, Math.min(count - 1, idx));
+    const stickyTop = parseFloat(getComputedStyle(stickyEl).top) || 100;
+    const trackDocTop = track.getBoundingClientRect().top + window.scrollY;
+    const targetProgress = count > 1 ? clampedIdx / (count - 1) : 0;
+    const targetY = trackDocTop - stickyTop + targetProgress * travel;
+    window.scrollTo({ top: Math.max(0, targetY), behavior: "smooth" });
+  }
+
+  return { measure, update, scrollToIndex };
 }
 
 function initAllStackSections() {
   const topbar = document.getElementById("topbar");
-  const sections = [
-    createStackSection({
-      trackId: "workTrack",
-      stickyId: "workSticky",
-      deckId: "workDeck",
-      items: PROJECTS,
-    }),
-    createStackSection({
-      trackId: "motionTrack",
-      stickyId: "motionSticky",
-      deckId: "motionDeck",
-      items: MOTION_PROJECTS,
-    }),
-  ].filter(Boolean);
+  const switcherPills = Array.from(document.querySelectorAll("#topbarSwitcher .switcher-pill"));
+  const motionSectionEl = document.getElementById("motion");
+
+  workStackSection = createStackSection({
+    trackId: "workTrack",
+    stickyId: "workSticky",
+    deckId: "workDeck",
+    items: PROJECTS,
+  });
+
+  const motionStackSection = createStackSection({
+    trackId: "motionTrack",
+    stickyId: "motionSticky",
+    deckId: "motionDeck",
+    items: MOTION_PROJECTS,
+  });
+
+  const sections = [workStackSection, motionStackSection].filter(Boolean);
+
+  function syncSwitcher() {
+    if (!switcherPills.length || !motionSectionEl) return;
+    const motionTop = motionSectionEl.getBoundingClientRect().top;
+    const activeSection = motionTop <= window.innerHeight * 0.45 ? "motion" : "work";
+    switcherPills.forEach((pill) => {
+      pill.classList.toggle("is-active", pill.dataset.section === activeSection);
+    });
+  }
+
+  switcherPills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      switcherPills.forEach((p) => p.classList.toggle("is-active", p === pill));
+    });
+  });
 
   function updateAll() {
     topbar?.classList.toggle("is-scrolled", window.scrollY > 24);
     sections.forEach((s) => s.update());
+    syncSwitcher();
   }
 
   function measureAll() {
@@ -438,3 +596,5 @@ hydrateBrandSVGs();
 hydrateContacts();
 initGuidelineModal();
 initAllStackSections();
+initHeroLogoStrip();
+initOpeningSequence();
