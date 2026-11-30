@@ -1750,11 +1750,18 @@ body.about-page {
   height: 14px;
 }
 
-.footer-lang-picker.is-open .footer-lang-menu,
-.footer-lang-picker:hover .footer-lang-menu {
+.footer-lang-picker.is-open .footer-lang-menu {
   opacity: 1;
   visibility: visible;
   transform: translateY(0) scale(1);
+}
+
+@media (hover: hover) {
+  .footer-lang-picker:hover .footer-lang-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .footer-lang-btn {
@@ -2531,6 +2538,19 @@ html[dir="rtl"] .curtain-text-item {
 
   .footer-link-col a {
     font-size: 15px;
+  }
+
+  .footer-legal-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .footer-lang-menu {
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+    transform-origin: bottom left;
+    max-width: calc(100vw - 32px);
   }
 
   .guideline-modal {
