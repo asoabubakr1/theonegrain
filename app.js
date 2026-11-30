@@ -856,7 +856,7 @@ function buildVisualContent(project) {
   if (isVideo(src)) {
     return `
       <div class="video-wrap">
-        <video src="${escapeHtml(src)}" autoplay loop muted playsinline preload="auto"
+        <video src="${escapeHtml(src)}" loop muted playsinline preload="metadata"
           aria-label="${escapeHtml(project.client)}"
           ${project.hasAudio ? 'data-has-audio="true"' : ""}
         ></video>
@@ -987,44 +987,78 @@ function createStackSection({ trackId, stickyId, deckId, items }) {
 
   let cardGap = 24;
   let cardHeight = 560;
+  let step = 584;
   let travel = 1;
+  let stickyTop = 100;
+  let trackDocTop = 0;
+  const lastOffsets = new Array(count).fill(-1);
 
   function measure() {
     cardGap = window.innerWidth <= 768 ? 16 : 24;
     cardHeight = stickyEl.offsetHeight || 560;
-    const step = cardHeight + cardGap;
+    step = cardHeight + cardGap;
     travel = Math.max(1, (count - 1) * step);
     track.style.height = `${cardHeight + travel}px`;
+    stickyTop = parseFloat(getComputedStyle(stickyEl).top) || 100;
+    trackDocTop = track.getBoundingClientRect().top + window.scrollY;
+    lastOffsets.fill(-1);
   }
 
-  function update() {
-    const rect = track.getBoundingClientRect();
-    const stickyTop = parseFloat(getComputedStyle(stickyEl).top) || 100;
-    const rawProgress = Math.min(1, Math.max(0, (stickyTop - rect.top) / travel));
+  function update(scrollY = window.scrollY) {
+    const rectTop = trackDocTop - scrollY;
+    const rawProgress = Math.min(1, Math.max(0, (stickyTop - rectTop) / travel));
     const progressIndex = rawProgress * (count - 1);
-    const step = cardHeight + cardGap;
 
     for (let i = 0; i < count; i++) {
       if (i === 0) {
-        cardEls[i].style.transform = "translate3d(0, 0, 0)";
+        if (lastOffsets[0] !== 0) {
+          cardEls[0].style.transform = "translate3d(0, 0, 0)";
+          lastOffsets[0] = 0;
+        }
         continue;
       }
       const offset = Math.max(0, i - progressIndex) * step;
-      cardEls[i].style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
+      if (Math.abs(offset - lastOffsets[i]) < 0.25) continue;
+      lastOffsets[i] = offset;
+      cardEls[i].style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
     }
   }
 
   function scrollToIndex(idx) {
     measure();
     const clampedIdx = Math.max(0, Math.min(count - 1, idx));
-    const stickyTop = parseFloat(getComputedStyle(stickyEl).top) || 100;
-    const trackDocTop = track.getBoundingClientRect().top + window.scrollY;
     const targetProgress = count > 1 ? clampedIdx / (count - 1) : 0;
     const targetY = trackDocTop - stickyTop + targetProgress * travel;
     window.scrollTo({ top: Math.max(0, targetY), behavior: "smooth" });
   }
 
   return { measure, update, scrollToIndex };
+}
+
+function initVideoVisibilityPlayback() {
+  const videos = Array.from(document.querySelectorAll(".video-wrap video"));
+  if (!videos.length) return;
+
+  if (!("IntersectionObserver" in window)) {
+    videos.forEach((v) => v.play().catch(() => {}));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const video = entry.target;
+        if (entry.isIntersecting) {
+          video.play().catch(() => {});
+        } else if (!video.paused) {
+          video.pause();
+        }
+      });
+    },
+    { rootMargin: "200px 0px" }
+  );
+
+  videos.forEach((v) => observer.observe(v));
 }
 
 function initAllStackSections() {
@@ -1045,14 +1079,25 @@ function initAllStackSections() {
   });
 
   const sections = [workStackSection, motionStackSection].filter(Boolean);
+  let lastScrolledState = false;
+  let lastViewportWidth = window.innerWidth;
 
   function updateAll() {
-    topbar?.classList.toggle("is-scrolled", window.scrollY > 24);
-    sections.forEach((s) => s.update());
+    const sy = window.scrollY;
+    const isScrolled = sy > 24;
+    if (isScrolled !== lastScrolledState) {
+      lastScrolledState = isScrolled;
+      topbar?.classList.toggle("is-scrolled", isScrolled);
+    }
+    for (let i = 0; i < sections.length; i++) {
+      sections[i].update(sy);
+    }
   }
 
   function measureAll() {
-    sections.forEach((s) => s.measure());
+    for (let i = 0; i < sections.length; i++) {
+      sections[i].measure();
+    }
     updateAll();
   }
 
@@ -1068,8 +1113,21 @@ function initAllStackSections() {
   }
 
   measureAll();
+  initVideoVisibilityPlayback();
+
+  window.addEventListener("load", measureAll, { once: true });
   window.addEventListener("scroll", requestUpdate, { passive: true });
-  window.addEventListener("resize", measureAll, { passive: true });
+  window.addEventListener(
+    "resize",
+    () => {
+      // Ignore mobile browser URL-bar vertical resize jitters during scrolling
+      if (window.innerWidth !== lastViewportWidth) {
+        lastViewportWidth = window.innerWidth;
+        measureAll();
+      }
+    },
+    { passive: true }
+  );
 
   // Support cross-page deep jumps like index.html#project=work:4
   const projectMatch = window.location.hash.match(/^#project=(work|motion):(\d+)$/);
