@@ -1,6 +1,6 @@
-import { STUDIO_CONFIG } from "./config.js?v=4";
-import { PROJECTS, MOTION_PROJECTS, SHOWCASE_SLIDES } from "./projects.js?v=4";
-import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js?v=4";
+import { STUDIO_CONFIG } from "./config.js?v=5";
+import { PROJECTS, MOTION_PROJECTS, SHOWCASE_SLIDES } from "./projects.js?v=5";
+import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js?v=5";
 
 let currentLang = getSavedLang();
 function t(key) {
@@ -776,7 +776,7 @@ function initHeroLogoStrip() {
     return { btn, project, idx };
   });
 
-  const DESKTOP_SHIFT = 78; // (274 - 118) / 2
+  const DESKTOP_SHIFT = 76; // (256 - 104) / 2
   let activeIndex = -1;
 
   function setActive(index) {

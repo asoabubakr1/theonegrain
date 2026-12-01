@@ -970,7 +970,7 @@ body.about-page {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
   opacity: 0;
   transform: translate3d(140px, 0, 0);
   transition: transform 950ms cubic-bezier(0.22, 1, 0.36, 1), opacity 650ms ease;
@@ -984,8 +984,8 @@ body.about-page {
 .hero-strip-item {
   position: relative;
   flex: 0 0 auto;
-  width: 118px;
-  height: 118px;
+  width: 104px;
+  height: 104px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -1005,9 +1005,9 @@ body.about-page {
   position: absolute;
   top: 0;
   left: 0;
-  width: 118px;
-  height: 118px;
-  border-radius: 26px;
+  width: 104px;
+  height: 104px;
+  border-radius: 24px;
   overflow: hidden;
   background: var(--item-bg, #163300);
   box-shadow: 0 10px 24px rgba(22, 51, 0, 0.14);
@@ -1022,11 +1022,11 @@ body.about-page {
 }
 
 .hero-strip-item.is-active .hero-strip-media {
-  width: 274px;
-  height: 274px;
-  top: -78px;
-  left: -78px;
-  border-radius: 32px;
+  width: 256px;
+  height: 256px;
+  top: -76px;
+  left: -76px;
+  border-radius: 30px;
   box-shadow: 0 24px 56px rgba(22, 51, 0, 0.28);
 }
 
@@ -1039,9 +1039,9 @@ body.about-page {
 
 .hero-strip-meta {
   position: absolute;
-  top: 208px;
-  left: -78px;
-  width: 274px;
+  top: 192px;
+  left: -76px;
+  width: 256px;
   display: flex;
   flex-direction: column;
   align-items: center;

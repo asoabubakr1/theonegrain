@@ -247,6 +247,33 @@ export const PROJECTS = [
       pdfUrl: "./assets/guidelines/sayo-nutrition-guideline.pdf",
     },
   },
+  {
+    id: "younik-board",
+    client: "Younik Board",
+    title: "Dual-script keyboard & translation mark built for iOS clarity.",
+    scope: "App Identity · Icon System",
+    year: "2026",
+    description:
+      "Interlocking black and electric-blue dialogue hemispheres uniting 'A' and '文' into an instantly recognizable multilingual app icon.",
+    media: "./assets/logos/logo-10.jpg",
+    bg: "#EAF3FF",
+    ink: "#0A1B33",
+    guideline: {
+      summary:
+        "Younik Board translates multilingual communication into a bold circular split-sphere mark pairing obsidian black and vibrant system blue for effortless legibility on home screens.",
+      clearSpace:
+        "Preserve minimum padding equal to 18% of the icon diameter inside rounded iOS/Android squircle containers.",
+      typography:
+        "SF Pro Display / Text (Medium & SemiBold) for native iOS interface legibility across Latin and multilingual scripts.",
+      applications: ["iOS & Android App Icon", "App Store Assets", "In-App Onboarding", "Digital Campaigns"],
+      colors: [
+        { name: "Signal Blue", hex: "#0A7AFF" },
+        { name: "Obsidian Ink", hex: "#0B0D10" },
+        { name: "Ice Canvas", hex: "#EAF3FF" },
+        { name: "Pure White", hex: "#FFFFFF" },
+      ],
+    },
+  },
 ];
 
 export const MOTION_PROJECTS = [
