@@ -63,12 +63,13 @@ function initOpeningSequence() {
    2. Wire Global Contact Links
    ================================ */
 function hydrateContacts() {
-  const { whatsappNumber, whatsappPrefill, telegramUsername, email, emailSubject, instagramUrl } = STUDIO_CONFIG.contact;
+  const { whatsappNumber, whatsappPrefill, telegramUsername, email, emailSubject, instagramUrl, behanceUrl } = STUDIO_CONFIG.contact;
   const urls = {
     whatsapp: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappPrefill)}`,
     telegram: `https://t.me/${telegramUsername}`,
     email: `mailto:${email}?subject=${encodeURIComponent(emailSubject)}`,
     instagram: instagramUrl || "https://www.instagram.com/theonegrain",
+    behance: behanceUrl || "https://www.behance.net/throughonegrain",
   };
 
   document.querySelectorAll("[data-channel]").forEach((el) => {
@@ -1305,35 +1306,46 @@ function initLanguageSwitcher() {
     `
     ).join("");
 
+    const behanceHref = STUDIO_CONFIG.contact.behanceUrl || "https://www.behance.net/throughonegrain";
+
     picker.innerHTML = `
-      <button type="button" class="footer-lang-trigger" id="footerLangTrigger" aria-expanded="false" aria-haspopup="listbox">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="9.5"/>
-          <path d="M2.5 12h19"/>
-          <path d="M12 2.5a14.5 14.5 0 0 1 0 19"/>
-          <path d="M12 2.5a14.5 14.5 0 0 0 0 19"/>
+      <a class="footer-behance-link" href="${escapeHtml(behanceHref)}" target="_blank" rel="noopener noreferrer" aria-label="Behance" title="Behance">
+        <svg viewBox="0 0 28 18" fill="currentColor" aria-hidden="true">
+          <path d="M11.15 8.15c1.14-.55 1.85-1.58 1.85-2.95C13 2.55 11.02 1.2 8.08 1.2H1v15.4h7.56c3.28 0 5.44-1.62 5.44-4.54 0-1.92-.94-3.3-2.85-3.91ZM4.3 3.74h3.3c1.38 0 2.22.58 2.22 1.72 0 1.2-.84 1.76-2.22 1.76H4.3V3.74Zm3.66 10.32H4.3v-4.1h3.74c1.64 0 2.6.68 2.6 2.08 0 1.38-.96 2.02-2.68 2.02ZM23.56 3.55h-6.18V1.9h6.18v1.65Zm-3.04 1.67c-3.36 0-5.72 2.48-5.72 5.9 0 3.54 2.34 5.76 5.84 5.76 2.66 0 4.62-1.26 5.36-3.44h-2.94c-.44.8-1.26 1.24-2.34 1.24-1.58 0-2.64-.9-2.84-2.68h8.36c.08-.46.12-.96.12-1.44 0-3.28-2.26-5.34-5.84-5.34Zm-2.58 4.68c.22-1.44 1.18-2.36 2.58-2.36 1.42 0 2.34.9 2.52 2.36h-5.1Z"/>
         </svg>
-        <span id="footerLangCurrent">${escapeHtml(activeMeta.label)}</span>
-      </button>
-      <div class="footer-lang-menu" role="listbox" aria-label="Choose language">
-        ${buttons}
+      </a>
+      <span class="footer-lang-divider" aria-hidden="true"></span>
+      <div class="footer-lang-box" id="footerLangBox">
+        <button type="button" class="footer-lang-trigger" id="footerLangTrigger" aria-expanded="false" aria-haspopup="listbox">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"/>
+            <path d="M2.5 12h19"/>
+            <path d="M12 2.5a14.5 14.5 0 0 1 0 19"/>
+            <path d="M12 2.5a14.5 14.5 0 0 0 0 19"/>
+          </svg>
+          <span id="footerLangCurrent">${escapeHtml(activeMeta.label)}</span>
+        </button>
+        <div class="footer-lang-menu" role="listbox" aria-label="Choose language">
+          ${buttons}
+        </div>
       </div>
     `;
 
+    const langBox = picker.querySelector("#footerLangBox");
     const trigger = picker.querySelector("#footerLangTrigger");
     let hideTimer = null;
 
     const setOpen = (open) => {
       clearTimeout(hideTimer);
-      picker.classList.toggle("is-open", open);
+      langBox?.classList.toggle("is-open", open);
       trigger?.setAttribute("aria-expanded", String(open));
     };
 
-    picker.addEventListener("mouseenter", () => {
+    langBox?.addEventListener("mouseenter", () => {
       if (window.innerWidth > 768) setOpen(true);
     });
 
-    picker.addEventListener("mouseleave", () => {
+    langBox?.addEventListener("mouseleave", () => {
       if (window.innerWidth > 768) {
         hideTimer = setTimeout(() => setOpen(false), 160);
       }
@@ -1341,7 +1353,7 @@ function initLanguageSwitcher() {
 
     trigger?.addEventListener("click", (e) => {
       e.stopPropagation();
-      setOpen(!picker.classList.contains("is-open"));
+      setOpen(!langBox?.classList.contains("is-open"));
     });
 
     picker.querySelectorAll(".footer-lang-btn").forEach((btn) => {
@@ -1352,7 +1364,7 @@ function initLanguageSwitcher() {
     });
 
     document.addEventListener("click", (e) => {
-      if (!picker.contains(e.target)) setOpen(false);
+      if (!langBox?.contains(e.target)) setOpen(false);
     });
 
     window.addEventListener("keydown", (e) => {

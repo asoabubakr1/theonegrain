@@ -23,6 +23,9 @@ export const STUDIO_CONFIG = {
 
     // Studio Instagram profile
     instagramUrl: "https://www.instagram.com/theonegrain?jplx=bHVlMmswbXc2bGdl&utm_source=qr",
+
+    // Studio Behance portfolio
+    behanceUrl: "https://www.behance.net/throughonegrain",
   },
 
   // Yearly Logo Portfolio PDFs (add your PDF paths inside ./assets/guidelines/ when ready)
