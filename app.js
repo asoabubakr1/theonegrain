@@ -651,7 +651,6 @@ function openGuideline(projectId, updateHash = true) {
   guidelineModal.innerHTML = `
     <div class="guideline-sheet">
       <div class="guideline-topbar">
-        <span class="guideline-topbar-meta">${escapeHtml(t("guidelineLabel"))} · ${String(idx + 1).padStart(2, "0")} / ${String(PROJECTS.length).padStart(2, "0")}</span>
         <div class="guideline-topbar-actions">
           <button type="button" class="guideline-close-btn" id="closeGuidelineBtn" aria-label="Close guideline">✕</button>
         </div>
