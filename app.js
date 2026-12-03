@@ -152,6 +152,7 @@ function initNavigationExperience() {
   const curtainInner = document.getElementById("navCurtainInner");
   const scrim = document.getElementById("navScrim");
   const searchToggle = document.getElementById("searchToggle");
+  const langToggle = document.getElementById("langToggle");
   const navTriggers = Array.from(document.querySelectorAll("#topbarNav [data-menu]"));
 
   const menuToggle = document.getElementById("menuToggle");
@@ -220,6 +221,8 @@ function initNavigationExperience() {
     topbar?.classList.remove("is-curtain-open");
     searchToggle?.classList.remove("is-active");
     searchToggle?.setAttribute("aria-expanded", "false");
+    langToggle?.classList.remove("is-active");
+    langToggle?.setAttribute("aria-expanded", "false");
     navTriggers.forEach((t) => t.classList.remove("is-active"));
     setScrimVisible(false);
   }
@@ -292,6 +295,22 @@ function initNavigationExperience() {
 
     return `
       <p class="curtain-eyebrow">${escapeHtml(t("navLogoPortfolio"))}</p>
+      <div class="curtain-list">${items}</div>
+    `;
+  }
+
+  function renderLangMenu() {
+    const items = LANGUAGES.map(
+      (l) => `
+      <button type="button" class="curtain-text-item" data-select-lang="${l.code}">
+        <span class="curtain-text-title">${escapeHtml(l.label)}</span>
+        ${l.code === currentLang ? `<span class="curtain-text-sub">✓</span>` : ""}
+      </button>
+    `
+    ).join("");
+
+    return `
+      <p class="curtain-eyebrow">Language</p>
       <div class="curtain-list">${items}</div>
     `;
   }
@@ -373,6 +392,20 @@ function initNavigationExperience() {
       });
     });
 
+    curtainInner.querySelectorAll("[data-select-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextLang = btn.getAttribute("data-select-lang");
+        closeCurtain();
+        if (!nextLang || nextLang === currentLang) return;
+        setSavedLang(nextLang);
+        document.body.classList.add("is-page-leaving");
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          window.location.href = window.location.pathname + window.location.search;
+        }, 220);
+      });
+    });
+
     curtainInner.querySelectorAll("[data-close-curtain]").forEach((el) => {
       el.addEventListener("click", () => closeCurtain());
     });
@@ -424,6 +457,7 @@ function initNavigationExperience() {
     else if (menuType === "motion") curtainInner.innerHTML = renderMotionMenu();
     else if (menuType === "portfolio") curtainInner.innerHTML = renderPortfolioMenu();
     else if (menuType === "about") curtainInner.innerHTML = renderAboutMenu();
+    else if (menuType === "lang") curtainInner.innerHTML = renderLangMenu();
     else if (menuType === "search") curtainInner.innerHTML = renderSearchMenu();
 
     bindCurtainActions();
@@ -439,6 +473,8 @@ function initNavigationExperience() {
     navTriggers.forEach((t) => t.classList.toggle("is-active", t.dataset.menu === menuType));
     searchToggle?.classList.toggle("is-active", menuType === "search");
     searchToggle?.setAttribute("aria-expanded", String(menuType === "search"));
+    langToggle?.classList.toggle("is-active", menuType === "lang");
+    langToggle?.setAttribute("aria-expanded", String(menuType === "lang"));
 
     curtain.classList.add("is-open");
     curtain.setAttribute("aria-hidden", "false");
@@ -477,6 +513,15 @@ function initNavigationExperience() {
   searchToggle?.addEventListener("click", () => {
     if (activeMenu === "search") closeCurtain();
     else openCurtain("search");
+  });
+
+  langToggle?.addEventListener("mouseenter", () => {
+    if (window.innerWidth > 768) openCurtain("lang");
+  });
+
+  langToggle?.addEventListener("click", () => {
+    if (activeMenu === "lang") closeCurtain();
+    else openCurtain("lang");
   });
 
   // Keyboard shortcuts: Escape closes curtain/mobile sheet; Cmd/Ctrl+K opens search
