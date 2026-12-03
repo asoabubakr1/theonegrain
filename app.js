@@ -1,6 +1,6 @@
-import { STUDIO_CONFIG } from "./config.js?v=5";
-import { PROJECTS, MOTION_PROJECTS, SHOWCASE_SLIDES } from "./projects.js?v=5";
-import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js?v=5";
+import { STUDIO_CONFIG } from "./config.js?v=6";
+import { PROJECTS, MOTION_PROJECTS, SHOWCASE_SLIDES } from "./projects.js?v=6";
+import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js?v=6";
 
 let currentLang = getSavedLang();
 function t(key) {
@@ -1367,8 +1367,15 @@ function initLanguageSwitcher() {
 
     picker.querySelectorAll(".footer-lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        applyLanguage(btn.dataset.lang);
+        const nextLang = btn.dataset.lang;
         setOpen(false);
+        if (!nextLang || nextLang === currentLang) return;
+        setSavedLang(nextLang);
+        document.body.classList.add("is-page-leaving");
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          window.location.href = window.location.pathname + window.location.search;
+        }, 220);
       });
     });
 

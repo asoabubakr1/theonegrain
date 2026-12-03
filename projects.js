@@ -328,6 +328,19 @@ export const MOTION_PROJECTS = [
     ink: "#7B8CFF",
     hasAudio: true,
   },
+  {
+    client: "Cotton",
+    title: "Soft tactile motion crafted for a clean everyday brand.",
+    scope: "Logo Motion · Brand Identity",
+    year: "2026",
+    description:
+      "Gentle organic easing and clean reveal timing designed to express purity, softness, and everyday trust across digital campaigns.",
+    media: "./assets/motions/05-cotton.mp4",
+    landscape: true,
+    bg: "#F4F6F8",
+    ink: "#163300",
+    hasAudio: true,
+  },
 ];
 
 // Section 03: Apple-style Visual Showcase
