@@ -2441,19 +2441,25 @@ html[dir="rtl"] .curtain-text-item {
 }
 
 /* ================================
-   Brand Guideline Modal
+   Brand Guideline Modal (Apple-delicate floating card)
    ================================ */
 .guideline-modal {
   position: fixed;
   inset: 0;
-  z-index: 90;
-  background: rgba(12, 22, 10, 0.72);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  z-index: 160;
+  background: rgba(12, 22, 10, 0.32);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 24px;
+  opacity: 0;
+  transition: opacity 340ms cubic-bezier(0.28, 0.11, 0.32, 1);
+}
+
+.guideline-modal.is-open {
+  opacity: 1;
 }
 
 .guideline-modal[hidden] {
@@ -2461,15 +2467,27 @@ html[dir="rtl"] .curtain-text-item {
 }
 
 .guideline-sheet {
-  width: min(1120px, 100%);
+  width: min(1060px, 100%);
   max-height: min(88svh, 820px);
   overflow-y: auto;
-  border-radius: 24px;
-  background: var(--cream);
+  border-radius: 28px;
+  background: #ffffff;
   color: var(--pine);
-  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 32px 90px rgba(12, 22, 10, 0.22);
+  border: 1px solid rgba(22, 51, 0, 0.06);
   display: flex;
   flex-direction: column;
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.965);
+  transition:
+    opacity 420ms cubic-bezier(0.28, 0.11, 0.32, 1),
+    transform 460ms cubic-bezier(0.28, 0.11, 0.32, 1);
+  will-change: transform, opacity;
+}
+
+.guideline-modal.is-open .guideline-sheet {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .guideline-topbar {
@@ -2480,20 +2498,20 @@ html[dir="rtl"] .curtain-text-item {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 20px 28px;
-  background: rgba(246, 245, 239, 0.92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--hairline);
+  padding: 16px 26px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid rgba(22, 51, 0, 0.08);
 }
 
 .guideline-topbar-meta {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  opacity: 0.72;
+  opacity: 0.56;
 }
 
 .guideline-topbar-actions {
@@ -2504,14 +2522,14 @@ html[dir="rtl"] .curtain-text-item {
 
 .guideline-nav-btn,
 .guideline-close-btn {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   border-radius: 999px;
-  border: 1px solid var(--hairline);
-  background: #ffffff;
+  border: 0;
+  background: var(--cream);
   color: var(--pine);
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   font-weight: 500;
   line-height: 1;
   display: inline-flex;
@@ -2523,22 +2541,22 @@ html[dir="rtl"] .curtain-text-item {
 
 .guideline-nav-btn:hover,
 .guideline-close-btn:hover {
-  background: var(--lime);
+  background: rgba(22, 51, 0, 0.12);
 }
 
 .guideline-body {
-  padding: 32px 28px 36px;
+  padding: 32px 30px 38px;
   display: grid;
-  grid-template-columns: minmax(260px, 0.82fr) minmax(0, 1.18fr);
+  grid-template-columns: minmax(250px, 0.8fr) minmax(0, 1.2fr);
   gap: 36px;
   align-items: start;
 }
 
 .guideline-preview {
-  border-radius: 18px;
+  border-radius: 20px;
   overflow: hidden;
   aspect-ratio: 4 / 5;
-  background: rgba(0, 0, 0, 0.06);
+  background: var(--cream);
 }
 
 .guideline-preview img {
@@ -2551,28 +2569,31 @@ html[dir="rtl"] .curtain-text-item {
 .guideline-content {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 22px;
 }
 
 .guideline-title {
-  margin: 0;
-  font-family: var(--font-caesura);
-  font-weight: 700;
-  font-size: clamp(2.2rem, 4vw, 3.4rem);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
+  margin: 4px 0 0;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
 }
 
 .guideline-summary {
   margin: 0;
-  font-size: 1.04rem;
-  line-height: 1.6;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.62;
+  letter-spacing: -0.01em;
   color: var(--ink-muted);
 }
 
 .guideline-block {
   padding-top: 18px;
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid rgba(22, 51, 0, 0.08);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -2580,18 +2601,21 @@ html[dir="rtl"] .curtain-text-item {
 
 .guideline-block-label {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  opacity: 0.68;
+  opacity: 0.52;
 }
 
 .guideline-block-text {
   margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.55;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 400;
+  line-height: 1.58;
+  letter-spacing: -0.01em;
 }
 
 .guideline-swatches {
@@ -2604,13 +2628,13 @@ html[dir="rtl"] .curtain-text-item {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 8px;
-  border-radius: 12px;
-  border: 1px solid var(--hairline);
-  background: #ffffff;
+  padding: 9px;
+  border-radius: 14px;
+  border: 1px solid rgba(22, 51, 0, 0.08);
+  background: var(--cream);
   text-align: left;
   cursor: pointer;
-  transition: transform 0.15s ease, border-color 0.2s ease;
+  transition: transform 0.18s ease, border-color 0.2s ease;
 }
 
 .guideline-swatch:hover {
@@ -2621,19 +2645,20 @@ html[dir="rtl"] .curtain-text-item {
 .swatch-chip {
   width: 100%;
   height: 44px;
-  border-radius: 8px;
+  border-radius: 9px;
   border: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .swatch-name {
+  font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 600;
 }
 
 .swatch-hex {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  opacity: 0.7;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  opacity: 0.62;
 }
 
 .guideline-tags {
@@ -2645,10 +2670,11 @@ html[dir="rtl"] .curtain-text-item {
 .guideline-tag {
   padding: 6px 12px;
   border-radius: 999px;
-  background: #ffffff;
-  border: 1px solid var(--hairline);
+  background: var(--cream);
+  border: 1px solid rgba(22, 51, 0, 0.08);
+  font-family: var(--font-sans);
   font-size: 0.82rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .guideline-pdf-link {
@@ -2660,8 +2686,15 @@ html[dir="rtl"] .curtain-text-item {
   border-radius: 999px;
   background: var(--pine);
   color: var(--hero-lime);
-  font-size: 0.88rem;
-  font-weight: 700;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.guideline-pdf-link:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
 }
 
 /* Toast */

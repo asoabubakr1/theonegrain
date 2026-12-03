@@ -613,11 +613,16 @@ const guidelineModal = document.getElementById("guidelineModal");
 
 function closeGuideline(updateHash = true) {
   if (!guidelineModal || guidelineModal.hidden) return;
-  guidelineModal.hidden = true;
+  guidelineModal.classList.remove("is-open");
   document.body.style.overflow = "";
   if (updateHash && window.location.hash.startsWith("#guideline/")) {
     history.replaceState(null, "", "#work");
   }
+  setTimeout(() => {
+    if (!guidelineModal.classList.contains("is-open")) {
+      guidelineModal.hidden = true;
+    }
+  }, 320);
 }
 
 function openGuideline(projectId, updateHash = true) {
@@ -646,7 +651,7 @@ function openGuideline(projectId, updateHash = true) {
   guidelineModal.innerHTML = `
     <div class="guideline-sheet">
       <div class="guideline-topbar">
-        <span class="guideline-topbar-meta">Brand Guideline · ${String(idx + 1).padStart(2, "0")} / ${String(PROJECTS.length).padStart(2, "0")}</span>
+        <span class="guideline-topbar-meta">${escapeHtml(t("guidelineLabel"))} · ${String(idx + 1).padStart(2, "0")} / ${String(PROJECTS.length).padStart(2, "0")}</span>
         <div class="guideline-topbar-actions">
           <button type="button" class="guideline-close-btn" id="closeGuidelineBtn" aria-label="Close guideline">✕</button>
         </div>
@@ -667,35 +672,35 @@ function openGuideline(projectId, updateHash = true) {
 
           ${g.clearSpace ? `
             <div class="guideline-block">
-              <p class="guideline-block-label">Clear Space &amp; Minimum Size</p>
+              <p class="guideline-block-label">${escapeHtml(t("clearSpaceLabel"))}</p>
               <p class="guideline-block-text">${escapeHtml(g.clearSpace)}</p>
             </div>
           ` : ""}
 
           ${swatchesHtml ? `
             <div class="guideline-block">
-              <p class="guideline-block-label">Color Palette (Click to Copy)</p>
+              <p class="guideline-block-label">${escapeHtml(t("colorPaletteLabel"))}</p>
               <div class="guideline-swatches">${swatchesHtml}</div>
             </div>
           ` : ""}
 
           ${g.typography ? `
             <div class="guideline-block">
-              <p class="guideline-block-label">Typography</p>
+              <p class="guideline-block-label">${escapeHtml(t("typographyLabel"))}</p>
               <p class="guideline-block-text">${escapeHtml(g.typography)}</p>
             </div>
           ` : ""}
 
           ${appsHtml ? `
             <div class="guideline-block">
-              <p class="guideline-block-label">Brand Applications</p>
+              <p class="guideline-block-label">${escapeHtml(t("applicationsLabel"))}</p>
               <div class="guideline-tags">${appsHtml}</div>
             </div>
           ` : ""}
 
           ${g.pdfUrl ? `
             <a class="guideline-pdf-link" href="${escapeHtml(g.pdfUrl)}" target="_blank" rel="noopener noreferrer">
-              Open Full Brand Book PDF ↗
+              ${escapeHtml(t("openPdfBtn"))}
             </a>
           ` : ""}
         </div>
@@ -705,6 +710,11 @@ function openGuideline(projectId, updateHash = true) {
 
   guidelineModal.hidden = false;
   document.body.style.overflow = "hidden";
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      guidelineModal.classList.add("is-open");
+    });
+  });
 
   if (updateHash) {
     history.replaceState(null, "", `#guideline/${p.id}`);
@@ -972,10 +982,7 @@ function createStackSection({ trackId, stickyId, deckId, items }) {
 
   deck.querySelectorAll("[data-guideline-id]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const id = btn.getAttribute("data-guideline-id");
-      if (id) {
-        navigateWithTransition(`./guideline.html?id=${encodeURIComponent(id)}`);
-      }
+      openGuideline(btn.getAttribute("data-guideline-id"));
     });
   });
 
