@@ -972,7 +972,10 @@ function createStackSection({ trackId, stickyId, deckId, items }) {
 
   deck.querySelectorAll("[data-guideline-id]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      openGuideline(btn.getAttribute("data-guideline-id"));
+      const id = btn.getAttribute("data-guideline-id");
+      if (id) {
+        navigateWithTransition(`./guideline.html?id=${encodeURIComponent(id)}`);
+      }
     });
   });
 
@@ -1483,6 +1486,133 @@ function initShowcaseSection() {
   startAuto();
 }
 
+function initGuidelinePage() {
+  const root = document.getElementById("guidelinePageRoot");
+  if (!root) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const projectId = params.get("id");
+  const idx = Math.max(
+    0,
+    PROJECTS.findIndex((p) => p.id === projectId)
+  );
+  const p = PROJECTS[idx] || PROJECTS[0];
+  if (!p) return;
+
+  const g = p.guideline || {};
+  document.title = `${p.client} — ${t("guidelineLabel")} · One Grain`;
+
+  const swatchesHtml = (g.colors || [])
+    .map(
+      (c) => `
+      <button type="button" class="guideline-swatch" data-copy-hex="${escapeHtml(c.hex)}" title="Copy ${escapeHtml(c.hex)}">
+        <span class="swatch-chip" style="background:${escapeHtml(c.hex)}"></span>
+        <span class="swatch-name">${escapeHtml(c.name)}</span>
+        <span class="swatch-hex">${escapeHtml(c.hex)}</span>
+      </button>
+    `
+    )
+    .join("");
+
+  const appsHtml = (g.applications || [])
+    .map((app) => `<span class="guideline-tag">${escapeHtml(app)}</span>`)
+    .join("");
+
+  root.innerHTML = `
+    <section class="guideline-page-hero">
+      <div class="about-inner">
+        <a href="./index.html#project=work:${idx}" class="guideline-back-link" data-page-transition>
+          ← <span data-i18n="navBrandIdentity">${escapeHtml(t("navBrandIdentity"))}</span>
+        </a>
+        <p class="intro-eyebrow">${escapeHtml(p.scope)} · ${escapeHtml(p.year)}</p>
+        <h1 class="guideline-page-title">${escapeHtml(p.client)}</h1>
+        <p class="guideline-page-summary">${escapeHtml(g.summary || p.description)}</p>
+        ${
+          g.pdfUrl
+            ? `<a class="guideline-page-cta" href="${escapeHtml(g.pdfUrl)}" target="_blank" rel="noopener noreferrer" data-i18n="openPdfBtn">${escapeHtml(t("openPdfBtn"))}</a>`
+            : ""
+        }
+      </div>
+    </section>
+
+    <section class="guideline-page-details" aria-label="Brand specification">
+      <div class="about-inner guideline-page-grid">
+        <div class="guideline-page-preview">
+          <img src="${escapeHtml(p.media)}" alt="${escapeHtml(p.client)} brand guideline visual" />
+        </div>
+
+        <div class="guideline-page-specs">
+          ${
+            g.clearSpace
+              ? `
+            <div class="guideline-spec-block">
+              <p class="guideline-spec-label" data-i18n="clearSpaceLabel">${escapeHtml(t("clearSpaceLabel"))}</p>
+              <p class="guideline-spec-text">${escapeHtml(g.clearSpace)}</p>
+            </div>
+          `
+              : ""
+          }
+
+          ${
+            swatchesHtml
+              ? `
+            <div class="guideline-spec-block">
+              <p class="guideline-spec-label" data-i18n="colorPaletteLabel">${escapeHtml(t("colorPaletteLabel"))}</p>
+              <div class="guideline-swatches">${swatchesHtml}</div>
+            </div>
+          `
+              : ""
+          }
+
+          ${
+            g.typography
+              ? `
+            <div class="guideline-spec-block">
+              <p class="guideline-spec-label" data-i18n="typographyLabel">${escapeHtml(t("typographyLabel"))}</p>
+              <p class="guideline-spec-text">${escapeHtml(g.typography)}</p>
+            </div>
+          `
+              : ""
+          }
+
+          ${
+            appsHtml
+              ? `
+            <div class="guideline-spec-block">
+              <p class="guideline-spec-label" data-i18n="applicationsLabel">${escapeHtml(t("applicationsLabel"))}</p>
+              <div class="guideline-tags">${appsHtml}</div>
+            </div>
+          `
+              : ""
+          }
+        </div>
+      </div>
+    </section>
+  `;
+
+  root.querySelectorAll("[data-copy-hex]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const hex = btn.getAttribute("data-copy-hex");
+      try {
+        await navigator.clipboard.writeText(hex);
+        showToast(`Copied ${hex}`);
+      } catch {
+        showToast(hex);
+      }
+    });
+  });
+
+  root.querySelectorAll("a[data-page-transition]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      const href = link.getAttribute("href");
+      if (!href || href.startsWith("#")) return;
+      e.preventDefault();
+      navigateWithTransition(href);
+    });
+  });
+}
+
 /* ================================
    Init
    ================================ */
@@ -1490,6 +1620,7 @@ hydrateBrandSVGs();
 hydrateContacts();
 initAllStackSections();
 initShowcaseSection();
+initGuidelinePage();
 initNavigationExperience();
 initPageTransitions();
 initMobileTagline();

@@ -2101,6 +2101,164 @@ body.about-page {
   font-weight: 600;
 }
 
+/* ================================
+   Standalone Apple-style Brand Guideline Page
+   ================================ */
+.guideline-page-hero {
+  padding: 108px 0 56px;
+  background: #ffffff;
+}
+
+.guideline-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 28px;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  opacity: 0.6;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.guideline-back-link:hover {
+  opacity: 1;
+  transform: translateX(-2px);
+}
+
+.guideline-page-title {
+  margin: 0 0 18px;
+  font-family: var(--font-sans);
+  font-size: clamp(2.4rem, 5.4vw, 4.4rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+  color: var(--ink);
+  opacity: 0;
+  animation: heroRiseIn 780ms cubic-bezier(0.28, 0.11, 0.32, 1) 100ms forwards;
+}
+
+.guideline-page-summary {
+  margin: 0;
+  max-width: 680px;
+  font-family: var(--font-sans);
+  font-size: clamp(1.02rem, 1.4vw, 1.2rem);
+  font-weight: 400;
+  line-height: 1.62;
+  letter-spacing: -0.01em;
+  color: var(--ink-muted);
+  opacity: 0;
+  animation: heroRiseIn 780ms cubic-bezier(0.28, 0.11, 0.32, 1) 220ms forwards;
+}
+
+.guideline-page-cta {
+  margin-top: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--pine);
+  color: var(--hero-lime);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+
+.guideline-page-cta:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.guideline-page-details {
+  padding: 56px 0 108px;
+  background: #ffffff;
+  border-top: 1px solid var(--hairline);
+}
+
+.guideline-page-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(32px, 5vw, 76px);
+  align-items: start;
+}
+
+.guideline-page-preview {
+  position: sticky;
+  top: 76px;
+  border-radius: 24px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--cream);
+  box-shadow: 0 20px 56px rgba(12, 22, 10, 0.08);
+}
+
+.guideline-page-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.guideline-page-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+
+.guideline-spec-block {
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.guideline-spec-block:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.guideline-spec-label {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.52;
+}
+
+.guideline-spec-text {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  color: var(--ink-muted);
+}
+
+.guideline-page .guideline-swatch {
+  background: var(--cream);
+  border-color: rgba(22, 51, 0, 0.08);
+  border-radius: 14px;
+  padding: 10px;
+}
+
+.guideline-page .guideline-tag {
+  background: var(--cream);
+  border-color: rgba(22, 51, 0, 0.08);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.84rem;
+}
+
 .footer-lang-picker {
   position: relative;
   display: inline-flex;
@@ -2739,9 +2897,23 @@ html[dir="rtl"] .curtain-text-item {
   }
 
   .about-grid,
-  .contact-grid {
+  .contact-grid,
+  .guideline-page-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 28px;
+  }
+
+  .guideline-page-hero {
+    padding: 84px 0 36px;
+  }
+
+  .guideline-page-details {
+    padding: 36px 0 68px;
+  }
+
+  .guideline-page-preview {
+    position: static;
+    border-radius: 18px;
   }
 
   .contact-card {
