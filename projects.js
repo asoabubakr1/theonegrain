@@ -9,6 +9,7 @@ export const PROJECTS = [
     id: "cloud",
     client: "Cloud",
     title: "Playful character-led identity built for street recall.",
+    logoType: "Mascot & Wordmark",
     scope: "Brand Identity · Mascot & OOH",
     year: "2026",
     description:
@@ -34,6 +35,7 @@ export const PROJECTS = [
     id: "nawand",
     client: "ناوەند · Nawand",
     title: "Kurdish typographic mark tailored for modern healthcare.",
+    logoType: "Kurdish Calligraphy",
     scope: "Medical Identity · Calligraphy",
     year: "2026",
     description:
@@ -69,6 +71,7 @@ export const PROJECTS = [
     id: "al-najah",
     client: "النجاح · Al-Najah",
     title: "Continuous-line Arabic mark inspired by rest and comfort.",
+    logoType: "Arabic Lettering",
     scope: "Arabic Lettering · Hospitality",
     year: "2026",
     description:
@@ -94,6 +97,7 @@ export const PROJECTS = [
     id: "one-grain",
     client: "One Grain",
     title: "Independent brand identity tested down to wearable scale.",
+    logoType: "Emblem & Serif Wordmark",
     scope: "Studio Identity · Digital Systems",
     year: "2026",
     description:
@@ -120,6 +124,7 @@ export const PROJECTS = [
     id: "BRIIZ",
     client: "BRIIZ",
     title: "Organic reed emblem paired with rounded geometric type.",
+    logoType: "Botanical Mark",
     scope: "Visual Identity · Botanical Mark",
     year: "2026",
     description:
@@ -145,6 +150,7 @@ export const PROJECTS = [
     id: "canan",
     client: "Canan Perfume",
     title: "Sculpted silhouette expressing grace, touch, and ritual.",
+    logoType: "Symbol & Wordmark",
     scope: "Luxury Fragrance · Symbol & Type",
     year: "2026",
     description:
@@ -170,6 +176,7 @@ export const PROJECTS = [
     id: "hawen",
     client: "هەوێن · Hawen.media",
     title: "Expressive Kurdish media identity on tactile print collateral.",
+    logoType: "Kurdish Wordmark",
     scope: "Media Identity · Kurdish Wordmark",
     year: "2026",
     description:
@@ -195,6 +202,7 @@ export const PROJECTS = [
     id: "hussein-stationery",
     client: "Hussein Stationery",
     title: "Symbolic emblem uniting open pages, ink nib, and human insight.",
+    logoType: "Symbol & Serif Wordmark",
     scope: "Brand Identity · Symbol & Wordmark",
     year: "2026",
     description:
@@ -222,6 +230,7 @@ export const PROJECTS = [
     id: "sayo-nutrition",
     client: "Sayo Nutrition",
     title: "Bold angular monogram built for performance and strength.",
+    logoType: "Geometric Monogram",
     scope: "Sports Nutrition · Monogram & Type",
     year: "2026",
     description:
@@ -251,6 +260,7 @@ export const PROJECTS = [
     id: "younik-board",
     client: "Younik Board",
     title: "Dual-script keyboard & translation mark built for iOS clarity.",
+    logoType: "App Icon Mark",
     scope: "App Identity · Icon System",
     year: "2026",
     description:

@@ -1,6 +1,6 @@
-import { STUDIO_CONFIG } from "./config.js?v=6";
-import { PROJECTS, MOTION_PROJECTS, SHOWCASE_SLIDES } from "./projects.js?v=6";
-import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js?v=6";
+import { STUDIO_CONFIG } from "./config.js?v=7";
+import { PROJECTS, MOTION_PROJECTS, SHOWCASE_SLIDES } from "./projects.js?v=7";
+import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js?v=7";
 
 let currentLang = getSavedLang();
 function t(key) {
@@ -1002,8 +1002,7 @@ function createStackSection({ trackId, stickyId, deckId, items }) {
       <div class="stack-card-info">
         <div class="stack-card-top">
           <div class="stack-card-meta">
-            <span>${escapeHtml(project.scope)}</span>
-            <span>· ${escapeHtml(project.year)}</span>
+            <span>${escapeHtml(project.logoType || project.scope)}</span>
           </div>
           <h3 class="stack-card-headline">${escapeHtml(project.client)}</h3>
           <p class="stack-card-subtitle">${escapeHtml(project.title)}</p>
@@ -1018,6 +1017,8 @@ function createStackSection({ trackId, stickyId, deckId, items }) {
       <div class="stack-card-visual${project.landscape ? " stack-card-visual--landscape" : ""}">
         ${buildVisualContent(project)}
       </div>
+
+      ${idx < count - 1 ? `<div class="stack-card-progress" aria-hidden="true"><span class="stack-card-progress-fill"></span></div>` : ""}
     `;
 
     deck.appendChild(card);
@@ -1071,12 +1072,46 @@ function createStackSection({ trackId, stickyId, deckId, items }) {
     }
   }
 
-  function scrollToIndex(idx) {
+  let smoothRaf = null;
+  function cancelSmoothScroll() {
+    if (smoothRaf) {
+      cancelAnimationFrame(smoothRaf);
+      smoothRaf = null;
+    }
+  }
+
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach((evt) => {
+    window.addEventListener(evt, cancelSmoothScroll, { passive: true });
+  });
+
+  function scrollToIndex(idx, duration = 950) {
     measure();
+    cancelSmoothScroll();
     const clampedIdx = Math.max(0, Math.min(count - 1, idx));
     const targetProgress = count > 1 ? clampedIdx / (count - 1) : 0;
-    const targetY = trackDocTop - stickyTop + targetProgress * travel;
-    window.scrollTo({ top: Math.max(0, targetY), behavior: "smooth" });
+    const targetY = Math.max(0, trackDocTop - stickyTop + targetProgress * travel);
+
+    const startY = window.scrollY;
+    const delta = targetY - startY;
+    if (Math.abs(delta) < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.scrollTo(0, targetY);
+      return;
+    }
+
+    const startTime = performance.now();
+    function stepAnim(now) {
+      const elapsed = now - startTime;
+      const p = Math.min(1, elapsed / duration);
+      // Silky Apple cubic ease-in-out curve
+      const eased = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      window.scrollTo(0, startY + delta * eased);
+      if (p < 1) {
+        smoothRaf = requestAnimationFrame(stepAnim);
+      } else {
+        smoothRaf = null;
+      }
+    }
+    smoothRaf = requestAnimationFrame(stepAnim);
   }
 
   function getState(scrollY = window.scrollY) {
@@ -1087,7 +1122,19 @@ function createStackSection({ trackId, stickyId, deckId, items }) {
     return { isInTrack, currentIndex, count };
   }
 
-  return { measure, update, scrollToIndex, getState };
+  function setProgressCard(activeIdx) {
+    cardEls.forEach((card, i) => {
+      const bar = card.querySelector(".stack-card-progress");
+      if (!bar) return;
+      bar.classList.remove("is-running");
+      if (i === activeIdx) {
+        void bar.offsetWidth; // restart 5s story fill smoothly
+        bar.classList.add("is-running");
+      }
+    });
+  }
+
+  return { measure, update, scrollToIndex, getState, setProgressCard };
 }
 
 function initVideoVisibilityPlayback() {
@@ -1124,6 +1171,7 @@ function initWorkIdleAutoAdvance() {
   if (reducedMotion) return;
 
   let idleTimer = null;
+  let settleTimer = null;
 
   function isOverlayOpen() {
     const modal = document.getElementById("guidelineModal");
@@ -1136,26 +1184,43 @@ function initWorkIdleAutoAdvance() {
     );
   }
 
-  function scheduleNext() {
+  function startCountdown() {
     clearTimeout(idleTimer);
+    if (document.hidden || isOverlayOpen()) {
+      workStackSection.setProgressCard(-1);
+      return;
+    }
+
+    const { isInTrack, currentIndex, count } = workStackSection.getState(window.scrollY);
+    if (!isInTrack || currentIndex >= count - 1) {
+      workStackSection.setProgressCard(-1);
+      return;
+    }
+
+    workStackSection.setProgressCard(currentIndex);
     idleTimer = setTimeout(() => {
-      if (document.hidden || isOverlayOpen()) {
-        scheduleNext();
-        return;
+      if (document.hidden || isOverlayOpen()) return;
+      const st = workStackSection.getState(window.scrollY);
+      if (st.isInTrack && st.currentIndex < st.count - 1) {
+        workStackSection.setProgressCard(-1);
+        workStackSection.scrollToIndex(st.currentIndex + 1, 950);
+        setTimeout(startCountdown, 1020);
       }
-      const { isInTrack, currentIndex, count } = workStackSection.getState(window.scrollY);
-      if (isInTrack && currentIndex < count - 1) {
-        workStackSection.scrollToIndex(currentIndex + 1);
-      }
-      scheduleNext();
     }, 5000);
   }
 
+  function onUserActivity() {
+    clearTimeout(idleTimer);
+    clearTimeout(settleTimer);
+    workStackSection.setProgressCard(-1);
+    settleTimer = setTimeout(startCountdown, 260);
+  }
+
   ["scroll", "wheel", "touchstart", "pointerdown", "keydown"].forEach((evt) => {
-    window.addEventListener(evt, scheduleNext, { passive: true });
+    window.addEventListener(evt, onUserActivity, { passive: true });
   });
 
-  scheduleNext();
+  setTimeout(startCountdown, 400);
 }
 
 function initMotionGallery() {
