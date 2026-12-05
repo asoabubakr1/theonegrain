@@ -25,6 +25,8 @@ export const TRANSLATIONS = {
     aboutCurtainSub:
       "From bespoke symbols and typography to kinetic logo reveals — crafted with clarity across English, Kurdish, and Arabic brand systems.",
     heroHeadline: "We make brands,<br />We animate your logo",
+    heroStatement:
+      "We create logos with heart and purpose. Every design starts by listening to your story and ends with a visual identity that truly represents you. We work with care, creativity, and full commitment.",
     heroCopy:
       "Independent identity, logo motion, and visual systems crafted directly with ambitious companies around the world.",
     scrollCue: "Scroll to explore the exhibition",
@@ -95,6 +97,8 @@ export const TRANSLATIONS = {
     aboutCurtainSub:
       "لە دروستکردنی لۆگۆ و تایپۆگرافیی تایبەتەوە تا جووڵاندنی لۆگۆ — بە سادەیی و وردەکارییەوە بۆ بڕاندی کوردی، عەرەبی و ئینگلیزی.",
     heroHeadline: "ئێمە بڕاند دروست دەکەین،<br />لۆگۆکەشت دەجووڵێنین",
+    heroStatement:
+      "ئێمە لۆگۆ بە دڵ و بە ئامانجەوە دروست دەکەین. هەر دیزاینێک بە گوێگرتن لە چیرۆکەکەت دەست پێدەکات و بە ناسنامەیەکی بینراو کۆتایی دێت کە بە ڕاستی نوێنەرایەتیت دەکات. بە وردی، داهێنان و پابەندبوونی تەواوەوە کار دەکەین.",
     heroCopy:
       "ناسنامەی بڕاند، لۆگۆ مۆشن و سیستەمی بینراوی تایبەت؛ ڕاستەوخۆ لەگەڵ خاوەنکار و کۆمپانیا پێشەنگەکان لە سەرانسەری جیهاندا دروستی دەکەین.",
     scrollCue: "بۆ بینینی کارەکان بەرەو خوار سکرۆڵ بکە",
@@ -165,6 +169,8 @@ export const TRANSLATIONS = {
     aboutCurtainSub:
       "من تصميم الرموز والخطوط المخصصة إلى تحريك الشعارات — بوضوح وإتقان للأنظمة العربية والكردية والإنجليزية.",
     heroHeadline: "نصنع العلامات التجارية،<br />ونمنح شعارك الحياة",
+    heroStatement:
+      "نصمم الشعارات بشغف وهدف واضح. كل مشروع يبدأ بالاستماع إلى قصتك، وينتهي بهوية بصرية تعبّر عنك بصدق. نعمل بعناية وإبداع والتزام كامل.",
     heroCopy:
       "هويات بصرية مستقلة، تحريك شعارات، وأنظمة تصميم متكاملة نبتكرها مباشرة مع الشركات الطموحة حول العالم.",
     scrollCue: "مرّر للأسفل لاستكشاف الأعمال",
@@ -235,6 +241,8 @@ export const TRANSLATIONS = {
     aboutCurtainSub:
       "Von maßgeschneiderten Zeichen und Typografie bis zu lebendigen Logo-Animationen — klar gestaltet für internationale Marken.",
     heroHeadline: "Wir formen Marken,<br />Wir animieren dein Logo",
+    heroStatement:
+      "Wir gestalten Logos mit Herz und Klarheit. Jedes Design beginnt damit, deiner Geschichte zuzuhören, und endet mit einer visuellen Identität, die dich wirklich repräsentiert — mit Sorgfalt, Kreativität und vollem Einsatz.",
     heroCopy:
       "Unabhängige Markenidentität, Logo-Motion und visuelle Systeme, direkt entwickelt mit ambitionierten Unternehmen weltweit.",
     scrollCue: "Scrollen, um die Projekte zu entdecken",
@@ -305,6 +313,8 @@ export const TRANSLATIONS = {
     aboutCurtainSub:
       "Özgün semboller ve tipografiden kinetik logo animasyonlarına — İngilizce, Kürtçe ve Arapça marka sistemlerinde netlik ve ustalık.",
     heroHeadline: "Markalar tasarlıyoruz,<br />Logonuza hayat veriyoruz",
+    heroStatement:
+      "Logoları tutku ve net bir amaçla tasarlıyoruz. Her tasarım hikâyenizi dinlemekle başlar ve sizi gerçekten temsil eden bir görsel kimlikle tamamlanır. Özen, yaratıcılık ve tam bağlılıkla çalışıyoruz.",
     heroCopy:
       "Dünya çapındaki iddialı şirketlerle doğrudan birlikte tasarlanan bağımsız marka kimliği, logo hareketi ve görsel sistemler.",
     scrollCue: "Çalışmaları keşfetmek için kaydırın",

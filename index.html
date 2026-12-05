@@ -81,15 +81,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=17" />
+  <link rel="stylesheet" href="./styles.css?v=24" />
 </head>
 <body>
   <!-- Clean Fixed Header (Apple-grade clarity + One Grain identity) -->
   <header class="topbar" id="topbar">
     <div class="topbar-inner">
       <a href="#top" class="brand-logo" id="headerLogo" aria-label="One Grain"></a>
-
-      <span class="mobile-tagline" id="mobileTagline" aria-hidden="true">Brand Identity &amp; Motion</span>
 
       <nav class="topbar-nav" id="topbarNav" aria-label="Primary">
         <a href="#work" class="nav-link" data-menu="work" data-i18n="navBrandIdentity">Brand Identity</a>
@@ -178,33 +176,53 @@
   </div>
 
   <main id="top">
-    <!-- Editorial Opening (#92ff5f + Caesura) -->
-    <section class="intro">
-      <div class="intro-inner">
-        <div class="intro-main">
-          <h1 class="intro-headline" data-i18n-html="heroHeadline">
+    <!-- Sony-style Thin Slogan Sub-Bar (Desktop & Mobile) -->
+    <div class="slogan-bar" id="sloganBar" aria-label="Studio taglines">
+      <button type="button" class="slogan-arrow" id="sloganPrev" aria-label="Previous message">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <p class="slogan-text" id="sloganText">Brand Identity &amp; Motion</p>
+      <button type="button" class="slogan-arrow" id="sloganNext" aria-label="Next message">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+
+    <!-- Sony-style Full-Bleed 3-Slide Hero Carousel + Apple Vision Pro Scroll-Reveal Headline -->
+    <div class="hero-stage-track" id="heroStageTrack">
+      <section class="hero-carousel" id="heroCarousel" aria-label="Featured showcase">
+        <div class="hero-carousel-track" id="heroCarouselTrack">
+          <!-- Populated dynamically with 3 slides from projects.js -->
+        </div>
+
+        <!-- Subtle dark veil that softly dims on load and lifts on scroll -->
+        <div class="hero-veil" id="heroVeil" aria-hidden="true"></div>
+
+        <!-- Apple Vision Pro-style Centered White Headline (glides up & fades out on scroll) -->
+        <div class="hero-overlay-copy" id="heroOverlayCopy">
+          <p class="hero-overlay-eyebrow">One Grain</p>
+          <h1 class="hero-overlay-headline" data-i18n-html="heroHeadline">
             We make brands,<br />
             We animate your logo
           </h1>
-          <p class="intro-copy" data-i18n="heroCopy">
-            Independent identity, logo motion, and visual systems crafted directly with ambitious companies around the world.
-          </p>
         </div>
 
-        <!-- Wise.design-inspired Interactive Expanding Logo Strip -->
-        <div class="hero-strip-wrap" aria-label="Featured brand logos">
-          <div class="hero-strip" id="heroStrip">
-            <!-- Populated dynamically from projects.js -->
-          </div>
+        <div class="hero-carousel-pill" id="heroCarouselPill" aria-label="Hero slide controls">
+          <button type="button" class="hero-pill-arrow" id="heroPrev" aria-label="Previous slide">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="hero-pill-dots" id="heroDots"></div>
+          <button type="button" class="hero-pill-arrow" id="heroNext" aria-label="Next slide">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
         </div>
+      </section>
+    </div>
 
-        <div class="intro-bottom">
-          <a href="#work" class="scroll-cue">
-            <span class="scroll-cue-line" aria-hidden="true"></span>
-            <span data-i18n="scrollCue">Scroll to explore the exhibition</span>
-          </a>
-        </div>
-      </div>
+    <!-- Apple Vision Pro-style Centered Editorial Statement -->
+    <section class="manifesto-section" aria-label="Studio philosophy">
+      <p class="manifesto-text" data-i18n="heroStatement">
+        We create logos with heart and purpose. Every design starts by listening to your story and ends with a visual identity that truly represents you. We work with care, creativity, and full commitment.
+      </p>
     </section>
 
     <!-- Section 01: Brand Identity Stacking Cards -->
@@ -308,6 +326,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./app.js?v=17"></script>
+  <script type="module" src="./app.js?v=23"></script>
 </body>
 </html>

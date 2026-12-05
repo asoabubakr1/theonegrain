@@ -932,6 +932,266 @@ body.about-page {
 }
 
 /* ================================
+   Sony-style Thin Slogan Sub-Bar (Desktop & Mobile)
+   ================================ */
+.slogan-bar {
+  margin-top: 46px;
+  width: 100%;
+  height: 34px;
+  background: var(--hero-lime);
+  border-bottom: 1px solid rgba(22, 51, 0, 0.1);
+  display: grid;
+  grid-template-columns: 56px 1fr 56px;
+  align-items: center;
+  padding-inline: max(8px, calc((100vw - 1480px) / 2));
+}
+
+.slogan-arrow {
+  width: 36px;
+  height: 32px;
+  justify-self: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  opacity: 0.56;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 180ms ease;
+}
+
+.slogan-arrow:hover {
+  opacity: 1;
+}
+
+.slogan-arrow svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.slogan-text {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 280ms cubic-bezier(0.28, 0.11, 0.32, 1), transform 280ms cubic-bezier(0.28, 0.11, 0.32, 1);
+}
+
+.slogan-text.is-switching {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+/* ================================
+   Sony-style Full-Bleed 3-Slide Hero Carousel
+   + Apple Vision Pro Scroll-Reveal Overlay
+   ================================ */
+.hero-stage-track {
+  position: relative;
+  width: 100%;
+  --hero-h: clamp(420px, 38vw, 490px);
+  height: var(--hero-h);
+  overflow: hidden;
+}
+
+.hero-carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #0d120c;
+  overflow: hidden;
+}
+
+.hero-carousel-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  direction: ltr;
+}
+
+.hero-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.hero-carousel-slide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  background: var(--slide-bg, #163300);
+  overflow: hidden;
+}
+
+.hero-carousel-slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Soft dark veil that gently dims on page open & lifts cleanly on scroll */
+.hero-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: radial-gradient(circle at 50% 48%, rgba(6, 10, 6, 0.58) 0%, rgba(6, 10, 6, 0.48) 100%);
+  pointer-events: none;
+  opacity: 1;
+  animation: heroVeilIn 750ms cubic-bezier(0.28, 0.11, 0.32, 1) 60ms backwards;
+  transition: opacity 680ms cubic-bezier(0.28, 0.11, 0.32, 1);
+  will-change: opacity;
+}
+
+.hero-carousel.is-revealed .hero-veil {
+  opacity: 0;
+}
+
+@keyframes heroVeilIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Apple Vision Pro-style centered white editorial lockup */
+.hero-overlay-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px 32px 52px;
+  pointer-events: none;
+  transition:
+    opacity 620ms cubic-bezier(0.28, 0.11, 0.32, 1),
+    transform 720ms cubic-bezier(0.28, 0.11, 0.32, 1);
+  will-change: transform, opacity;
+}
+
+.hero-carousel.is-revealed .hero-overlay-copy {
+  opacity: 0;
+  transform: translate3d(0, -84px, 0);
+}
+
+.hero-overlay-eyebrow {
+  margin: 0 0 12px;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.3vw, 1.18rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  animation: heroRiseIn 760ms cubic-bezier(0.28, 0.11, 0.32, 1) 140ms forwards;
+}
+
+.hero-overlay-headline {
+  margin: 0;
+  max-width: 980px;
+  font-family: var(--font-caesura);
+  font-size: clamp(2.5rem, 5.4vw, 4.8rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  text-shadow: 0 6px 32px rgba(0, 0, 0, 0.38);
+  opacity: 0;
+  animation: heroRiseIn 860ms cubic-bezier(0.28, 0.11, 0.32, 1) 260ms forwards;
+}
+
+html[dir="rtl"] .hero-overlay-headline {
+  font-family: var(--font-sans);
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+}
+
+.hero-carousel-pill {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 6;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(14, 20, 12, 0.56);
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  direction: ltr;
+}
+
+.hero-pill-arrow {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  opacity: 0.85;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 180ms ease, background-color 180ms ease;
+}
+
+.hero-pill-arrow:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.hero-pill-arrow svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.hero-pill-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding-inline: 4px;
+}
+
+.hero-pill-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: transform 240ms cubic-bezier(0.28, 0.11, 0.32, 1), background-color 220ms ease;
+}
+
+.hero-pill-dot.is-active {
+  background: #ffffff;
+  transform: scale(1.4);
+}
+
+/* ================================
    Editorial Opening (#92ff5f + Caesura)
    ================================ */
 .intro {
@@ -1166,6 +1426,28 @@ body.about-page {
   opacity: 1;
 }
 
+/* Apple Vision Pro-style Statement below Hero (left-aligned) */
+.manifesto-section {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  background: var(--bg);
+  padding: 22px 32px 10px;
+}
+
+.manifesto-text {
+  max-width: 720px;
+  margin: 0;
+  text-align: start;
+  font-family: var(--font-sans);
+  font-size: clamp(0.9rem, 1.15vw, 1.05rem);
+  font-weight: 500;
+  line-height: 1.52;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  opacity: 0.78;
+}
+
 /* ================================
    Stacking Card Sections
    (Wise.design/brand Section 05 style)
@@ -1173,7 +1455,7 @@ body.about-page {
 .work-section {
   background: var(--bg);
   color: var(--ink);
-  padding: 56px 32px 72px;
+  padding: 12px 32px 72px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2909,45 +3191,65 @@ html[dir="rtl"] .curtain-text-item {
   .topbar-inner {
     width: calc(100% - 32px);
     height: 46px;
-    display: grid;
-    grid-template-columns: auto 1fr auto;
+    display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 10px;
   }
 
-  .mobile-tagline {
-    display: block;
-    justify-self: center;
-    text-align: center;
-    font-family: var(--font-sans);
-    font-size: 0.76rem;
-    font-weight: 500;
-    letter-spacing: -0.015em;
-    color: var(--ink);
-    opacity: 0.72;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 100%;
-    transition: opacity 360ms cubic-bezier(0.28, 0.11, 0.32, 1), transform 360ms cubic-bezier(0.28, 0.11, 0.32, 1);
-  }
-
-  .mobile-tagline.is-switching {
-    opacity: 0;
-    transform: translateY(-5px);
-  }
-
   .brand-logo-full {
-    display: none;
-  }
-
-  .brand-logo-mark {
     display: inline-flex;
   }
 
-  .brand-logo-mark svg {
-    height: 21px;
+  .brand-logo-mark {
+    display: none;
+  }
+
+  .brand-logo svg {
+    height: 18px;
     width: auto;
+  }
+
+  .slogan-bar {
+    height: 32px;
+    grid-template-columns: 40px 1fr 40px;
+    padding-inline: 4px;
+  }
+
+  .slogan-text {
+    font-size: 0.74rem;
+  }
+
+  .hero-stage-track {
+    --hero-h: clamp(300px, 46svh, 380px);
+    height: var(--hero-h);
+  }
+
+  .manifesto-section {
+    padding: 16px 16px 8px;
+  }
+
+  .manifesto-text {
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+
+  .hero-overlay-copy {
+    padding: 16px 20px 44px;
+  }
+
+  .hero-overlay-eyebrow {
+    font-size: 0.86rem;
+    margin-bottom: 8px;
+  }
+
+  .hero-overlay-headline {
+    font-size: clamp(1.85rem, 8.6vw, 2.55rem);
+  }
+
+  .hero-carousel-pill {
+    bottom: 16px;
+    height: 34px;
   }
 
   .topbar-nav,

@@ -1,6 +1,6 @@
-import { STUDIO_CONFIG } from "./config.js?v=7";
-import { PROJECTS, MOTION_PROJECTS, SHOWCASE_SLIDES } from "./projects.js?v=7";
-import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js?v=7";
+import { STUDIO_CONFIG } from "./config.js?v=9";
+import { HERO_SLIDES, PROJECTS, MOTION_PROJECTS, SHOWCASE_SLIDES } from "./projects.js?v=9";
+import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js?v=9";
 
 let currentLang = getSavedLang();
 function t(key) {
@@ -1398,26 +1398,195 @@ function initAllStackSections() {
   }
 }
 
-function initMobileTagline() {
-  const el = document.getElementById("mobileTagline");
-  if (!el) return;
+function initSloganBar() {
+  const textEl = document.getElementById("sloganText");
+  const prevBtn = document.getElementById("sloganPrev");
+  const nextBtn = document.getElementById("sloganNext");
+  if (!textEl) return;
 
-  const getPhrases = () => (TRANSLATIONS[currentLang]?.taglines || TRANSLATIONS.en.taglines);
-  el.textContent = getPhrases()[0];
-
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reducedMotion) return;
-
+  const getPhrases = () => TRANSLATIONS[currentLang]?.taglines || TRANSLATIONS.en.taglines;
   let index = 0;
-  setInterval(() => {
+  let timer = null;
+
+  textEl.textContent = getPhrases()[0];
+
+  function showIndex(nextIdx) {
     const phrases = getPhrases();
-    el.classList.add("is-switching");
+    index = ((nextIdx % phrases.length) + phrases.length) % phrases.length;
+    textEl.classList.add("is-switching");
     setTimeout(() => {
-      index = (index + 1) % phrases.length;
-      el.textContent = phrases[index];
-      el.classList.remove("is-switching");
-    }, 340);
-  }, 3500);
+      textEl.textContent = phrases[index];
+      textEl.classList.remove("is-switching");
+    }, 240);
+  }
+
+  function startAuto() {
+    clearInterval(timer);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    timer = setInterval(() => showIndex(index + 1), 4000);
+  }
+
+  prevBtn?.addEventListener("click", () => {
+    showIndex(index - 1);
+    startAuto();
+  });
+
+  nextBtn?.addEventListener("click", () => {
+    showIndex(index + 1);
+    startAuto();
+  });
+
+  startAuto();
+}
+
+function initHeroCarousel() {
+  const track = document.getElementById("heroCarouselTrack");
+  const dotsWrap = document.getElementById("heroDots");
+  const prevBtn = document.getElementById("heroPrev");
+  const nextBtn = document.getElementById("heroNext");
+  if (!track || !HERO_SLIDES.length) return;
+
+  const slides = HERO_SLIDES.map((slide, idx) => {
+    const el = document.createElement("div");
+    el.className = "hero-carousel-slide";
+    el.style.setProperty("--slide-bg", slide.bg || "#163300");
+    el.innerHTML = `<img src="${escapeHtml(slide.media)}" alt="${escapeHtml(slide.alt || `Slide ${idx + 1}`)}" loading="${idx === 0 ? "eager" : "lazy"}" decoding="async" />`;
+    track.appendChild(el);
+    return el;
+  });
+
+  const dots = [];
+  if (dotsWrap) {
+    dotsWrap.innerHTML = "";
+    slides.forEach((_, idx) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = `hero-pill-dot${idx === 0 ? " is-active" : ""}`;
+      dot.setAttribute("aria-label", `Slide ${idx + 1}`);
+      dot.addEventListener("click", () => goTo(idx));
+      dotsWrap.appendChild(dot);
+      dots.push(dot);
+    });
+  }
+
+  let activeIdx = 0;
+
+  function syncDots(idx) {
+    activeIdx = idx;
+    dots.forEach((d, i) => d.classList.toggle("is-active", i === activeIdx));
+  }
+
+  function goTo(idx) {
+    const target = ((idx % slides.length) + slides.length) % slides.length;
+    track.scrollTo({ left: target * track.clientWidth, behavior: "smooth" });
+    syncDots(target);
+  }
+
+  prevBtn?.addEventListener("click", () => goTo(activeIdx - 1));
+  nextBtn?.addEventListener("click", () => goTo(activeIdx + 1));
+
+  let scrollTimer = null;
+  track.addEventListener(
+    "scroll",
+    () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const idx = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+        syncDots(Math.max(0, Math.min(slides.length - 1, idx)));
+      }, 60);
+    },
+    { passive: true }
+  );
+
+  // First scroll gesture dismisses ONLY the white headline & dark veil (page stays still);
+  // subsequent scrolls scroll the website normally.
+  const heroSection = document.getElementById("heroCarousel");
+  if (heroSection) {
+    let isRevealed = window.scrollY > 10;
+    let isAnimatingReveal = false;
+    let touchStartY = 0;
+
+    if (isRevealed) {
+      heroSection.classList.add("is-revealed");
+    }
+
+    function revealHero() {
+      if (isRevealed) return;
+      isRevealed = true;
+      isAnimatingReveal = true;
+      heroSection.classList.add("is-revealed");
+      setTimeout(() => {
+        isAnimatingReveal = false;
+      }, 680);
+    }
+
+    function restoreHero() {
+      if (!isRevealed || isAnimatingReveal) return;
+      isRevealed = false;
+      isAnimatingReveal = true;
+      heroSection.classList.remove("is-revealed");
+      setTimeout(() => {
+        isAnimatingReveal = false;
+      }, 680);
+    }
+
+    // Clicking hero slide arrows/dots also cleanly unveils the images
+    prevBtn?.addEventListener("click", revealHero);
+    nextBtn?.addEventListener("click", revealHero);
+    dots.forEach((d) => d.addEventListener("click", revealHero));
+
+    window.addEventListener(
+      "wheel",
+      (e) => {
+        if (!isRevealed && window.scrollY <= 4 && e.deltaY > 0) {
+          e.preventDefault();
+          revealHero();
+        } else if (isRevealed && window.scrollY <= 2 && e.deltaY < -6 && !isAnimatingReveal) {
+          e.preventDefault();
+          restoreHero();
+        } else if (isAnimatingReveal && e.deltaY > 0) {
+          e.preventDefault();
+        }
+      },
+      { passive: false }
+    );
+
+    window.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches.length) touchStartY = e.touches[0].clientY;
+      },
+      { passive: true }
+    );
+
+    window.addEventListener(
+      "touchmove",
+      (e) => {
+        if (!e.touches.length) return;
+        const dy = touchStartY - e.touches[0].clientY;
+        if (!isRevealed && window.scrollY <= 4 && dy > 10) {
+          e.preventDefault();
+          revealHero();
+        } else if (isRevealed && window.scrollY <= 2 && dy < -14 && !isAnimatingReveal) {
+          e.preventDefault();
+          restoreHero();
+        } else if (isAnimatingReveal && dy > 0) {
+          e.preventDefault();
+        }
+      },
+      { passive: false }
+    );
+
+    window.addEventListener("keydown", (e) => {
+      if (!isRevealed && window.scrollY <= 4 && (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ")) {
+        e.preventDefault();
+        revealHero();
+      } else if (isRevealed && window.scrollY <= 2 && e.key === "ArrowUp") {
+        e.preventDefault();
+        restoreHero();
+      }
+    });
+  }
 }
 
 function applyLanguage(code) {
@@ -1446,10 +1615,10 @@ function applyLanguage(code) {
     span.textContent = t("brandGuidelineBtn");
   });
 
-  // Update mobile rotating tagline immediately
-  const mobileTagline = document.getElementById("mobileTagline");
-  if (mobileTagline) {
-    mobileTagline.textContent = (TRANSLATIONS[currentLang]?.taglines || TRANSLATIONS.en.taglines)[0];
+  // Update slogan bar text immediately
+  const sloganText = document.getElementById("sloganText");
+  if (sloganText) {
+    sloganText.textContent = (TRANSLATIONS[currentLang]?.taglines || TRANSLATIONS.en.taglines)[0];
   }
 
   // Highlight active language button & update trigger label in footer
@@ -1804,12 +1973,13 @@ function initGuidelinePage() {
    ================================ */
 hydrateBrandSVGs();
 hydrateContacts();
+initHeroCarousel();
 initAllStackSections();
 initShowcaseSection();
 initGuidelinePage();
 initNavigationExperience();
 initPageTransitions();
-initMobileTagline();
+initSloganBar();
 initGuidelineModal();
 initHeroLogoStrip();
 initLanguageSwitcher();

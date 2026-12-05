@@ -4,6 +4,25 @@
  * Brand Identity cards live in PROJECTS (with optional `guideline` object or `guidelineUrl`).
  * Logo Motion cards live in MOTION_PROJECTS.
  */
+// Top Full-Bleed Hero Carousel (3 temporary slides — swap with your 3 custom hero images anytime)
+export const HERO_SLIDES = [
+  {
+    media: "./assets/projects/01-one-grain-billboard.jpg",
+    alt: "One Grain Brand Exhibition 01",
+    bg: "#163300",
+  },
+  {
+    media: "./assets/projects/02-one-grain-stage.jpg",
+    alt: "One Grain Brand Exhibition 02",
+    bg: "#111A16",
+  },
+  {
+    media: "./assets/projects/03-one-grain-wearable.jpg",
+    alt: "One Grain Brand Exhibition 03",
+    bg: "#182218",
+  },
+];
+
 export const PROJECTS = [
   {
     id: "cloud",
