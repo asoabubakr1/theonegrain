@@ -186,7 +186,14 @@ button {
   justify-self: center;
   display: inline-flex;
   align-items: center;
-  gap: 28px;
+  gap: 26px;
+}
+
+.nav-divider {
+  width: 1px;
+  height: 13px;
+  background: rgba(22, 51, 0, 0.22);
+  flex-shrink: 0;
 }
 
 .nav-link {
@@ -3048,10 +3055,10 @@ html[dir="rtl"] .curtain-text-item {
 /* Toast */
 .toast {
   position: fixed;
-  bottom: 24px;
+  bottom: 28px;
   left: 50%;
   transform: translateX(-50%) translateY(16px);
-  z-index: 100;
+  z-index: 250;
   padding: 10px 20px;
   border-radius: 999px;
   background: var(--pine);
