@@ -81,7 +81,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=25" />
+  <link rel="stylesheet" href="./styles.css?v=31" />
 </head>
 <body>
   <!-- Clean Fixed Header (Apple-grade clarity + One Grain identity) -->
@@ -104,6 +104,12 @@
             <line x1="20.5" y1="20.5" x2="16.2" y2="16.2" />
           </svg>
         </button>
+        <a href="./favorites.html" class="icon-btn fav-toggle" id="favToggle" data-page-transition aria-label="Saved favorite styles" aria-expanded="false" aria-controls="navCurtain">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span class="fav-badge" id="favBadge" hidden>0</span>
+        </a>
         <a href="./contact.html" class="nav-cta" data-page-transition data-i18n="navContact">Contact</a>
         <button type="button" class="icon-btn lang-toggle" id="langToggle" aria-label="Change language" aria-expanded="false" aria-controls="navCurtain">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -288,6 +294,17 @@
         </button>
       </div>
     </section>
+
+    <!-- Section 04: Crafted Logos Archive (Black Band before Footer) -->
+    <section class="crafted-logos-section" id="craftedLogos" aria-label="Logos we've crafted">
+      <div class="crafted-logos-inner">
+        <p class="crafted-logos-eyebrow" data-i18n="craftedLogosEyebrow">Selected Marks</p>
+        <h2 class="crafted-logos-heading" data-i18n="craftedLogosHeading">Logos we’ve crafted</h2>
+        <div class="crafted-logos-stage">
+          <img src="./assets/crafted-logos.png?v=2" alt="Logos crafted by One Grain" loading="lazy" />
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Full-Bleed Lime Footer (Wise.design/brand style) -->
@@ -327,6 +344,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./app.js?v=23"></script>
+  <script type="module" src="./app.js?v=27"></script>
 </body>
 </html>

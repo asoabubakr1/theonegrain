@@ -1,6 +1,6 @@
 import { STUDIO_CONFIG } from "./config.js?v=9";
 import { HERO_SLIDES, PROJECTS, MOTION_PROJECTS, SHOWCASE_SLIDES } from "./projects.js?v=9";
-import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js?v=9";
+import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js?v=12";
 
 let currentLang = getSavedLang();
 function t(key) {
@@ -102,6 +102,137 @@ function showToast(msg) {
 }
 
 /* ================================
+   2a. Favorites / Saved Styles Store
+   ================================ */
+const FAV_STORAGE_KEY = "onegrain_favorites";
+const HEART_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`;
+
+function getFavoriteKeys() {
+  try {
+    const raw = localStorage.getItem(FAV_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed.filter((k) => typeof k === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveFavoriteKeys(keys) {
+  try {
+    localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(keys));
+  } catch {
+    // Ignore storage quota / private mode errors
+  }
+}
+
+function resolveFavoriteItem(key) {
+  if (key.startsWith("work:")) {
+    const id = key.slice(5);
+    const idx = PROJECTS.findIndex((p) => p.id === id);
+    if (idx === -1) return null;
+    const p = PROJECTS[idx];
+    return {
+      key,
+      section: "work",
+      sectionLabel: t("navBrandIdentity") || "Brand Identity",
+      idx,
+      client: p.client,
+      scope: p.logoType || p.scope,
+      bg: p.bg,
+      media: p.media,
+      isVideo: false,
+    };
+  }
+  if (key.startsWith("motion:")) {
+    const idx = Number(key.slice(7));
+    const p = MOTION_PROJECTS[idx];
+    if (!p) return null;
+    return {
+      key,
+      section: "motion",
+      sectionLabel: t("navLogoMotion") || "Logo Motion",
+      idx,
+      client: p.client,
+      scope: p.scope,
+      bg: p.bg,
+      media: p.media,
+      isVideo: true,
+    };
+  }
+  return null;
+}
+
+function getFavoriteItems() {
+  return getFavoriteKeys().map(resolveFavoriteItem).filter(Boolean);
+}
+
+function buildFavoriteMessage(items, customNote = "") {
+  const list = items.map((item) => `• ${item.client} (${item.sectionLabel})`).join("\n");
+  const note = customNote.trim();
+
+  if (currentLang === "ku") {
+    const tail = note || "دەمانەوێت لەسەر ئەم ستایلە کارێک بۆ براندەکەمان بکەن.";
+    return `سڵاو One Grain! ستایلی ئەم کارانەمان زۆر پێ جوانە:\n${list}\n\n${tail}`;
+  }
+  if (currentLang === "ar") {
+    const tail = note || "نود تصميم هوية لعلامتنا التجارية بهذا الأسلوب.";
+    return `مرحباً One Grain! أعجبنا كثيراً أسلوب هذه الأعمال:\n${list}\n\n${tail}`;
+  }
+  if (currentLang === "de") {
+    const tail = note || "Wir wünschen uns eine Markenidentität in dieser Richtung.";
+    return `Hallo One Grain! Der Stil dieser Projekte gefällt uns sehr:\n${list}\n\n${tail}`;
+  }
+  if (currentLang === "tr") {
+    const tail = note || "Markamız için bu tarzda bir tasarım istiyoruz.";
+    return `Merhaba One Grain! Bu çalışmaların stilini çok beğendik:\n${list}\n\n${tail}`;
+  }
+  const tail = note || "We'd love to create something in this direction for our brand.";
+  return `Hi One Grain! We love the style of these projects:\n${list}\n\n${tail}`;
+}
+
+function syncFavoriteUI() {
+  const keys = new Set(getFavoriteKeys().filter((k) => resolveFavoriteItem(k)));
+  const count = keys.size;
+
+  const favToggle = document.getElementById("favToggle");
+  const favBadge = document.getElementById("favBadge");
+  if (favToggle) {
+    favToggle.classList.toggle("has-favs", count > 0);
+  }
+  if (favBadge) {
+    favBadge.textContent = String(count);
+    favBadge.hidden = count === 0;
+  }
+
+  document.querySelectorAll(".card-fav-btn[data-fav-key]").forEach((btn) => {
+    const isFav = keys.has(btn.getAttribute("data-fav-key"));
+    btn.classList.toggle("is-favorited", isFav);
+    btn.setAttribute("aria-pressed", String(isFav));
+  });
+}
+
+function toggleFavorite(key) {
+  const keys = getFavoriteKeys();
+  const idx = keys.indexOf(key);
+  let added = false;
+  if (idx === -1) {
+    keys.push(key);
+    added = true;
+  } else {
+    keys.splice(idx, 1);
+  }
+  saveFavoriteKeys(keys);
+  syncFavoriteUI();
+  showToast(added ? t("favAdded") : t("favRemoved"));
+  return added;
+}
+
+function clearFavorites() {
+  saveFavoriteKeys([]);
+  syncFavoriteUI();
+}
+
+/* ================================
    2b. Unified Navigation Experience
    (Hover Curtains, Live Search, Mobile 2-Line Sheet, Smooth Page Transitions)
    ================================ */
@@ -152,6 +283,7 @@ function initNavigationExperience() {
   const curtainInner = document.getElementById("navCurtainInner");
   const scrim = document.getElementById("navScrim");
   const searchToggle = document.getElementById("searchToggle");
+  const favToggle = document.getElementById("favToggle");
   const langToggle = document.getElementById("langToggle");
   const navTriggers = Array.from(document.querySelectorAll("#topbarNav [data-menu]"));
 
@@ -221,6 +353,8 @@ function initNavigationExperience() {
     topbar?.classList.remove("is-curtain-open");
     searchToggle?.classList.remove("is-active");
     searchToggle?.setAttribute("aria-expanded", "false");
+    favToggle?.classList.remove("is-active");
+    favToggle?.setAttribute("aria-expanded", "false");
     langToggle?.classList.remove("is-active");
     langToggle?.setAttribute("aria-expanded", "false");
     navTriggers.forEach((t) => t.classList.remove("is-active"));
@@ -373,6 +507,48 @@ function initNavigationExperience() {
     `;
   }
 
+  function renderFavoritesMenu() {
+    const items = getFavoriteItems();
+    if (!items.length) {
+      return `
+        <div class="fav-curtain-head">
+          <p class="curtain-eyebrow">${escapeHtml(t("favTitle"))}</p>
+        </div>
+        <p class="fav-empty">${escapeHtml(t("favEmpty"))}</p>
+      `;
+    }
+
+    const cards = items
+      .map(
+        (item) => `
+      <div class="fav-item-row">
+        <button type="button" class="curtain-card" data-jump-section="${item.section}" data-jump-idx="${item.idx}">
+          <span class="curtain-thumb" style="--thumb-bg:${escapeHtml(item.bg || "#163300")}">
+            ${item.isVideo ? "▶" : `<img src="${escapeHtml(item.media)}" alt="${escapeHtml(item.client)}" loading="lazy" />`}
+          </span>
+          <span class="curtain-card-text">
+            <span class="curtain-card-title">${escapeHtml(item.client)}</span>
+            <span class="curtain-card-sub">${escapeHtml(item.sectionLabel)} · ${escapeHtml(item.scope)}</span>
+          </span>
+        </button>
+        <button type="button" class="fav-remove-btn" data-fav-remove="${escapeHtml(item.key)}" aria-label="Remove ${escapeHtml(item.client)}">✕</button>
+      </div>
+    `
+      )
+      .join("");
+
+    return `
+      <div class="fav-curtain-head">
+        <p class="curtain-eyebrow">${escapeHtml(t("favTitle"))} · ${items.length}</p>
+        <button type="button" class="fav-clear-btn" id="favClearBtn">${escapeHtml(t("favClear"))}</button>
+      </div>
+      <div class="fav-grid">${cards}</div>
+      <div class="fav-actions">
+        <a class="fav-send-btn fav-send-btn--primary" href="./favorites.html" data-close-curtain data-page-transition>${escapeHtml(t("favOpenToSend"))}</a>
+      </div>
+    `;
+  }
+
   function bindCurtainActions() {
     if (!curtainInner) return;
 
@@ -442,6 +618,33 @@ function initNavigationExperience() {
     }
 
     closeSearchBtn?.addEventListener("click", closeCurtain);
+
+    curtainInner.querySelectorAll("[data-fav-remove]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-fav-remove");
+        if (!key) return;
+        toggleFavorite(key);
+        curtainInner.innerHTML = renderFavoritesMenu();
+        bindCurtainActions();
+      });
+    });
+
+    curtainInner.querySelector("#favClearBtn")?.addEventListener("click", () => {
+      clearFavorites();
+      curtainInner.innerHTML = renderFavoritesMenu();
+      bindCurtainActions();
+    });
+
+    curtainInner.querySelector("[data-fav-telegram]")?.addEventListener("click", async () => {
+      const items = getFavoriteItems();
+      if (!items.length) return;
+      try {
+        await navigator.clipboard.writeText(buildFavoriteMessage(items));
+        showToast("Style message copied for Telegram");
+      } catch {
+        // Opens Telegram directly
+      }
+    });
   }
 
   function openCurtain(menuType) {
@@ -459,6 +662,7 @@ function initNavigationExperience() {
     else if (menuType === "about") curtainInner.innerHTML = renderAboutMenu();
     else if (menuType === "lang") curtainInner.innerHTML = renderLangMenu();
     else if (menuType === "search") curtainInner.innerHTML = renderSearchMenu();
+    else if (menuType === "favorites") curtainInner.innerHTML = renderFavoritesMenu();
 
     bindCurtainActions();
 
@@ -473,6 +677,8 @@ function initNavigationExperience() {
     navTriggers.forEach((t) => t.classList.toggle("is-active", t.dataset.menu === menuType));
     searchToggle?.classList.toggle("is-active", menuType === "search");
     searchToggle?.setAttribute("aria-expanded", String(menuType === "search"));
+    favToggle?.classList.toggle("is-active", menuType === "favorites");
+    favToggle?.setAttribute("aria-expanded", String(menuType === "favorites"));
     langToggle?.classList.toggle("is-active", menuType === "lang");
     langToggle?.setAttribute("aria-expanded", String(menuType === "lang"));
 
@@ -513,6 +719,16 @@ function initNavigationExperience() {
   searchToggle?.addEventListener("click", () => {
     if (activeMenu === "search") closeCurtain();
     else openCurtain("search");
+  });
+
+  favToggle?.addEventListener("mouseenter", () => {
+    if (window.innerWidth > 768 && !document.body.classList.contains("favorites-page")) {
+      openCurtain("favorites");
+    }
+  });
+
+  favToggle?.addEventListener("click", () => {
+    closeCurtain();
   });
 
   langToggle?.addEventListener("mouseenter", () => {
@@ -1010,7 +1226,12 @@ function createStackSection({ trackId, stickyId, deckId, items }) {
 
         <div class="stack-card-details">
           <p class="stack-card-desc">${escapeHtml(project.description)}</p>
-          ${guidelineControl}
+          <div class="stack-card-actions">
+            ${guidelineControl}
+            <button type="button" class="card-fav-btn" data-fav-key="work:${escapeHtml(project.id)}" aria-label="Save ${escapeHtml(project.client)} style" aria-pressed="false" title="Save style">
+              ${HEART_SVG}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -1028,6 +1249,13 @@ function createStackSection({ trackId, stickyId, deckId, items }) {
   deck.querySelectorAll("[data-guideline-id]").forEach((btn) => {
     btn.addEventListener("click", () => {
       openGuideline(btn.getAttribute("data-guideline-id"));
+    });
+  });
+
+  deck.querySelectorAll(".card-fav-btn[data-fav-key]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-fav-key");
+      if (key) toggleFavorite(key);
     });
   });
 
@@ -1242,9 +1470,14 @@ function initMotionGallery() {
         ${buildVisualContent(project)}
       </div>
       <div class="motion-slide-body">
-        <div class="motion-slide-meta">
-          <span>${escapeHtml(project.scope)}</span>
-          <span>· ${escapeHtml(project.year)}</span>
+        <div class="motion-slide-head">
+          <div class="motion-slide-meta">
+            <span>${escapeHtml(project.scope)}</span>
+            <span>· ${escapeHtml(project.year)}</span>
+          </div>
+          <button type="button" class="card-fav-btn card-fav-btn--motion" data-fav-key="motion:${idx}" aria-label="Save ${escapeHtml(project.client)} style" aria-pressed="false" title="Save style">
+            ${HEART_SVG}
+          </button>
         </div>
         <h3 class="motion-slide-title">${escapeHtml(project.client)}</h3>
         <p class="motion-slide-desc">${escapeHtml(project.description)}</p>
@@ -1252,6 +1485,13 @@ function initMotionGallery() {
     `;
     gallery.appendChild(slide);
     return slide;
+  });
+
+  gallery.querySelectorAll(".card-fav-btn[data-fav-key]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-fav-key");
+      if (key) toggleFavorite(key);
+    });
   });
 
   wireAudioButtons(gallery);
@@ -1969,6 +2209,136 @@ function initGuidelinePage() {
 }
 
 /* ================================
+   10. Standalone Favorites Page
+   ================================ */
+function initFavoritesPage() {
+  const root = document.getElementById("favoritesPageRoot");
+  if (!root) return;
+
+  let savedNote = "";
+
+  function updateSendLinks() {
+    const items = getFavoriteItems();
+    const noteInput = root.querySelector("#favCustomNote");
+    savedNote = noteInput ? noteInput.value : savedNote;
+    const msg = buildFavoriteMessage(items, savedNote);
+    const { whatsappNumber, telegramUsername, email } = STUDIO_CONFIG.contact;
+
+    const waBtn = root.querySelector("#favPageWhatsapp");
+    const tgBtn = root.querySelector("#favPageTelegram");
+    const mailBtn = root.querySelector("#favPageEmail");
+
+    if (waBtn) waBtn.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
+    if (tgBtn) tgBtn.href = `https://t.me/${telegramUsername}?text=${encodeURIComponent(msg)}`;
+    if (mailBtn) mailBtn.href = `mailto:${email}?subject=${encodeURIComponent("Favorite Styles — One Grain")}&body=${encodeURIComponent(msg)}`;
+  }
+
+  function render() {
+    const items = getFavoriteItems();
+
+    if (!items.length) {
+      root.innerHTML = `
+        <div class="fav-page-empty">
+          <p class="fav-empty">${escapeHtml(t("favEmpty"))}</p>
+          <a href="./index.html#work" class="fav-send-btn fav-send-btn--primary" data-page-transition>${escapeHtml(t("exploreBrandIdentity"))}</a>
+        </div>
+      `;
+      root.querySelectorAll("a[data-page-transition]").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          e.preventDefault();
+          navigateWithTransition(link.getAttribute("href"));
+        });
+      });
+      return;
+    }
+
+    const cardsHtml = items
+      .map(
+        (item) => `
+      <div class="fav-page-card">
+        <a href="./index.html#project=${item.section}:${item.idx}" class="fav-page-card-link" data-page-transition>
+          <span class="fav-page-thumb" style="--thumb-bg:${escapeHtml(item.bg || "#163300")}">
+            ${item.isVideo ? "▶" : `<img src="${escapeHtml(item.media)}" alt="${escapeHtml(item.client)}" loading="lazy" />`}
+          </span>
+          <span class="fav-page-card-info">
+            <span class="fav-page-card-title">${escapeHtml(item.client)}</span>
+            <span class="fav-page-card-sub">${escapeHtml(item.sectionLabel)} · ${escapeHtml(item.scope)}</span>
+          </span>
+        </a>
+        <button type="button" class="fav-remove-btn" data-page-fav-remove="${escapeHtml(item.key)}" aria-label="Remove ${escapeHtml(item.client)}">✕</button>
+      </div>
+    `
+      )
+      .join("");
+
+    root.innerHTML = `
+      <div class="favorites-layout">
+        <div class="fav-page-list-col">
+          <div class="fav-curtain-head">
+            <p class="curtain-eyebrow">${escapeHtml(t("favTitle"))} · ${items.length}</p>
+            <button type="button" class="fav-clear-btn" id="favPageClearBtn">${escapeHtml(t("favClear"))}</button>
+          </div>
+          <div class="fav-page-list">${cardsHtml}</div>
+        </div>
+
+        <div class="fav-composer">
+          <label class="fav-note-label" for="favCustomNote">${escapeHtml(t("favNoteLabel"))}</label>
+          <textarea id="favCustomNote" class="fav-note-input" rows="4" placeholder="${escapeHtml(t("favNotePlaceholder"))}">${escapeHtml(savedNote)}</textarea>
+
+          <p class="fav-send-heading">${escapeHtml(t("favSendHeading"))}</p>
+          <div class="fav-composer-actions">
+            <a id="favPageWhatsapp" class="fav-send-btn fav-send-btn--primary" href="#" target="_blank" rel="noopener noreferrer">${escapeHtml(t("favSendWhatsapp"))}</a>
+            <a id="favPageTelegram" class="fav-send-btn" href="#" target="_blank" rel="noopener noreferrer">${escapeHtml(t("favSendTelegram"))}</a>
+            <a id="favPageEmail" class="fav-send-btn" href="#">${escapeHtml(t("favSendEmail"))}</a>
+          </div>
+        </div>
+      </div>
+    `;
+
+    updateSendLinks();
+
+    const noteInput = root.querySelector("#favCustomNote");
+    noteInput?.addEventListener("input", updateSendLinks);
+
+    root.querySelector("#favPageTelegram")?.addEventListener("click", async () => {
+      const currentItems = getFavoriteItems();
+      if (!currentItems.length) return;
+      try {
+        await navigator.clipboard.writeText(buildFavoriteMessage(currentItems, noteInput?.value || ""));
+        showToast("Style message copied for Telegram");
+      } catch {
+        // Opens Telegram directly
+      }
+    });
+
+    root.querySelectorAll("[data-page-fav-remove]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-page-fav-remove");
+        if (!key) return;
+        toggleFavorite(key);
+        render();
+      });
+    });
+
+    root.querySelector("#favPageClearBtn")?.addEventListener("click", () => {
+      clearFavorites();
+      render();
+    });
+
+    root.querySelectorAll("a[data-page-transition]").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        navigateWithTransition(link.getAttribute("href"));
+      });
+    });
+  }
+
+  render();
+}
+
+/* ================================
    Init
    ================================ */
 hydrateBrandSVGs();
@@ -1977,10 +2347,12 @@ initHeroCarousel();
 initAllStackSections();
 initShowcaseSection();
 initGuidelinePage();
+initFavoritesPage();
 initNavigationExperience();
 initPageTransitions();
 initSloganBar();
 initGuidelineModal();
 initHeroLogoStrip();
 initLanguageSwitcher();
+syncFavoriteUI();
 initOpeningSequence();
