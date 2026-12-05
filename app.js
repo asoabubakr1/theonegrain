@@ -1079,17 +1079,27 @@ function createStackSection({ trackId, stickyId, deckId, items }) {
     window.scrollTo({ top: Math.max(0, targetY), behavior: "smooth" });
   }
 
-  return { measure, update, scrollToIndex };
+  function getState(scrollY = window.scrollY) {
+    const rectTop = trackDocTop - scrollY;
+    const isInTrack = rectTop <= stickyTop + 40 && rectTop + travel >= stickyTop - 40;
+    const rawProgress = Math.min(1, Math.max(0, (stickyTop - rectTop) / travel));
+    const currentIndex = Math.round(rawProgress * (count - 1));
+    return { isInTrack, currentIndex, count };
+  }
+
+  return { measure, update, scrollToIndex, getState };
 }
 
 function initVideoVisibilityPlayback() {
   const videos = Array.from(document.querySelectorAll(".video-wrap video"));
   if (!videos.length) return;
 
-  if (!("IntersectionObserver" in window)) {
-    videos.forEach((v) => v.play().catch(() => {}));
-    return;
-  }
+  // Ensure all Logo Motion videos start paused until user scrolls into the Logo Motion section
+  videos.forEach((v) => {
+    v.pause();
+  });
+
+  if (!("IntersectionObserver" in window)) return;
 
   const observer = new IntersectionObserver(
     (entries) => {
@@ -1102,10 +1112,50 @@ function initVideoVisibilityPlayback() {
         }
       });
     },
-    { rootMargin: "200px 0px" }
+    { rootMargin: "0px", threshold: 0.15 }
   );
 
   videos.forEach((v) => observer.observe(v));
+}
+
+function initWorkIdleAutoAdvance() {
+  if (!workStackSection?.getState) return;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reducedMotion) return;
+
+  let idleTimer = null;
+
+  function isOverlayOpen() {
+    const modal = document.getElementById("guidelineModal");
+    const curtain = document.getElementById("navCurtain");
+    const mobileSheet = document.getElementById("mobileSheet");
+    return (
+      (modal && !modal.hidden) ||
+      curtain?.classList.contains("is-open") ||
+      mobileSheet?.classList.contains("is-open")
+    );
+  }
+
+  function scheduleNext() {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => {
+      if (document.hidden || isOverlayOpen()) {
+        scheduleNext();
+        return;
+      }
+      const { isInTrack, currentIndex, count } = workStackSection.getState(window.scrollY);
+      if (isInTrack && currentIndex < count - 1) {
+        workStackSection.scrollToIndex(currentIndex + 1);
+      }
+      scheduleNext();
+    }, 5000);
+  }
+
+  ["scroll", "wheel", "touchstart", "pointerdown", "keydown"].forEach((evt) => {
+    window.addEventListener(evt, scheduleNext, { passive: true });
+  });
+
+  scheduleNext();
 }
 
 function initMotionGallery() {
@@ -1259,6 +1309,7 @@ function initAllStackSections() {
 
   measureAll();
   initVideoVisibilityPlayback();
+  initWorkIdleAutoAdvance();
 
   window.addEventListener("load", measureAll, { once: true });
   window.addEventListener("scroll", requestUpdate, { passive: true });
@@ -1466,7 +1517,11 @@ function initShowcaseSection() {
       dot.type = "button";
       dot.className = `showcase-dot${idx === 0 ? " is-active" : ""}`;
       dot.setAttribute("aria-label", `Slide ${idx + 1}`);
-      dot.addEventListener("click", () => goToSlide(idx));
+      dot.innerHTML = `<span class="showcase-dot-fill" aria-hidden="true"></span>`;
+      dot.addEventListener("click", () => {
+        goToSlide(idx);
+        startAuto();
+      });
       dotsWrap.appendChild(dot);
       dots.push(dot);
     });
@@ -1479,7 +1534,14 @@ function initShowcaseSection() {
   function syncActive(idx) {
     activeIdx = idx;
     slides.forEach((s, i) => s.classList.toggle("is-active", i === activeIdx));
-    dots.forEach((d, i) => d.classList.toggle("is-active", i === activeIdx));
+    dots.forEach((d, i) => {
+      const isCurrent = i === activeIdx;
+      d.classList.remove("is-active");
+      if (isCurrent) {
+        void d.offsetWidth; // restart 3s story fill animation cleanly
+        d.classList.add("is-active");
+      }
+    });
   }
 
   function goToSlide(idx) {
@@ -1497,7 +1559,7 @@ function initShowcaseSection() {
     if (isPaused) return;
     autoTimer = setInterval(() => {
       goToSlide(activeIdx + 1);
-    }, 4500);
+    }, 3000);
   }
 
   function updatePlayUI() {
@@ -1508,6 +1570,7 @@ function initShowcaseSection() {
     const playIcon = playToggle.querySelector(".icon-play");
     if (pauseIcon) pauseIcon.style.display = isPaused ? "none" : "";
     if (playIcon) playIcon.style.display = isPaused ? "" : "none";
+    dotsWrap?.classList.toggle("is-paused", isPaused);
   }
 
   playToggle?.addEventListener("click", () => {
