@@ -1883,7 +1883,7 @@ function applyLanguage(code) {
 
   const langMeta = LANGUAGES.find((l) => l.code === code) || LANGUAGES[0];
   document.documentElement.lang = langMeta.code;
-  document.documentElement.dir = langMeta.dir;
+  document.documentElement.dir = "ltr";
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
