@@ -1,6 +1,6 @@
 import { STUDIO_CONFIG } from "./config.js?v=9";
 import { HERO_SLIDES, PROJECTS, MOTION_PROJECTS, SHOWCASE_SLIDES } from "./projects.js?v=9";
-import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js?v=12";
+import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js?v=13";
 
 let currentLang = getSavedLang();
 function t(key) {
@@ -238,6 +238,7 @@ function clearFavorites() {
    ================================ */
 let workStackSection = null;
 let motionStackSection = null;
+const HOME_WORK_LIMIT = 4;
 
 function navigateWithTransition(href) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -252,6 +253,20 @@ function navigateWithTransition(href) {
 }
 
 function jumpToStackItem(section, idx) {
+  if (section === "work" && idx >= HOME_WORK_LIMIT) {
+    const project = PROJECTS[idx];
+    const targetHash = project ? `#logo-${project.id}` : "";
+    if (document.body.classList.contains("logos-page") && project) {
+      const targetEl = document.getElementById(`logo-${project.id}`);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+    }
+    navigateWithTransition(`./logos.html${targetHash}`);
+    return;
+  }
+
   const targetSection = section === "motion" ? motionStackSection : workStackSection;
   if (targetSection?.scrollToIndex) {
     targetSection.scrollToIndex(idx);
@@ -380,7 +395,7 @@ function initNavigationExperience() {
       <p class="curtain-eyebrow">${escapeHtml(t("navBrandIdentity"))} · ${PROJECTS.length}</p>
       <div class="curtain-grid">${cards}</div>
       <div class="curtain-footer">
-        <a href="${workStackSection ? "#work" : "./index.html#work"}" class="curtain-all-link" data-close-curtain ${workStackSection ? "" : "data-page-transition"}>${escapeHtml(t("exploreBrandIdentity"))}</a>
+        <a href="./logos.html" class="curtain-all-link" data-close-curtain data-page-transition>${escapeHtml(t("allLogosBtn"))} →</a>
       </div>
     `;
   }
@@ -1301,19 +1316,21 @@ function createStackSection({ trackId, stickyId, deckId, items }) {
   }
 
   let smoothRaf = null;
+  let isProgrammaticScroll = false;
   function cancelSmoothScroll() {
     if (smoothRaf) {
       cancelAnimationFrame(smoothRaf);
       smoothRaf = null;
     }
+    isProgrammaticScroll = false;
   }
 
   ["wheel", "touchstart", "pointerdown", "keydown"].forEach((evt) => {
     window.addEventListener(evt, cancelSmoothScroll, { passive: true });
   });
 
-  function scrollToIndex(idx, duration = 950) {
-    measure();
+  function scrollToIndex(idx, duration = 1350) {
+    if (travel <= 1) measure();
     cancelSmoothScroll();
     const clampedIdx = Math.max(0, Math.min(count - 1, idx));
     const targetProgress = count > 1 ? clampedIdx / (count - 1) : 0;
@@ -1322,24 +1339,33 @@ function createStackSection({ trackId, stickyId, deckId, items }) {
     const startY = window.scrollY;
     const delta = targetY - startY;
     if (Math.abs(delta) < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      window.scrollTo(0, targetY);
+      window.scrollTo({ top: targetY, left: 0, behavior: "instant" });
+      update(targetY);
       return;
     }
 
+    isProgrammaticScroll = true;
     const startTime = performance.now();
     function stepAnim(now) {
       const elapsed = now - startTime;
       const p = Math.min(1, elapsed / duration);
-      // Silky Apple cubic ease-in-out curve
-      const eased = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-      window.scrollTo(0, startY + delta * eased);
+      // Velvety Apple quintic ease-in-out curve (ultra-soft takeoff & landing)
+      const eased = p < 0.5 ? 16 * p * p * p * p * p : 1 - Math.pow(-2 * p + 2, 5) / 2;
+      const nextY = startY + delta * eased;
+      window.scrollTo({ top: nextY, left: 0, behavior: "instant" });
+      update(nextY);
       if (p < 1) {
         smoothRaf = requestAnimationFrame(stepAnim);
       } else {
         smoothRaf = null;
+        isProgrammaticScroll = false;
       }
     }
     smoothRaf = requestAnimationFrame(stepAnim);
+  }
+
+  function isAutoScrolling() {
+    return isProgrammaticScroll;
   }
 
   function getState(scrollY = window.scrollY) {
@@ -1362,7 +1388,7 @@ function createStackSection({ trackId, stickyId, deckId, items }) {
     });
   }
 
-  return { measure, update, scrollToIndex, getState, setProgressCard };
+  return { measure, update, scrollToIndex, getState, setProgressCard, isAutoScrolling };
 }
 
 function initVideoVisibilityPlayback() {
@@ -1431,13 +1457,14 @@ function initWorkIdleAutoAdvance() {
       const st = workStackSection.getState(window.scrollY);
       if (st.isInTrack && st.currentIndex < st.count - 1) {
         workStackSection.setProgressCard(-1);
-        workStackSection.scrollToIndex(st.currentIndex + 1, 950);
-        setTimeout(startCountdown, 1020);
+        workStackSection.scrollToIndex(st.currentIndex + 1, 1350);
+        setTimeout(startCountdown, 1450);
       }
     }, 5000);
   }
 
   function onUserActivity() {
+    if (workStackSection.isAutoScrolling?.()) return;
     clearTimeout(idleTimer);
     clearTimeout(settleTimer);
     workStackSection.setProgressCard(-1);
@@ -1573,7 +1600,7 @@ function initAllStackSections() {
     trackId: "workTrack",
     stickyId: "workSticky",
     deckId: "workDeck",
-    items: PROJECTS,
+    items: PROJECTS.slice(0, HOME_WORK_LIMIT),
   });
 
   motionStackSection = initMotionGallery();
@@ -1746,8 +1773,29 @@ function initHeroCarousel() {
     let isAnimatingReveal = false;
     let touchStartY = 0;
 
+    function onBlockingTouchMove(e) {
+      if (!e.touches.length) return;
+      const dy = touchStartY - e.touches[0].clientY;
+      if (!isRevealed && window.scrollY <= 4 && dy > 10) {
+        e.preventDefault();
+        revealHero();
+      } else if (isAnimatingReveal && dy > 0) {
+        e.preventDefault();
+      }
+    }
+
+    function attachTouchRevealLock() {
+      window.addEventListener("touchmove", onBlockingTouchMove, { passive: false });
+    }
+
+    function detachTouchRevealLock() {
+      window.removeEventListener("touchmove", onBlockingTouchMove, { passive: false });
+    }
+
     if (isRevealed) {
       heroSection.classList.add("is-revealed");
+    } else {
+      attachTouchRevealLock();
     }
 
     function revealHero() {
@@ -1757,7 +1805,9 @@ function initHeroCarousel() {
       heroSection.classList.add("is-revealed");
       setTimeout(() => {
         isAnimatingReveal = false;
-      }, 680);
+        // Remove non-passive touchmove listener so mobile scrolling runs at native 120Hz GPU speed
+        detachTouchRevealLock();
+      }, 520);
     }
 
     function restoreHero() {
@@ -1765,9 +1815,10 @@ function initHeroCarousel() {
       isRevealed = false;
       isAnimatingReveal = true;
       heroSection.classList.remove("is-revealed");
+      attachTouchRevealLock();
       setTimeout(() => {
         isAnimatingReveal = false;
-      }, 680);
+      }, 520);
     }
 
     // Clicking hero slide arrows/dots also cleanly unveils the images
@@ -1799,22 +1850,18 @@ function initHeroCarousel() {
       { passive: true }
     );
 
+    // Passive touchend check at the very top so mobile can restore the hero veil cleanly without blocking scrolling
     window.addEventListener(
-      "touchmove",
+      "touchend",
       (e) => {
-        if (!e.touches.length) return;
-        const dy = touchStartY - e.touches[0].clientY;
-        if (!isRevealed && window.scrollY <= 4 && dy > 10) {
-          e.preventDefault();
-          revealHero();
-        } else if (isRevealed && window.scrollY <= 2 && dy < -14 && !isAnimatingReveal) {
-          e.preventDefault();
+        if (!isRevealed || isAnimatingReveal || window.scrollY > 2) return;
+        const endY = e.changedTouches?.[0]?.clientY ?? touchStartY;
+        const dy = touchStartY - endY;
+        if (dy < -24) {
           restoreHero();
-        } else if (isAnimatingReveal && dy > 0) {
-          e.preventDefault();
         }
       },
-      { passive: false }
+      { passive: true }
     );
 
     window.addEventListener("keydown", (e) => {
@@ -2339,6 +2386,68 @@ function initFavoritesPage() {
 }
 
 /* ================================
+   10b. Standalone All Logos Archive Page
+   (Apple-minimalist 2-column showcase)
+   ================================ */
+function initLogosArchivePage() {
+  const grid = document.getElementById("logosArchiveGrid");
+  if (!grid || !PROJECTS.length) return;
+
+  grid.innerHTML = PROJECTS.map((project) => {
+    const guidelineControl = project.guidelineUrl
+      ? `<a class="logo-archive-link" href="${escapeHtml(project.guidelineUrl)}" target="_blank" rel="noopener noreferrer">Brand Guideline ↗</a>`
+      : project.guideline
+      ? `<button type="button" class="logo-archive-link" data-guideline-id="${escapeHtml(project.id)}">Brand Guideline ↗</button>`
+      : "";
+
+    return `
+      <article class="logo-archive-card" id="logo-${escapeHtml(project.id)}">
+        <div class="logo-archive-media" style="--archive-bg:${escapeHtml(project.bg || "#f5f5f7")}">
+          <img src="${escapeHtml(project.media)}" alt="${escapeHtml(project.client)} — ${escapeHtml(project.title)}" loading="lazy" decoding="async" />
+          <button type="button" class="card-fav-btn logo-archive-fav" data-fav-key="work:${escapeHtml(project.id)}" aria-label="Save ${escapeHtml(project.client)} style" aria-pressed="false" title="Save style">
+            ${HEART_SVG}
+          </button>
+        </div>
+
+        <div class="logo-archive-body">
+          <div class="logo-archive-meta">
+            <span>${escapeHtml(project.logoType || project.scope)}</span>
+            ${project.year ? `<span>· ${escapeHtml(project.year)}</span>` : ""}
+          </div>
+          <h2 class="logo-archive-title">${escapeHtml(project.client)}</h2>
+          <p class="logo-archive-sub">${escapeHtml(project.title)}</p>
+          <p class="logo-archive-desc">${escapeHtml(project.description)}</p>
+          ${guidelineControl ? `<div class="logo-archive-actions">${guidelineControl}</div>` : ""}
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  grid.querySelectorAll("[data-guideline-id]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openGuideline(btn.getAttribute("data-guideline-id"));
+    });
+  });
+
+  grid.querySelectorAll(".card-fav-btn[data-fav-key]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-fav-key");
+      if (key) toggleFavorite(key);
+    });
+  });
+
+  // If navigated with #logo-<id>, glide smoothly to that card
+  if (window.location.hash.startsWith("#logo-")) {
+    const target = document.querySelector(window.location.hash);
+    if (target) {
+      setTimeout(() => {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 120);
+    }
+  }
+}
+
+/* ================================
    Init
    ================================ */
 hydrateBrandSVGs();
@@ -2348,6 +2457,7 @@ initAllStackSections();
 initShowcaseSection();
 initGuidelinePage();
 initFavoritesPage();
+initLogosArchivePage();
 initNavigationExperience();
 initPageTransitions();
 initSloganBar();
