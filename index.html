@@ -80,8 +80,8 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=38" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=40" />
 </head>
 <body>
   <!-- Clean Fixed Header (Apple-grade clarity + One Grain identity) -->
@@ -352,6 +352,78 @@
         </div>
       </div>
     </section>
+
+    <!-- Section 05: Minimalist FAQ Accordion -->
+    <section class="faq-section" id="faq" aria-label="Frequently Asked Questions">
+      <div class="faq-inner">
+        <div class="faq-header">
+          <p class="faq-eyebrow" data-i18n="faqEyebrow">FAQ</p>
+          <h2 class="faq-heading" data-i18n="faqHeading">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-question" data-i18n="faqQ1">How long does it take to create a complete brand identity?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer" data-i18n="faqA1">Depending on the scope of the project, a standalone logo takes around 1 to 2 weeks, while a full Brand Identity package with a Brand Guideline takes around 3 to 4 weeks.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-question" data-i18n="faqQ2">Can I order only a logo without Brand Identity or Logo Motion?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer" data-i18n="faqA2">Yes, you can choose Logo Design on its own. However, to ensure your brand looks cohesive and professional everywhere, we recommend the full Brand Identity package. Logo Motion is also an optional add-on that can be added to any package.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-question" data-i18n="faqQ3">How many rounds of revisions are included?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer" data-i18n="faqA3">Every package includes up to 3 rounds of revisions and refinements, ensuring the final result aligns completely with your vision and brand.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-question" data-i18n="faqQ4">What files do we receive at the end of the project?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer" data-i18n="faqA4">You receive all master professional files neatly organized: scalable vector files for print (AI, EPS, SVG, PDF), high-resolution exports for web and social media (PNG, JPG), your Brand Guideline PDF, and video files (MP4, MOV) if Logo Motion is included.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-question" data-i18n="faqQ5">How do we get started and how does payment work?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer" data-i18n="faqA5">Once we align on the project scope and pricing, a 50% upfront deposit begins the work, and the remaining 50% is paid upon completion before final files are delivered.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Full-Bleed Lime Footer (Wise.design/brand style) -->
@@ -391,6 +463,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./app.js?v=32"></script>
+  <script type="module" src="./app.js?v=34"></script>
 </body>
 </html>

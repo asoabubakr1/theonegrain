@@ -1,6 +1,6 @@
 import { STUDIO_CONFIG } from "./config.js?v=9";
 import { HERO_SLIDES, PROJECTS, MOTION_PROJECTS, SHOWCASE_SLIDES } from "./projects.js?v=9";
-import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js?v=15";
+import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js?v=17";
 
 let currentLang = getSavedLang();
 function t(key) {
@@ -1883,7 +1883,7 @@ function applyLanguage(code) {
 
   const langMeta = LANGUAGES.find((l) => l.code === code) || LANGUAGES[0];
   document.documentElement.lang = langMeta.code;
-  document.documentElement.dir = "ltr";
+  document.documentElement.dir = langMeta.dir;
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
@@ -2565,6 +2565,30 @@ function initProjectBriefForm() {
 }
 
 /* ================================
+   10d. Minimalist FAQ Accordion
+   ================================ */
+function initFaqAccordion() {
+  const list = document.getElementById("faqList");
+  if (!list) return;
+
+  const items = Array.from(list.querySelectorAll(".faq-item"));
+  items.forEach((item) => {
+    const trigger = item.querySelector(".faq-trigger");
+    trigger?.addEventListener("click", () => {
+      const willOpen = !item.classList.contains("is-open");
+      items.forEach((other) => {
+        other.classList.remove("is-open");
+        other.querySelector(".faq-trigger")?.setAttribute("aria-expanded", "false");
+      });
+      if (willOpen) {
+        item.classList.add("is-open");
+        trigger.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+}
+
+/* ================================
    Init
    ================================ */
 hydrateBrandSVGs();
@@ -2576,6 +2600,7 @@ initGuidelinePage();
 initFavoritesPage();
 initLogosArchivePage();
 initProjectBriefForm();
+initFaqAccordion();
 initNavigationExperience();
 initPageTransitions();
 initSloganBar();
