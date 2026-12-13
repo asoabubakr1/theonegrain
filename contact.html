@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=35" />
+  <link rel="stylesheet" href="./styles.css?v=38" />
 </head>
 <body class="about-page contact-page">
   <!-- Clean Fixed Header -->
@@ -142,7 +142,64 @@
       </div>
     </section>
 
-    <section class="about-details" aria-label="Direct contact channels">
+    <section class="brief-section" aria-label="Project inquiry form">
+      <div class="about-inner">
+        <form class="brief-card" id="projectBriefForm" novalidate>
+          <div class="brief-head">
+            <p class="brief-eyebrow" data-i18n="briefEyebrow">Project Brief</p>
+            <h2 class="brief-title" data-i18n="briefTitle">Tell us about your project</h2>
+          </div>
+
+          <div class="brief-group">
+            <p class="brief-label" data-i18n="briefServicesLabel">Services Needed (select one or more)</p>
+            <div class="brief-pills" role="group" aria-label="Services Needed">
+              <button type="button" class="brief-pill is-selected" data-brief-service="Brand Identity" aria-pressed="true" data-i18n="briefSvcIdentity">Brand Identity</button>
+              <button type="button" class="brief-pill" data-brief-service="Logo Design" aria-pressed="false" data-i18n="briefSvcLogo">Logo Design</button>
+              <button type="button" class="brief-pill" data-brief-service="Logo Motion (Optional Add-on)" aria-pressed="false" data-i18n="briefSvcMotion">Logo Motion (Optional Add-on)</button>
+              <button type="button" class="brief-pill" data-brief-service="Brand Guidelines" aria-pressed="false" data-i18n="briefSvcGuidelines">Brand Guidelines</button>
+            </div>
+          </div>
+
+          <div class="brief-group">
+            <p class="brief-label" data-i18n="briefBudgetLabel">Estimated Budget</p>
+            <div class="brief-pills" role="radiogroup" aria-label="Estimated Budget">
+              <button type="button" class="brief-pill" data-brief-budget="$300 – $600" aria-pressed="false">$300 – $600</button>
+              <button type="button" class="brief-pill is-selected" data-brief-budget="$600 – $1,200" aria-pressed="true">$600 – $1,200</button>
+              <button type="button" class="brief-pill" data-brief-budget="$1,200 – $2,500" aria-pressed="false">$1,200 – $2,500</button>
+              <button type="button" class="brief-pill" data-brief-budget="$2,500+" aria-pressed="false">$2,500+</button>
+            </div>
+          </div>
+
+          <div class="brief-group">
+            <p class="brief-label" data-i18n="briefTimelineLabel">Preferred Timeline</p>
+            <div class="brief-pills" role="radiogroup" aria-label="Preferred Timeline">
+              <button type="button" class="brief-pill" data-brief-timeline="Urgent (1–2 Weeks)" aria-pressed="false" data-i18n="briefTimeUrgent">Urgent (1–2 Weeks)</button>
+              <button type="button" class="brief-pill is-selected" data-brief-timeline="Standard (3–4 Weeks)" aria-pressed="true" data-i18n="briefTimeStandard">Standard (3–4 Weeks)</button>
+              <button type="button" class="brief-pill" data-brief-timeline="Flexible" aria-pressed="false" data-i18n="briefTimeFlexible">Flexible</button>
+            </div>
+          </div>
+
+          <div class="brief-group">
+            <p class="brief-label" data-i18n="briefDetailsLabel">Your Details</p>
+            <div class="brief-fields-row">
+              <input type="text" class="brief-input" id="briefName" autocomplete="name" placeholder="Name / Brand Name" data-i18n-placeholder="briefNamePlaceholder" />
+              <input type="text" class="brief-input" id="briefContact" autocomplete="email" placeholder="Email or WhatsApp" data-i18n-placeholder="briefContactPlaceholder" />
+            </div>
+            <textarea class="brief-input brief-textarea" id="briefProject" rows="3" placeholder="Tell us briefly about your project..." data-i18n-placeholder="briefProjectPlaceholder"></textarea>
+          </div>
+
+          <div class="brief-actions">
+            <button type="submit" class="brief-submit-btn brief-submit-btn--primary" id="briefSendEmailBtn" data-i18n="briefSendBtn">Send Project Brief ↗</button>
+            <button type="button" class="brief-submit-btn brief-submit-btn--secondary" id="briefSendWhatsappBtn" data-i18n="briefWhatsappBtn">Send via WhatsApp ↗</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="about-details contact-direct-section" aria-label="Direct contact channels">
+      <div class="about-inner">
+        <p class="contact-direct-heading" data-i18n="briefDirectHeading">Or reach out directly</p>
+      </div>
       <div class="about-inner contact-grid">
         <a class="contact-card" data-channel="whatsapp" target="_blank" rel="noopener noreferrer">
           <div class="contact-card-top">
@@ -218,6 +275,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./app.js?v=30"></script>
+  <script type="module" src="./app.js?v=32"></script>
 </body>
 </html>

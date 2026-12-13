@@ -1,6 +1,6 @@
 import { STUDIO_CONFIG } from "./config.js?v=9";
 import { HERO_SLIDES, PROJECTS, MOTION_PROJECTS, SHOWCASE_SLIDES } from "./projects.js?v=9";
-import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js?v=13";
+import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js?v=15";
 
 let currentLang = getSavedLang();
 function t(key) {
@@ -1897,6 +1897,12 @@ function applyLanguage(code) {
     if (val) el.innerHTML = val;
   });
 
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-placeholder");
+    const val = t(key);
+    if (val) el.setAttribute("placeholder", val);
+  });
+
   // Update dynamic Brand Guideline buttons on stacking cards
   document.querySelectorAll(".guideline-link-btn span").forEach((span) => {
     span.textContent = t("brandGuidelineBtn");
@@ -2448,6 +2454,117 @@ function initLogosArchivePage() {
 }
 
 /* ================================
+   10c. Interactive Project Inquiry / Brief Form (contact.html)
+   ================================ */
+function initProjectBriefForm() {
+  const form = document.getElementById("projectBriefForm");
+  if (!form) return;
+
+  const serviceBtns = Array.from(form.querySelectorAll("[data-brief-service]"));
+  const budgetBtns = Array.from(form.querySelectorAll("[data-brief-budget]"));
+  const timelineBtns = Array.from(form.querySelectorAll("[data-brief-timeline]"));
+  const nameInput = form.querySelector("#briefName");
+  const contactInput = form.querySelector("#briefContact");
+  const projectInput = form.querySelector("#briefProject");
+  const waBtn = form.querySelector("#briefSendWhatsappBtn");
+
+  // Multi-select services
+  serviceBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const next = !btn.classList.contains("is-selected");
+      btn.classList.toggle("is-selected", next);
+      btn.setAttribute("aria-pressed", String(next));
+    });
+  });
+
+  // Single-select budget
+  budgetBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      budgetBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-selected", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+    });
+  });
+
+  // Single-select timeline
+  timelineBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      timelineBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-selected", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+    });
+  });
+
+  function buildBriefText() {
+    const services = serviceBtns
+      .filter((b) => b.classList.contains("is-selected"))
+      .map((b) => b.getAttribute("data-brief-service"));
+    const budget =
+      budgetBtns.find((b) => b.classList.contains("is-selected"))?.getAttribute("data-brief-budget") ||
+      "Not specified";
+    const timeline =
+      timelineBtns.find((b) => b.classList.contains("is-selected"))?.getAttribute("data-brief-timeline") ||
+      "Flexible";
+
+    const name = nameInput?.value.trim() || "—";
+    const contact = contactInput?.value.trim() || "—";
+    const project = projectInput?.value.trim() || "—";
+    const servicesLine = services.length ? services.join(", ") : "Brand Identity";
+
+    return [
+      "Hi One Grain! Here is my project brief:",
+      "",
+      `• Services: ${servicesLine}`,
+      `• Estimated Budget: ${budget}`,
+      `• Timeline: ${timeline}`,
+      `• Name / Brand: ${name}`,
+      `• Contact: ${contact}`,
+      `• About the Project: ${project}`,
+    ].join("\n");
+  }
+
+  function hasBasicInfo() {
+    const hasName = Boolean(nameInput?.value.trim());
+    const hasContact = Boolean(contactInput?.value.trim());
+    if (!hasName && !hasContact) {
+      showToast(t("briefValidationMsg") || "Please enter your name or contact info first.");
+      nameInput?.focus();
+      return false;
+    }
+    return true;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!hasBasicInfo()) return;
+    const body = buildBriefText();
+    const { email, emailSubject } = STUDIO_CONFIG.contact;
+    const brandName = nameInput?.value.trim();
+    const subject = brandName ? `${emailSubject} — ${brandName}` : emailSubject;
+
+    try {
+      await navigator.clipboard.writeText(body);
+    } catch {
+      // Ignore clipboard permission errors
+    }
+
+    showToast(t("briefSentToast") || "Project brief ready — opening email client");
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+
+  waBtn?.addEventListener("click", () => {
+    const body = buildBriefText();
+    const { whatsappNumber } = STUDIO_CONFIG.contact;
+    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(body)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  });
+}
+
+/* ================================
    Init
    ================================ */
 hydrateBrandSVGs();
@@ -2458,6 +2575,7 @@ initShowcaseSection();
 initGuidelinePage();
 initFavoritesPage();
 initLogosArchivePage();
+initProjectBriefForm();
 initNavigationExperience();
 initPageTransitions();
 initSloganBar();

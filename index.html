@@ -81,7 +81,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=35" />
+  <link rel="stylesheet" href="./styles.css?v=38" />
 </head>
 <body>
   <!-- Clean Fixed Header (Apple-grade clarity + One Grain identity) -->
@@ -284,7 +284,44 @@
       <div class="motion-dots" id="motionDots" aria-label="Select logo motion project"></div>
     </section>
 
-    <!-- Section 03: Apple "Endless entertainment" Style Visual Showcase -->
+    <!-- Section 03: Compact Our Process (Single Horizontal Row on Desktop) -->
+    <section class="process-section" id="process" aria-label="Our Process">
+      <div class="process-inner">
+        <div class="process-header">
+          <div class="work-header process-work-header">
+            <p class="work-header-index">03</p>
+            <p class="work-header-col" data-i18n="processSectionTitle">Our Process</p>
+            <p class="work-header-col" data-i18n="processSectionSubtitle">How we craft brands</p>
+          </div>
+          <a href="./process.html" class="process-full-btn" data-page-transition data-i18n="processViewFull">View Full Process ↗</a>
+        </div>
+
+        <ol class="process-compact-grid">
+          <li class="process-step-card">
+            <span class="process-step-num">01</span>
+            <h3 class="process-step-title" data-i18n="processStep1Title">Discovery</h3>
+            <p class="process-step-desc" data-i18n="processStep1Short">Understanding your brand story, market, and core goals.</p>
+          </li>
+          <li class="process-step-card">
+            <span class="process-step-num">02</span>
+            <h3 class="process-step-title" data-i18n="processStep2Title">Concept &amp; Logo</h3>
+            <p class="process-step-desc" data-i18n="processStep2Short">Sketching and crafting your primary mark and logo variations.</p>
+          </li>
+          <li class="process-step-card">
+            <span class="process-step-num">03</span>
+            <h3 class="process-step-title" data-i18n="processStep3Title">Visual Identity</h3>
+            <p class="process-step-desc" data-i18n="processStep3Short">Colors, typography, mockups, and Logo Motion (Optional).</p>
+          </li>
+          <li class="process-step-card">
+            <span class="process-step-num">04</span>
+            <h3 class="process-step-title" data-i18n="processStep4Title">Brand Guidelines</h3>
+            <p class="process-step-desc" data-i18n="processStep4Short">Delivering master source files and your complete Brand Book.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Section 04: Apple "Endless entertainment" Style Visual Showcase -->
     <section class="showcase-section" id="showcase" aria-label="Brand showcase">
       <div class="showcase-header">
         <h2 class="showcase-heading" data-i18n="showcaseHeading">Endless craft.</h2>
@@ -354,6 +391,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./app.js?v=30"></script>
+  <script type="module" src="./app.js?v=32"></script>
 </body>
 </html>
