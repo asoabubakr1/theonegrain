@@ -2717,6 +2717,20 @@ function initProjectBriefForm() {
   const contactInput = form.querySelector("#briefContact");
   const projectInput = form.querySelector("#briefProject");
   const waBtn = form.querySelector("#briefSendWhatsappBtn");
+  const liveSummary = form.querySelector("#briefLiveSummary");
+
+  function syncLiveSummary() {
+    if (!liveSummary) return;
+    const services = serviceBtns
+      .filter((b) => b.classList.contains("is-selected"))
+      .map((b) => b.textContent.trim());
+    const budget =
+      budgetBtns.find((b) => b.classList.contains("is-selected"))?.textContent.trim() || "";
+    const timeline =
+      timelineBtns.find((b) => b.classList.contains("is-selected"))?.textContent.trim() || "";
+    const parts = [services.length ? services.join(" + ") : "Brand Identity", budget, timeline].filter(Boolean);
+    liveSummary.innerHTML = `<span class="brief-live-dot" aria-hidden="true"></span><span>${escapeHtml(parts.join("  ·  "))}</span>`;
+  }
 
   // Multi-select services
   serviceBtns.forEach((btn) => {
@@ -2724,6 +2738,7 @@ function initProjectBriefForm() {
       const next = !btn.classList.contains("is-selected");
       btn.classList.toggle("is-selected", next);
       btn.setAttribute("aria-pressed", String(next));
+      syncLiveSummary();
     });
   });
 
@@ -2735,6 +2750,7 @@ function initProjectBriefForm() {
         b.classList.toggle("is-selected", active);
         b.setAttribute("aria-pressed", String(active));
       });
+      syncLiveSummary();
     });
   });
 
@@ -2746,8 +2762,11 @@ function initProjectBriefForm() {
         b.classList.toggle("is-selected", active);
         b.setAttribute("aria-pressed", String(active));
       });
+      syncLiveSummary();
     });
   });
+
+  syncLiveSummary();
 
   function buildBriefText() {
     const services = serviceBtns
@@ -2849,7 +2868,6 @@ initShowcaseSection();
 initGuidelinePage();
 initFavoritesPage();
 initLogosArchivePage();
-initProjectBriefForm();
 initFaqAccordion();
 initNavigationExperience();
 initPageTransitions();
@@ -2857,5 +2875,6 @@ initSloganBar();
 initGuidelineModal();
 initHeroLogoStrip();
 initLanguageSwitcher();
+initProjectBriefForm();
 syncFavoriteUI();
 initOpeningSequence();
