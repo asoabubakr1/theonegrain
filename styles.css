@@ -4903,6 +4903,174 @@ html[dir="rtl"] .footer-lang-menu {
   gap: 10px;
 }
 
+/* Color Hunt-Style Interactive Brand Color Palette */
+.ch-palette-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 380px;
+}
+
+.ch-palette-stack {
+  width: 100%;
+  height: 270px;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 28px rgba(12, 22, 10, 0.08);
+}
+
+.ch-color-band {
+  position: relative;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  transition: filter 160ms ease;
+}
+
+.ch-color-band:hover {
+  filter: brightness(1.03);
+}
+
+.ch-hex-tag {
+  margin: 0 0 8px 10px;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.28);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity 180ms ease, transform 180ms ease, background-color 180ms ease;
+}
+
+.ch-color-band:hover .ch-hex-tag,
+.ch-color-band:focus-visible .ch-hex-tag {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (hover: none) {
+  .ch-hex-tag {
+    opacity: 0.9;
+    transform: none;
+  }
+}
+
+.ch-palette-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ch-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: #f5f5f7;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease, color 180ms ease;
+}
+
+.ch-action-btn:hover {
+  background: rgba(22, 51, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.ch-action-btn svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.ch-like-btn.is-liked {
+  background: rgba(225, 29, 72, 0.11);
+  color: #e11d48;
+}
+
+.ch-like-btn.is-liked svg {
+  fill: #e11d48;
+  stroke: #e11d48;
+}
+
+.ch-palette-dots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+  gap: 12px 8px;
+  padding-top: 6px;
+}
+
+.ch-dot-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.ch-dot-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition: transform 180ms ease;
+}
+
+.ch-dot-circle:hover {
+  transform: scale(1.12);
+}
+
+.ch-dot-hex,
+.ch-dot-rgb {
+  border: 0;
+  background: transparent;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.ch-dot-hex {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ch-dot-rgb {
+  font-size: 0.66rem;
+  color: var(--ink);
+  opacity: 0.56;
+  white-space: nowrap;
+}
+
+.ch-dot-hex:hover,
+.ch-dot-rgb:hover {
+  background: rgba(22, 51, 0, 0.08);
+}
+
+html[dir="rtl"] .ch-palette-stack,
+html[dir="rtl"] .ch-palette-dots {
+  direction: ltr;
+}
+
 .guideline-swatch {
   display: flex;
   flex-direction: column;

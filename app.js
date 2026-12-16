@@ -873,9 +873,220 @@ function initNavigationExperience() {
 }
 
 /* ================================
-   3. Brand Guideline Modal
+   3. Brand Guideline Modal & Color Hunt Palette
    ================================ */
 const guidelineModal = document.getElementById("guidelineModal");
+const PALETTE_LIKES_KEY = "onegrain_palette_likes";
+
+function getLikedPalettes() {
+  try {
+    const raw = localStorage.getItem(PALETTE_LIKES_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function toggleLikedPalette(projectId) {
+  const likes = getLikedPalettes();
+  const idx = likes.indexOf(projectId);
+  let liked = false;
+  if (idx === -1) {
+    likes.push(projectId);
+    liked = true;
+  } else {
+    likes.splice(idx, 1);
+  }
+  try {
+    localStorage.setItem(PALETTE_LIKES_KEY, JSON.stringify(likes));
+  } catch {
+    // ignore storage errors
+  }
+  return liked;
+}
+
+function hexToRgbString(hex = "#000000") {
+  const clean = hex.replace("#", "").trim();
+  const full = clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean;
+  const num = parseInt(full, 16);
+  if (Number.isNaN(num)) return "";
+  const r = (num >> 16) & 255;
+  const g = (num >> 8) & 255;
+  const b = num & 255;
+  return `rgb(${r}, ${g}, ${b})`;
+}
+
+function downloadPalettePng(project) {
+  const colors = project.guideline?.colors || [];
+  if (!colors.length) return;
+
+  const W = 1080;
+  const H = 1240;
+  const pad = 64;
+  const stackW = W - pad * 2;
+  const stackH = 880;
+  const radius = 36;
+  const weights = [2.4, 1.6, 1.15, 0.85, 0.78, 0.72];
+
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  // White card canvas
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, W, H);
+
+  // Rounded clip for stacked Color Hunt bands
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(pad + radius, pad);
+  ctx.lineTo(pad + stackW - radius, pad);
+  ctx.quadraticCurveTo(pad + stackW, pad, pad + stackW, pad + radius);
+  ctx.lineTo(pad + stackW, pad + stackH - radius);
+  ctx.quadraticCurveTo(pad + stackW, pad + stackH, pad + stackW - radius, pad + stackH);
+  ctx.lineTo(pad + radius, pad + stackH);
+  ctx.quadraticCurveTo(pad, pad + stackH, pad, pad + stackH - radius);
+  ctx.lineTo(pad, pad + radius);
+  ctx.quadraticCurveTo(pad, pad, pad + radius, pad);
+  ctx.closePath();
+  ctx.clip();
+
+  const usedWeights = colors.map((_, i) => weights[i] || 0.72);
+  const totalWeight = usedWeights.reduce((a, b) => a + b, 0);
+  let y = pad;
+
+  colors.forEach((c, i) => {
+    const h = i === colors.length - 1 ? pad + stackH - y : (usedWeights[i] / totalWeight) * stackH;
+    ctx.fillStyle = c.hex;
+    ctx.fillRect(pad, y, stackW, h + 1);
+
+    // Subtle dark pill with HEX in bottom-left of each band
+    const label = c.hex.toUpperCase();
+    ctx.font = "600 28px -apple-system, BlinkMacSystemFont, Inter, sans-serif";
+    const textW = ctx.measureText(label).width;
+    const pillW = textW + 34;
+    const pillH = 48;
+    const pillX = pad + 26;
+    const pillY = y + h - pillH - 18;
+
+    ctx.fillStyle = "rgba(0, 0, 0, 0.28)";
+    ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(pillX, pillY, pillW, pillH, 12) : ctx.rect(pillX, pillY, pillW, pillH);
+    ctx.fill();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.textBaseline = "middle";
+    ctx.fillText(label, pillX + 17, pillY + pillH / 2 + 1);
+
+    y += h;
+  });
+  ctx.restore();
+
+  // Footer meta (Brand Name + One Grain)
+  ctx.fillStyle = "#163300";
+  ctx.font = "700 42px -apple-system, BlinkMacSystemFont, Inter, sans-serif";
+  ctx.textBaseline = "top";
+  ctx.fillText(project.client, pad, pad + stackH + 46);
+
+  ctx.fillStyle = "rgba(22, 51, 0, 0.55)";
+  ctx.font = "500 26px -apple-system, BlinkMacSystemFont, Inter, sans-serif";
+  ctx.fillText("Color Palette · theonegrain.com", pad, pad + stackH + 104);
+
+  const link = document.createElement("a");
+  link.download = `${project.id}-palette.png`;
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+  showToast(`Downloaded ${project.id}-palette.png`);
+}
+
+function buildColorHuntPaletteHtml(project) {
+  const colors = project.guideline?.colors || [];
+  if (!colors.length) return "";
+  const weights = [2.4, 1.6, 1.15, 0.85, 0.78, 0.72];
+  const isLiked = getLikedPalettes().includes(project.id);
+
+  const bandsHtml = colors
+    .map(
+      (c, i) => `
+      <button type="button" class="ch-color-band" style="background:${escapeHtml(c.hex)};flex:${weights[i] || 0.72}" data-copy-hex="${escapeHtml(c.hex)}" title="Copy ${escapeHtml(c.hex)}">
+        <span class="ch-hex-tag">${escapeHtml(c.hex.toUpperCase())}</span>
+      </button>
+    `
+    )
+    .join("");
+
+  const dotsHtml = colors
+    .map((c) => {
+      const rgb = hexToRgbString(c.hex);
+      return `
+        <div class="ch-dot-col">
+          <button type="button" class="ch-dot-circle" style="background:${escapeHtml(c.hex)}" data-copy-hex="${escapeHtml(c.hex)}" title="Copy ${escapeHtml(c.hex)}" aria-label="Copy ${escapeHtml(c.name)} ${escapeHtml(c.hex)}"></button>
+          <button type="button" class="ch-dot-hex" data-copy-hex="${escapeHtml(c.hex)}">${escapeHtml(c.hex.toUpperCase())}</button>
+          ${rgb ? `<button type="button" class="ch-dot-rgb" data-copy-hex="${escapeHtml(rgb)}">${escapeHtml(rgb)}</button>` : ""}
+        </div>
+      `;
+    })
+    .join("");
+
+  return `
+    <div class="ch-palette-card">
+      <div class="ch-palette-stack">${bandsHtml}</div>
+      <div class="ch-palette-actions">
+        <button type="button" class="ch-action-btn ch-like-btn${isLiked ? " is-liked" : ""}" data-palette-like="${escapeHtml(project.id)}" aria-pressed="${String(isLiked)}">
+          ${HEART_SVG}
+          <span>${isLiked ? "Liked" : "Like"}</span>
+        </button>
+        <button type="button" class="ch-action-btn ch-download-btn" data-palette-download="${escapeHtml(project.id)}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Image</span>
+        </button>
+      </div>
+      <div class="ch-palette-dots">${dotsHtml}</div>
+    </div>
+  `;
+}
+
+function bindColorHuntPalette(container, project) {
+  if (!container) return;
+
+  container.querySelectorAll("[data-copy-hex]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const val = btn.getAttribute("data-copy-hex");
+      if (!val) return;
+      try {
+        await navigator.clipboard.writeText(val);
+      } catch {
+        // fallback toast still displays value
+      }
+      const tag = btn.querySelector(".ch-hex-tag");
+      if (tag) {
+        const orig = tag.textContent;
+        tag.textContent = "Copied!";
+        setTimeout(() => {
+          tag.textContent = orig;
+        }, 1000);
+      }
+      showToast(`Copied ${val}`);
+    });
+  });
+
+  container.querySelector("[data-palette-like]")?.addEventListener("click", (e) => {
+    const btn = e.currentTarget;
+    const liked = toggleLikedPalette(project.id);
+    btn.classList.toggle("is-liked", liked);
+    btn.setAttribute("aria-pressed", String(liked));
+    const label = btn.querySelector("span");
+    if (label) label.textContent = liked ? "Liked" : "Like";
+    showToast(liked ? `Liked ${project.client} palette` : "Removed palette like");
+  });
+
+  container.querySelector("[data-palette-download]")?.addEventListener("click", () => {
+    downloadPalettePng(project);
+  });
+}
 
 function closeGuideline(updateHash = true) {
   if (!guidelineModal || guidelineModal.hidden) return;
@@ -902,17 +1113,7 @@ function openGuideline(projectId, updateHash = true) {
   }
   const g = p.guideline || {};
 
-  const swatchesHtml = (g.colors || [])
-    .map(
-      (c) => `
-      <button type="button" class="guideline-swatch" data-copy-hex="${escapeHtml(c.hex)}" title="Copy ${escapeHtml(c.hex)}">
-        <span class="swatch-chip" style="background:${escapeHtml(c.hex)}"></span>
-        <span class="swatch-name">${escapeHtml(c.name)}</span>
-        <span class="swatch-hex">${escapeHtml(c.hex)}</span>
-      </button>
-    `
-    )
-    .join("");
+  const paletteHtml = buildColorHuntPaletteHtml(p);
 
   const appsHtml = (g.applications || [])
     .map((app) => `<span class="guideline-tag">${escapeHtml(app)}</span>`)
@@ -946,10 +1147,10 @@ function openGuideline(projectId, updateHash = true) {
             </div>
           ` : ""}
 
-          ${swatchesHtml ? `
+          ${paletteHtml ? `
             <div class="guideline-block">
               <p class="guideline-block-label">${escapeHtml(t("colorPaletteLabel"))}</p>
-              <div class="guideline-swatches">${swatchesHtml}</div>
+              ${paletteHtml}
             </div>
           ` : ""}
 
@@ -990,18 +1191,7 @@ function openGuideline(projectId, updateHash = true) {
   }
 
   guidelineModal.querySelector("#closeGuidelineBtn")?.addEventListener("click", () => closeGuideline());
-
-  guidelineModal.querySelectorAll("[data-copy-hex]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const hex = btn.getAttribute("data-copy-hex");
-      try {
-        await navigator.clipboard.writeText(hex);
-        showToast(`Copied ${hex}`);
-      } catch {
-        showToast(hex);
-      }
-    });
-  });
+  bindColorHuntPalette(guidelineModal, p);
 }
 
 function initGuidelineModal() {
@@ -2272,11 +2462,11 @@ function initGuidelinePage() {
           }
 
           ${
-            swatchesHtml
+            (g.colors || []).length
               ? `
             <div class="guideline-spec-block">
               <p class="guideline-spec-label" data-i18n="colorPaletteLabel">${escapeHtml(t("colorPaletteLabel"))}</p>
-              <div class="guideline-swatches">${swatchesHtml}</div>
+              ${buildColorHuntPaletteHtml(p)}
             </div>
           `
               : ""
@@ -2308,17 +2498,7 @@ function initGuidelinePage() {
     </section>
   `;
 
-  root.querySelectorAll("[data-copy-hex]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const hex = btn.getAttribute("data-copy-hex");
-      try {
-        await navigator.clipboard.writeText(hex);
-        showToast(`Copied ${hex}`);
-      } catch {
-        showToast(hex);
-      }
-    });
-  });
+  bindColorHuntPalette(root, p);
 
   root.querySelectorAll("a[data-page-transition]").forEach((link) => {
     link.addEventListener("click", (e) => {
