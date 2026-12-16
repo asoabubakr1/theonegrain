@@ -1,5 +1,5 @@
 import { STUDIO_CONFIG } from "./config.js?v=9";
-import { HERO_SLIDES, PROJECTS, MOTION_PROJECTS, SHOWCASE_SLIDES } from "./projects.js?v=9";
+import { HERO_SLIDES, PROJECTS, MOTION_PROJECTS, SHOWCASE_SLIDES } from "./projects.js?v=10";
 import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js?v=17";
 
 let currentLang = getSavedLang();
@@ -238,7 +238,7 @@ function clearFavorites() {
    ================================ */
 let workStackSection = null;
 let motionStackSection = null;
-const HOME_WORK_LIMIT = 4;
+const HOME_WORK_LIMIT = 3;
 
 function navigateWithTransition(href) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -253,23 +253,13 @@ function navigateWithTransition(href) {
 }
 
 function jumpToStackItem(section, idx) {
-  if (section === "work" && idx >= HOME_WORK_LIMIT) {
-    const project = PROJECTS[idx];
-    const targetHash = project ? `#logo-${project.id}` : "";
-    if (document.body.classList.contains("logos-page") && project) {
-      const targetEl = document.getElementById(`logo-${project.id}`);
-      if (targetEl) {
-        targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
-        return;
-      }
-    }
-    navigateWithTransition(`./logos.html${targetHash}`);
-    return;
-  }
-
   const targetSection = section === "motion" ? motionStackSection : workStackSection;
   if (targetSection?.scrollToIndex) {
     targetSection.scrollToIndex(idx);
+  } else if (section === "work") {
+    const project = PROJECTS[idx];
+    const targetHash = project ? `#logo-${project.id}` : "";
+    navigateWithTransition(`./logos.html${targetHash}`);
   } else {
     navigateWithTransition(`./index.html#project=${section}:${idx}`);
   }
@@ -906,6 +896,10 @@ function openGuideline(projectId, updateHash = true) {
   if (idx === -1 || !guidelineModal) return;
 
   const p = PROJECTS[idx];
+  if (p.guidelinePending) {
+    showToast(`${p.client} — Brand Guideline coming soon`);
+    return;
+  }
   const g = p.guideline || {};
 
   const swatchesHtml = (g.colors || [])
@@ -1593,16 +1587,92 @@ function initMotionGallery() {
   };
 }
 
+function initWorkAppleGallery() {
+  const track = document.getElementById("workAppleTrack");
+  const prevBtn = document.getElementById("workPrev");
+  const nextBtn = document.getElementById("workNext");
+  const workSection = document.getElementById("work");
+  if (!track || !PROJECTS.length) return null;
+
+  const plusSvg = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="10" y1="4" x2="10" y2="16"/><line x1="4" y1="10" x2="16" y2="10"/></svg>`;
+
+  const cards = PROJECTS.map((project, idx) => {
+    const card = document.createElement("article");
+    card.className = "work-apple-card";
+    card.dataset.workIndex = String(idx);
+
+    card.innerHTML = `
+      <div class="work-apple-copy">
+        <p class="work-apple-topic">${escapeHtml(project.logoType || project.scope)}</p>
+        <h3 class="work-apple-title">${escapeHtml(project.client)}</h3>
+        <p class="work-apple-desc">${escapeHtml(project.title)}</p>
+      </div>
+
+      <button type="button" class="card-fav-btn work-apple-fav" data-fav-key="work:${escapeHtml(project.id)}" aria-label="Save ${escapeHtml(project.client)} style" aria-pressed="false" title="Save style">
+        ${HEART_SVG}
+      </button>
+
+      <div class="work-apple-media" style="--apple-card-bg:${escapeHtml(project.bg || "#f5f5f7")}">
+        <img src="${escapeHtml(project.media)}" alt="${escapeHtml(project.client)} — ${escapeHtml(project.title)}" loading="eager" decoding="async" />
+        <button type="button" class="work-apple-plus" data-guideline-id="${escapeHtml(project.id)}" aria-label="${escapeHtml(project.client)} Brand Guideline" title="Brand Guideline">
+          ${plusSvg}
+        </button>
+      </div>
+    `;
+
+    track.appendChild(card);
+    return card;
+  });
+
+  track.querySelectorAll("[data-guideline-id]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openGuideline(btn.getAttribute("data-guideline-id"));
+    });
+  });
+
+  track.querySelectorAll(".card-fav-btn[data-fav-key]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-fav-key");
+      if (key) toggleFavorite(key);
+    });
+  });
+
+  function syncPaddles() {
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    if (prevBtn) prevBtn.disabled = track.scrollLeft <= 4;
+    if (nextBtn) nextBtn.disabled = track.scrollLeft >= maxScroll - 4;
+  }
+
+  function stepBy(dir) {
+    const cardW = cards[0]?.offsetWidth || 372;
+    const gap = window.innerWidth <= 768 ? 14 : 20;
+    track.scrollBy({ left: dir * (cardW + gap), behavior: "smooth" });
+  }
+
+  prevBtn?.addEventListener("click", () => stepBy(-1));
+  nextBtn?.addEventListener("click", () => stepBy(1));
+  track.addEventListener("scroll", syncPaddles, { passive: true });
+  window.addEventListener("resize", syncPaddles, { passive: true });
+  syncPaddles();
+
+  function scrollToIndex(idx) {
+    const clamped = Math.max(0, Math.min(cards.length - 1, idx));
+    const card = cards[clamped];
+    if (!card) return;
+    workSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => {
+      const padLeft = parseFloat(getComputedStyle(track).paddingLeft) || 32;
+      track.scrollTo({ left: Math.max(0, card.offsetLeft - padLeft), behavior: "smooth" });
+    }, 120);
+  }
+
+  return { measure: syncPaddles, update() {}, scrollToIndex };
+}
+
 function initAllStackSections() {
   const topbar = document.getElementById("topbar");
 
-  workStackSection = createStackSection({
-    trackId: "workTrack",
-    stickyId: "workSticky",
-    deckId: "workDeck",
-    items: PROJECTS.slice(0, HOME_WORK_LIMIT),
-  });
-
+  workStackSection = initWorkAppleGallery();
   motionStackSection = initMotionGallery();
 
   const sections = [workStackSection].filter(Boolean);

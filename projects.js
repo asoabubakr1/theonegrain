@@ -25,32 +25,6 @@ export const HERO_SLIDES = [
 
 export const PROJECTS = [
   {
-    id: "cloud",
-    client: "Cloud",
-    title: "Playful character-led identity built for street recall.",
-    logoType: "Mascot & Wordmark",
-    scope: "Brand Identity · Mascot & OOH",
-    year: "2026",
-    description:
-      "Friendly rounded wordmark paired with an approachable polar mascot and vibrant sky-blue visual language across urban touchpoints.",
-    media: "./assets/logos/logo-01.png",
-    bg: "#D9F3FC",
-    ink: "#063852",
-    guideline: {
-      summary:
-        "Cloud combines soft geometric letterforms with a subtle cloud motif inside the 'o', anchored by an expressive 3D polar bear mascot in knit winter cyan.",
-      clearSpace: "Minimum clear space equal to the cap-height of 'C' on all four sides. Minimum digital width: 96px.",
-      typography: "Primary display: Rounded Geometric Sans (Bold). Supporting UI copy: Inter Regular / Medium.",
-      applications: ["Bus Shelter OOH", "Mascot Key Visuals", "App Icon & Packaging", "Social Campaigns"],
-      colors: [
-        { name: "Sky Cyan", hex: "#0CA7D8" },
-        { name: "Ice Mist", hex: "#D9F3FC" },
-        { name: "Deep Arctic", hex: "#063852" },
-        { name: "Cloud White", hex: "#FFFFFF" },
-      ],
-    },
-  },
-  {
     id: "nawand",
     client: "ناوەند · Nawand",
     title: "Kurdish typographic mark tailored for modern healthcare.",
@@ -87,6 +61,32 @@ export const PROJECTS = [
     },
   },
   {
+    id: "canan",
+    client: "Canan Perfume",
+    title: "Sculpted silhouette expressing grace, touch, and ritual.",
+    logoType: "Symbol & Wordmark",
+    scope: "Luxury Fragrance · Symbol & Type",
+    year: "2026",
+    description:
+      "Built around the ritual of fragrance — capturing the shadowed silhouette of crossed wrists in a minimal, emotionally resonant perfume emblem.",
+    media: "./assets/logos/logo-06.png",
+    bg: "#540033",
+    ink: "#EDE6D6",
+    guideline: {
+      summary:
+        "For Canan Perfume, the identity was built around the ritual of fragrance — not the bottle, but the moment: spraying the wrists, gently crossing them, and pausing to inhale.",
+      clearSpace: "Minimum clear space equals 25% of the symbol's total height on all sides to preserve the crossed-wrists negative-space silhouette.",
+      typography: "Montserrat (Bold, Medium, Light) paired with the bespoke geometric Canan Perfume wordmark.",
+      applications: ["Fragrance Flacons", "Rigid Gift Boxes", "Woven Brand Labels", "Outdoor & Boutique Signage"],
+      colors: [
+        { name: "Blackberry", hex: "#540033" },
+        { name: "Gold Fever", hex: "#C4A767" },
+        { name: "Nougat", hex: "#EDE6D6" },
+      ],
+      pdfUrl: "./assets/guidelines/canan-guideline.pdf",
+    },
+  },
+  {
     id: "al-najah",
     client: "النجاح · Al-Najah",
     title: "Continuous-line Arabic mark inspired by rest and comfort.",
@@ -95,7 +95,7 @@ export const PROJECTS = [
     year: "2026",
     description:
       "Bespoke monoline lettering seamlessly integrating a pillow silhouette with fluid Arabic typography for bedding and sleep interiors.",
-      media: "./assets/logos/logo-03.png",
+    media: "./assets/logos/logo-03.png",
     bg: "#261F1A",
     ink: "#F3ECE2",
     guideline: {
@@ -113,6 +113,33 @@ export const PROJECTS = [
     },
   },
   {
+    id: "cloud",
+    client: "Cloud",
+    title: "Playful character-led identity built for street recall.",
+    logoType: "Mascot & Wordmark",
+    scope: "Brand Identity · Mascot & OOH",
+    year: "2026",
+    description:
+      "Friendly rounded wordmark paired with an approachable polar mascot and vibrant sky-blue visual language across urban touchpoints.",
+    media: "./assets/logos/logo-01.png",
+    bg: "#D9F3FC",
+    ink: "#063852",
+    guidelinePending: true,
+    guideline: {
+      summary:
+        "Cloud combines soft geometric letterforms with a subtle cloud motif inside the 'o', anchored by an expressive 3D polar bear mascot in knit winter cyan.",
+      clearSpace: "Minimum clear space equal to the cap-height of 'C' on all four sides. Minimum digital width: 96px.",
+      typography: "Primary display: Rounded Geometric Sans (Bold). Supporting UI copy: Inter Regular / Medium.",
+      applications: ["Bus Shelter OOH", "Mascot Key Visuals", "App Icon & Packaging", "Social Campaigns"],
+      colors: [
+        { name: "Sky Cyan", hex: "#0CA7D8" },
+        { name: "Ice Mist", hex: "#D9F3FC" },
+        { name: "Deep Arctic", hex: "#063852" },
+        { name: "Cloud White", hex: "#FFFFFF" },
+      ],
+    },
+  },
+  {
     id: "one-grain",
     client: "One Grain",
     title: "Independent brand identity tested down to wearable scale.",
@@ -124,6 +151,7 @@ export const PROJECTS = [
     media: "./assets/logos/logo-04.png",
     bg: "#9FE870",
     ink: "#163300",
+    guidelinePending: true,
     guideline: {
       summary:
         "One Grain pairs Cæsura's sharp calligraphic serif cuts with a two-part organic grain/leaf symbol and high-contrast botanical lime and deep pine.",
@@ -163,32 +191,6 @@ export const PROJECTS = [
         { name: "Moss Accent", hex: "#6F8A3A" },
         { name: "Bark Warmth", hex: "#8B6B4A" },
       ],
-    },
-  },
-  {
-    id: "canan",
-    client: "Canan Perfume",
-    title: "Sculpted silhouette expressing grace, touch, and ritual.",
-    logoType: "Symbol & Wordmark",
-    scope: "Luxury Fragrance · Symbol & Type",
-    year: "2026",
-    description:
-      "Built around the ritual of fragrance — capturing the shadowed silhouette of crossed wrists in a minimal, emotionally resonant perfume emblem.",
-    media: "./assets/logos/logo-06.png",
-    bg: "#540033",
-    ink: "#EDE6D6",
-    guideline: {
-      summary:
-        "For Canan Perfume, the identity was built around the ritual of fragrance — not the bottle, but the moment: spraying the wrists, gently crossing them, and pausing to inhale.",
-      clearSpace: "Minimum clear space equals 25% of the symbol's total height on all sides to preserve the crossed-wrists negative-space silhouette.",
-      typography: "Montserrat (Bold, Medium, Light) paired with the bespoke geometric Canan Perfume wordmark.",
-      applications: ["Fragrance Flacons", "Rigid Gift Boxes", "Woven Brand Labels", "Outdoor & Boutique Signage"],
-      colors: [
-        { name: "Blackberry", hex: "#540033" },
-        { name: "Gold Fever", hex: "#C4A767" },
-        { name: "Nougat", hex: "#EDE6D6" },
-      ],
-      pdfUrl: "./assets/guidelines/canan-guideline.pdf",
     },
   },
   {
@@ -257,6 +259,7 @@ export const PROJECTS = [
     media: "./assets/logos/logo-09.jpg",
     bg: "#0B291E",
     ink: "#E8F5EE",
+    guidelinePending: true,
     guideline: {
       summary:
         "Sayo Nutrition pairs a bold angular 'SN' shield emblem with a custom geometric athletic wordmark and a disciplined high-contrast monochrome color system.",
@@ -287,6 +290,7 @@ export const PROJECTS = [
     media: "./assets/logos/logo-10.jpg",
     bg: "#EAF3FF",
     ink: "#0A1B33",
+    guidelinePending: true,
     guideline: {
       summary:
         "Younik Board translates multilingual communication into a bold circular split-sphere mark pairing obsidian black and vibrant system blue for effortless legibility on home screens.",

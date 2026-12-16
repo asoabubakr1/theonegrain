@@ -81,7 +81,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=40" />
+  <link rel="stylesheet" href="./styles.css?v=42" />
 </head>
 <body>
   <!-- Clean Fixed Header (Apple-grade clarity + One Grain identity) -->
@@ -232,30 +232,32 @@
       </p>
     </section>
 
-    <!-- Section 01: Brand Identity Stacking Cards -->
-    <section class="work-section" id="work" aria-label="Brand identity projects">
-      <div class="work-header">
-        <p class="work-header-index">01</p>
-        <p class="work-header-col" data-i18n="workTitle">Brand Identity</p>
-        <p class="work-header-col" data-i18n="workSubtitle">This makes brands memorable</p>
+    <!-- Section 01: Brand Identity (Apple iPad Card Carousel Style) -->
+    <section class="work-apple-section" id="work" aria-label="Brand identity projects">
+      <div class="work-apple-header">
+        <div class="work-apple-heading-wrap">
+          <p class="work-apple-eyebrow" data-i18n="workTitle">Brand Identity</p>
+          <h2 class="work-apple-headline" data-i18n="workSubtitle">This makes brands memorable.</h2>
+        </div>
+        <a href="./logos.html" class="work-apple-all-link" data-page-transition>
+          <span data-i18n="allLogosBtn">All Logos</span>
+          <span class="work-apple-chevron" aria-hidden="true">›</span>
+        </a>
       </div>
 
-      <div class="stack-track" id="workTrack">
-        <div class="stack-sticky" id="workSticky">
-          <div class="stack-deck" id="workDeck">
-            <!-- Populated dynamically from projects.js -->
-          </div>
+      <div class="work-apple-track-wrap">
+        <div class="work-apple-track" id="workAppleTrack" role="region" aria-label="Brand identity showcase">
+          <!-- Populated dynamically from projects.js -->
         </div>
       </div>
 
-      <div class="work-all-wrap">
-        <a href="./logos.html" class="work-all-btn" data-page-transition>
-          <span data-i18n="allLogosBtn">All Logos</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="5" y1="12" x2="19" y2="12"/>
-            <polyline points="12 5 19 12 12 19"/>
-          </svg>
-        </a>
+      <div class="work-apple-nav" aria-label="Brand identity navigation">
+        <button type="button" class="work-paddle-btn" id="workPrev" aria-label="Previous project" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button type="button" class="work-paddle-btn" id="workNext" aria-label="Next project">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
       </div>
     </section>
 
@@ -463,6 +465,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./app.js?v=34"></script>
+  <script type="module" src="./app.js?v=36"></script>
 </body>
 </html>
