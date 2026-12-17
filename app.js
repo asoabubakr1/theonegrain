@@ -1148,8 +1148,8 @@ function openGuideline(projectId, updateHash = true) {
       <div class="bf-banner" style="--bf-bg:${escapeHtml(p.bg || "#163300")}"></div>
 
       <div class="bf-header">
-        <div class="bf-avatar" style="--bf-bg:#000000">
-          <img src="${escapeHtml(p.avatar || `./assets/avatars/${p.id}.png`)}" alt="${escapeHtml(p.client)} logo" />
+        <div class="bf-avatar" style="--bf-bg:${escapeHtml(p.bg || "#000000")}">
+          <img src="${escapeHtml(p.avatar || `./assets/avatars/${p.id}.png?v=2`)}" alt="${escapeHtml(p.client)} logo" />
         </div>
 
         <div class="bf-header-row">
