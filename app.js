@@ -1114,66 +1114,132 @@ function openGuideline(projectId, updateHash = true) {
   const g = p.guideline || {};
 
   const paletteHtml = buildColorHuntPaletteHtml(p);
+  const colors = g.colors || [];
+  const isFav = getFavoriteKeys().includes(`work:${p.id}`);
+
+  const bfSwatchesHtml = colors
+    .map((c) => {
+      const rgb = hexToRgbString(c.hex);
+      return `
+        <button type="button" class="bf-swatch-card" data-copy-hex="${escapeHtml(c.hex)}" title="Copy ${escapeHtml(c.hex)}">
+          <span class="bf-swatch-fill" style="background:${escapeHtml(c.hex)}"></span>
+          <span class="bf-swatch-meta">
+            <span class="bf-swatch-name">${escapeHtml(c.name)}</span>
+            <span class="bf-swatch-hex">${escapeHtml(c.hex.toUpperCase())}</span>
+            ${rgb ? `<span class="bf-swatch-rgb">${escapeHtml(rgb)}</span>` : ""}
+          </span>
+        </button>
+      `;
+    })
+    .join("");
 
   const appsHtml = (g.applications || [])
-    .map((app) => `<span class="guideline-tag">${escapeHtml(app)}</span>`)
+    .map((app) => `<span class="bf-app-pill">${escapeHtml(app)}</span>`)
     .join("");
 
   guidelineModal.innerHTML = `
-    <div class="guideline-sheet">
-      <div class="guideline-topbar">
+    <div class="guideline-sheet bf-sheet">
+      <div class="guideline-topbar bf-topbar">
         <div class="guideline-topbar-actions">
-          <button type="button" class="guideline-close-btn" id="closeGuidelineBtn" aria-label="Close guideline">✕</button>
+          <button type="button" class="guideline-close-btn bf-close-btn" id="closeGuidelineBtn" aria-label="Close guideline">✕</button>
         </div>
       </div>
 
-      <div class="guideline-body">
-        <div class="guideline-preview">
-          <img src="${escapeHtml(p.media)}" alt="${escapeHtml(p.client)} brand guideline visual" />
+      <div class="bf-banner" style="--bf-bg:${escapeHtml(p.bg || "#163300")}"></div>
+
+      <div class="bf-header">
+        <div class="bf-avatar" style="--bf-bg:${escapeHtml(p.bg || "#f5f5f7")}">
+          <img src="${escapeHtml(p.media)}" alt="${escapeHtml(p.client)}" />
         </div>
 
-        <div class="guideline-content">
-          <div>
-            <p class="guideline-topbar-meta">${escapeHtml(p.scope)} · ${escapeHtml(p.year)}</p>
-            <h2 class="guideline-title" id="guidelineTitle">${escapeHtml(p.client)}</h2>
+        <div class="bf-header-row">
+          <div class="bf-header-info">
+            <div class="bf-title-line">
+              <h2 class="bf-title" id="guidelineTitle">${escapeHtml(p.client)}</h2>
+              <span class="bf-year-badge">${escapeHtml(p.year || "2026")}</span>
+            </div>
+            <p class="bf-scope">${escapeHtml(p.logoType || p.scope)}</p>
+            <p class="bf-summary">${escapeHtml(g.summary || p.description)}</p>
           </div>
 
-          <p class="guideline-summary">${escapeHtml(g.summary || p.description)}</p>
-
-          ${g.clearSpace ? `
-            <div class="guideline-block">
-              <p class="guideline-block-label">${escapeHtml(t("clearSpaceLabel"))}</p>
-              <p class="guideline-block-text">${escapeHtml(g.clearSpace)}</p>
-            </div>
-          ` : ""}
-
-          ${paletteHtml ? `
-            <div class="guideline-block">
-              <p class="guideline-block-label">${escapeHtml(t("colorPaletteLabel"))}</p>
-              ${paletteHtml}
-            </div>
-          ` : ""}
-
-          ${g.typography ? `
-            <div class="guideline-block">
-              <p class="guideline-block-label">${escapeHtml(t("typographyLabel"))}</p>
-              <p class="guideline-block-text">${escapeHtml(g.typography)}</p>
-            </div>
-          ` : ""}
-
-          ${appsHtml ? `
-            <div class="guideline-block">
-              <p class="guideline-block-label">${escapeHtml(t("applicationsLabel"))}</p>
-              <div class="guideline-tags">${appsHtml}</div>
-            </div>
-          ` : ""}
-
-          ${g.pdfUrl ? `
-            <a class="guideline-pdf-link" href="${escapeHtml(g.pdfUrl)}" target="_blank" rel="noopener noreferrer">
-              ${escapeHtml(t("openPdfBtn"))}
-            </a>
-          ` : ""}
+          <div class="bf-header-actions">
+            <button type="button" class="bf-action-pill bf-fav-pill${isFav ? " is-favorited" : ""}" id="bfFavBtn" data-fav-key="work:${escapeHtml(p.id)}" aria-pressed="${String(isFav)}">
+              ${HEART_SVG}
+              <span>${isFav ? "Saved" : "Save"}</span>
+            </button>
+            ${g.pdfUrl ? `
+              <a class="bf-action-pill bf-action-pill--primary" href="${escapeHtml(g.pdfUrl)}" target="_blank" rel="noopener noreferrer">
+                ${escapeHtml(t("openPdfBtn"))}
+              </a>
+            ` : ""}
+          </div>
         </div>
+
+        <nav class="bf-tabs" aria-label="Brand kit sections">
+          <button type="button" class="bf-tab is-active" data-bf-target="bf-logos">Logos</button>
+          ${colors.length ? `<button type="button" class="bf-tab" data-bf-target="bf-colors">Colors</button>` : ""}
+          ${g.typography ? `<button type="button" class="bf-tab" data-bf-target="bf-fonts">Fonts</button>` : ""}
+          ${appsHtml ? `<button type="button" class="bf-tab" data-bf-target="bf-apps">Applications</button>` : ""}
+        </nav>
+      </div>
+
+      <div class="bf-sections">
+        <section class="bf-section" id="bf-logos">
+          <div class="bf-section-head">
+            <h3 class="bf-section-title">Logos</h3>
+            <span class="bf-section-count">${escapeHtml(p.logoType || p.scope)}</span>
+          </div>
+          <div class="bf-logos-grid">
+            <div class="bf-logo-tile bf-logo-tile--main" style="--bf-bg:${escapeHtml(p.bg || "#f5f5f7")}">
+              <img src="${escapeHtml(p.media)}" alt="${escapeHtml(p.client)} brand visual" />
+            </div>
+            <div class="bf-spec-card">
+              <p class="bf-spec-eyebrow">${escapeHtml(t("clearSpaceLabel"))}</p>
+              <p class="bf-spec-text">${escapeHtml(g.clearSpace || p.description)}</p>
+              <div class="bf-spec-meta">
+                <span class="bf-meta-chip">${escapeHtml(p.scope)}</span>
+                <span class="bf-meta-chip">One Grain · ${escapeHtml(p.year || "2026")}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        ${colors.length ? `
+          <section class="bf-section" id="bf-colors">
+            <div class="bf-section-head">
+              <h3 class="bf-section-title">${escapeHtml(t("colorPaletteLabel"))}</h3>
+              <span class="bf-section-count">${colors.length} colors</span>
+            </div>
+            <div class="bf-colors-layout">
+              <div class="bf-colors-hunt">${paletteHtml}</div>
+              <div class="bf-swatches-grid">${bfSwatchesHtml}</div>
+            </div>
+          </section>
+        ` : ""}
+
+        ${g.typography ? `
+          <section class="bf-section" id="bf-fonts">
+            <div class="bf-section-head">
+              <h3 class="bf-section-title">${escapeHtml(t("typographyLabel"))}</h3>
+            </div>
+            <div class="bf-font-card">
+              <div class="bf-font-specimen" aria-hidden="true">Aa</div>
+              <div class="bf-font-info">
+                <p class="bf-font-desc">${escapeHtml(g.typography)}</p>
+                <p class="bf-font-sample">Aa Bb Cc Dd Ee Ff Gg · 0123456789</p>
+              </div>
+            </div>
+          </section>
+        ` : ""}
+
+        ${appsHtml ? `
+          <section class="bf-section" id="bf-apps">
+            <div class="bf-section-head">
+              <h3 class="bf-section-title">${escapeHtml(t("applicationsLabel"))}</h3>
+            </div>
+            <div class="bf-apps-wrap">${appsHtml}</div>
+          </section>
+        ` : ""}
       </div>
     </div>
   `;
@@ -1192,6 +1258,31 @@ function openGuideline(projectId, updateHash = true) {
 
   guidelineModal.querySelector("#closeGuidelineBtn")?.addEventListener("click", () => closeGuideline());
   bindColorHuntPalette(guidelineModal, p);
+
+  // Wire Save Style button inside Brandfetch header
+  guidelineModal.querySelector("#bfFavBtn")?.addEventListener("click", (e) => {
+    const btn = e.currentTarget;
+    const added = toggleFavorite(`work:${p.id}`);
+    btn.classList.toggle("is-favorited", added);
+    btn.setAttribute("aria-pressed", String(added));
+    const span = btn.querySelector("span");
+    if (span) span.textContent = added ? "Saved" : "Save";
+  });
+
+  // Wire Brandfetch section tabs smooth scrolling inside the modal sheet
+  const sheet = guidelineModal.querySelector(".bf-sheet");
+  const tabs = Array.from(guidelineModal.querySelectorAll(".bf-tab"));
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const targetId = tab.getAttribute("data-bf-target");
+      const targetEl = targetId ? guidelineModal.querySelector(`#${targetId}`) : null;
+      tabs.forEach((tb) => tb.classList.toggle("is-active", tb === tab));
+      if (targetEl && sheet) {
+        const top = targetEl.offsetTop - 24;
+        sheet.scrollTo({ top, behavior: "smooth" });
+      }
+    });
+  });
 }
 
 function initGuidelineModal() {
