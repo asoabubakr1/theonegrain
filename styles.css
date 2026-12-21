@@ -5821,6 +5821,294 @@ html[dir="rtl"] .footer-lang-menu {
   }
 }
 
+/* ================================
+   5-Tone Brand Color Palettes Library (palettes.html)
+   ================================ */
+.palettes-hero {
+  padding-bottom: 32px;
+}
+
+.palettes-toolbar {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.palettes-search-wrap {
+  position: relative;
+  max-width: 520px;
+  display: flex;
+  align-items: center;
+}
+
+.palettes-search-wrap svg {
+  position: absolute;
+  inset-inline-start: 16px;
+  width: 16px;
+  height: 16px;
+  color: var(--ink);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.palettes-search-input {
+  width: 100%;
+  padding: 12px 16px;
+  padding-inline-start: 42px;
+  border: 0;
+  border-radius: 999px;
+  background: #f5f5f7;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  outline: none;
+  transition: box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.palettes-search-input:focus {
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(22, 51, 0, 0.12);
+}
+
+.palettes-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.palettes-cat-pill {
+  padding: 7px 15px;
+  border: 0;
+  border-radius: 999px;
+  background: #f5f5f7;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, transform 150ms ease;
+}
+
+.palettes-cat-pill:hover {
+  background: rgba(22, 51, 0, 0.09);
+}
+
+.palettes-cat-pill.is-active {
+  background: var(--pine);
+  color: var(--hero-lime);
+  font-weight: 600;
+}
+
+.palettes-library-section {
+  padding: 8px 0 104px;
+  background: #ffffff;
+}
+
+.palettes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.pal-card {
+  border-radius: 24px;
+  overflow: hidden;
+  background: #f5f5f7;
+  display: flex;
+  flex-direction: column;
+  transition: transform 260ms cubic-bezier(0.28, 0.11, 0.32, 1), box-shadow 260ms ease;
+}
+
+.pal-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 48px rgba(12, 22, 10, 0.08);
+}
+
+.pal-strips {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  height: 210px;
+  direction: ltr;
+}
+
+.pal-strip {
+  border: 0;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: filter 160ms ease;
+}
+
+.pal-strip:hover {
+  filter: brightness(1.04);
+}
+
+.pal-strip-hex {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  opacity: 0.92;
+}
+
+.pal-strip-text-guide {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "SF Arabic", "Inter", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  opacity: 0.88;
+}
+
+.pal-card-footer {
+  padding: 16px 18px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pal-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pal-card-name {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #1d1d1f;
+}
+
+.pal-card-cat {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: capitalize;
+  color: var(--ink);
+  opacity: 0.52;
+}
+
+.pal-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.pal-icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1d1d1f;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, color 180ms ease;
+}
+
+.pal-icon-btn:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
+}
+
+.pal-icon-btn:active {
+  transform: scale(0.95);
+}
+
+.pal-icon-btn svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.pal-like-btn.is-liked {
+  background: #ffffff;
+  color: #e11d48;
+}
+
+.pal-like-btn.is-liked svg {
+  fill: #e11d48;
+  stroke: #e11d48;
+}
+
+.pal-send-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1d1d1f;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "SF Arabic", "Inter", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.pal-send-btn:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.pal-send-btn:active {
+  transform: scale(0.96);
+}
+
+.palettes-empty {
+  grid-column: 1 / -1;
+  padding: 36px;
+  border-radius: 20px;
+  background: #f5f5f7;
+  text-align: center;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 960px) {
+  .palettes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .pal-strips {
+    height: 175px;
+  }
+
+  .pal-strip {
+    padding: 10px 4px;
+  }
+
+  .pal-strip-hex {
+    font-size: 0.62rem;
+  }
+
+  .pal-strip-text-guide {
+    font-size: 0.52rem;
+    padding: 2px 4px;
+  }
+}
+
 .guideline-topbar {
   position: sticky;
   top: 20px;

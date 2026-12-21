@@ -1,6 +1,7 @@
 import { STUDIO_CONFIG } from "./config.js?v=9";
 import { HERO_SLIDES, PROJECTS, MOTION_PROJECTS, SHOWCASE_SLIDES, STORE_PRODUCTS } from "./projects.js?v=14";
-import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js?v=18";
+import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js?v=20";
+import { BRAND_PALETTES, PALETTE_CATEGORIES } from "./palettes-data.js?v=2";
 
 let currentLang = getSavedLang();
 function t(key) {
@@ -3248,6 +3249,270 @@ function initStorePage() {
 }
 
 /* ================================
+   10f. 5-Tone Color Palette Library (palettes.html)
+   ================================ */
+function getHexLuminance(hex = "#000000") {
+  const clean = hex.replace("#", "").trim();
+  const full = clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean;
+  const num = parseInt(full, 16);
+  if (Number.isNaN(num)) return 0;
+  const toLin = (c) => {
+    const s = c / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  };
+  const r = toLin((num >> 16) & 255);
+  const g = toLin((num >> 8) & 255);
+  const b = toLin(num & 255);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function getContrastRatio(hexA, hexB) {
+  const l1 = getHexLuminance(hexA);
+  const l2 = getHexLuminance(hexB);
+  const bright = Math.max(l1, l2);
+  const dark = Math.min(l1, l2);
+  return (bright + 0.05) / (dark + 0.05);
+}
+
+function getRecommendedTextColor(bgHex, paletteColors = []) {
+  // Prefer the palette's own darkest or lightest tone if it passes strong WCAG AA/AAA (>= 6.5),
+  // otherwise use crisp #FFFFFF or #111111 for guaranteed readability.
+  const candidates = [paletteColors[0], paletteColors[paletteColors.length - 1], "#FFFFFF", "#111111"].filter(Boolean);
+  let best = "#FFFFFF";
+  let bestRatio = 0;
+
+  // First check palette's own tones for strong harmonious contrast
+  for (const cand of [paletteColors[0], paletteColors[paletteColors.length - 1]]) {
+    if (!cand || cand.toLowerCase() === bgHex.toLowerCase()) continue;
+    const ratio = getContrastRatio(bgHex, cand);
+    if (ratio >= 6.5 && ratio > bestRatio) {
+      bestRatio = ratio;
+      best = cand.toUpperCase();
+    }
+  }
+  if (bestRatio >= 6.5) return best;
+
+  // Fallback to pure white or near-black based on highest contrast
+  const whiteRatio = getContrastRatio(bgHex, "#FFFFFF");
+  const darkRatio = getContrastRatio(bgHex, "#111111");
+  return whiteRatio >= darkRatio ? "#FFFFFF" : "#111111";
+}
+
+function downloadFiveTonePng(palette) {
+  const W = 1200;
+  const H = 860;
+  const pad = 48;
+  const cardW = W - pad * 2;
+  const cardH = 620;
+  const colW = cardW / palette.colors.length;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.save();
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(pad, pad, cardW, cardH, 28);
+  else ctx.rect(pad, pad, cardW, cardH);
+  ctx.clip();
+
+  palette.colors.forEach((hex, idx) => {
+    const x = pad + idx * colW;
+    const textCol = getRecommendedTextColor(hex, palette.colors);
+    ctx.fillStyle = hex;
+    ctx.fillRect(x, pad, colW + 1, cardH);
+
+    ctx.fillStyle = textCol;
+    ctx.font = "700 26px -apple-system, BlinkMacSystemFont, Inter, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(hex.toUpperCase(), x + colW / 2, pad + cardH - 76);
+
+    ctx.font = "500 18px -apple-system, BlinkMacSystemFont, Inter, sans-serif";
+    ctx.globalAlpha = 0.85;
+    ctx.fillText(`Aa · Text ${textCol}`, x + colW / 2, pad + cardH - 42);
+    ctx.globalAlpha = 1;
+  });
+  ctx.restore();
+
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#163300";
+  ctx.font = "700 36px -apple-system, BlinkMacSystemFont, Inter, sans-serif";
+  ctx.fillText(palette.name, pad, pad + cardH + 64);
+
+  ctx.fillStyle = "rgba(22, 51, 0, 0.52)";
+  ctx.font = "500 22px -apple-system, BlinkMacSystemFont, Inter, sans-serif";
+  ctx.fillText("5-Tone Brand Color Palette · theonegrain.com", pad, pad + cardH + 106);
+
+  const link = document.createElement("a");
+  link.download = `${palette.id}-palette.png`;
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+  showToast(`Downloaded ${palette.name} PNG`);
+}
+
+function initPalettesPage() {
+  const grid = document.getElementById("palettesGrid");
+  const catsWrap = document.getElementById("paletteCategories");
+  const searchInput = document.getElementById("paletteSearchInput");
+  if (!grid || !BRAND_PALETTES?.length) return;
+
+  let activeCat = "all";
+  let query = "";
+
+  function buildWhatsappPaletteUrl(palette) {
+    const { whatsappNumber } = STUDIO_CONFIG.contact;
+    const codes = palette.colors.map((c) => c.toUpperCase()).join(", ");
+    const msg =
+      currentLang === "ku"
+        ? `سڵاو One Grain! ئەم کەڵەر پالێتەم هەڵبژاردووە بۆ براندەکەم:\n• ${palette.name}\n• ڕەنگەکان: ${codes}`
+        : currentLang === "ar"
+        ? `مرحباً One Grain! اخترت باليت الألوان هذا لعلامتي التجارية:\n• ${palette.name}\n• الألوان: ${codes}`
+        : `Hi One Grain! I love this 5-tone color palette for my brand:\n• ${palette.name}\n• Colors: ${codes}`;
+    return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
+  }
+
+  function renderCategories() {
+    if (!catsWrap) return;
+    const likedCount = getLikedPalettes().filter((id) => BRAND_PALETTES.some((p) => p.id === id)).length;
+    const cats = [
+      ...PALETTE_CATEGORIES,
+      ...(likedCount > 0 ? [{ id: "liked", label: `♥ Saved (${likedCount})` }] : []),
+    ];
+    catsWrap.innerHTML = cats
+      .map(
+        (c) => `
+      <button type="button" class="palettes-cat-pill${activeCat === c.id ? " is-active" : ""}" data-pal-cat="${escapeHtml(c.id)}" role="tab" aria-selected="${String(activeCat === c.id)}">
+        ${escapeHtml(c.label)}
+      </button>
+    `
+      )
+      .join("");
+
+    catsWrap.querySelectorAll("[data-pal-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCat = btn.getAttribute("data-pal-cat") || "all";
+        renderCategories();
+        renderGrid();
+      });
+    });
+  }
+
+  function renderGrid() {
+    const likedSet = new Set(getLikedPalettes());
+    const q = query.trim().toLowerCase();
+    const filtered = BRAND_PALETTES.filter((p) => {
+      if (activeCat === "liked" && !likedSet.has(p.id)) return false;
+      if (activeCat !== "all" && activeCat !== "liked" && p.category !== activeCat) return false;
+      if (!q) return true;
+      const hay = `${p.name} ${p.category} ${p.tags} ${p.colors.join(" ")}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+    if (!filtered.length) {
+      grid.innerHTML = `<p class="palettes-empty">No palettes found matching "${escapeHtml(query.trim())}".</p>`;
+      return;
+    }
+
+    const textLabel = t("palettesTextHint") || "Text";
+    const sendLabel = t("palettesSendStudio") || "Send to One Grain ↗";
+
+    grid.innerHTML = filtered
+      .map((palette) => {
+        const isLiked = likedSet.has(palette.id);
+        const waUrl = buildWhatsappPaletteUrl(palette);
+        const stripsHtml = palette.colors
+          .map((hex) => {
+            const recText = getRecommendedTextColor(hex, palette.colors);
+            return `
+            <button type="button" class="pal-strip" style="background:${escapeHtml(hex)};color:${escapeHtml(recText)}" data-pal-copy="${escapeHtml(hex.toUpperCase())}" title="Copy ${escapeHtml(hex.toUpperCase())} · Recommended text: ${escapeHtml(recText)}">
+              <span class="pal-strip-hex">${escapeHtml(hex.toUpperCase())}</span>
+              <span class="pal-strip-text-guide">${escapeHtml(textLabel)}</span>
+            </button>
+          `;
+          })
+          .join("");
+
+        return `
+        <article class="pal-card" data-pal-id="${escapeHtml(palette.id)}">
+          <div class="pal-strips">${stripsHtml}</div>
+          <div class="pal-card-footer">
+            <div class="pal-card-info">
+              <h2 class="pal-card-name">${escapeHtml(palette.name)}</h2>
+              <span class="pal-card-cat">${escapeHtml(palette.category)} · 5 tones</span>
+            </div>
+            <div class="pal-card-actions">
+              <button type="button" class="pal-icon-btn pal-like-btn${isLiked ? " is-liked" : ""}" data-pal-like="${escapeHtml(palette.id)}" aria-label="Save ${escapeHtml(palette.name)}" aria-pressed="${String(isLiked)}" title="Save palette">
+                ${HEART_SVG}
+              </button>
+              <button type="button" class="pal-icon-btn" data-pal-download="${escapeHtml(palette.id)}" aria-label="Download ${escapeHtml(palette.name)} PNG" title="Download PNG">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </button>
+              <a class="pal-send-btn" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(sendLabel)}</a>
+            </div>
+          </div>
+        </article>
+      `;
+      })
+      .join("");
+
+    grid.querySelectorAll("[data-pal-copy]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const hex = btn.getAttribute("data-pal-copy");
+        if (!hex) return;
+        try {
+          await navigator.clipboard.writeText(hex);
+        } catch {
+          // ignore
+        }
+        const hexEl = btn.querySelector(".pal-strip-hex");
+        if (hexEl) {
+          const orig = hexEl.textContent;
+          hexEl.textContent = "Copied!";
+          setTimeout(() => {
+            hexEl.textContent = orig;
+          }, 900);
+        }
+        showToast(`Copied ${hex}`);
+      });
+    });
+
+    grid.querySelectorAll("[data-pal-like]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-pal-like");
+        if (!id) return;
+        const liked = toggleLikedPalette(id);
+        btn.classList.toggle("is-liked", liked);
+        btn.setAttribute("aria-pressed", String(liked));
+        renderCategories();
+        if (activeCat === "liked") renderGrid();
+        showToast(liked ? "Palette saved" : "Removed from saved");
+      });
+    });
+
+    grid.querySelectorAll("[data-pal-download]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-pal-download");
+        const pal = BRAND_PALETTES.find((p) => p.id === id);
+        if (pal) downloadFiveTonePng(pal);
+      });
+    });
+  }
+
+  searchInput?.addEventListener("input", () => {
+    query = searchInput.value;
+    renderGrid();
+  });
+
+  renderCategories();
+  renderGrid();
+}
+
+/* ================================
    Init
    ================================ */
 hydrateBrandSVGs();
@@ -3267,5 +3532,6 @@ initHeroLogoStrip();
 initLanguageSwitcher();
 initProjectBriefForm();
 initStorePage();
+initPalettesPage();
 syncFavoriteUI();
 initOpeningSequence();
