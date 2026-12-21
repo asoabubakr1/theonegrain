@@ -1,6 +1,6 @@
 import { STUDIO_CONFIG } from "./config.js?v=9";
-import { HERO_SLIDES, PROJECTS, MOTION_PROJECTS, SHOWCASE_SLIDES } from "./projects.js?v=10";
-import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js?v=17";
+import { HERO_SLIDES, PROJECTS, MOTION_PROJECTS, SHOWCASE_SLIDES, STORE_PRODUCTS } from "./projects.js?v=14";
+import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js?v=18";
 
 let currentLang = getSavedLang();
 function t(key) {
@@ -465,6 +465,32 @@ function initNavigationExperience() {
     `;
   }
 
+  function renderStoreMenu() {
+    const cards = (STORE_PRODUCTS || [])
+      .map(
+        (item) => `
+      <a href="./store.html" class="curtain-card" data-close-curtain data-page-transition>
+        <span class="curtain-thumb" style="--thumb-bg:${escapeHtml(item.bg || "#f5f5f7")}">
+          <img src="${escapeHtml(item.media)}" alt="${escapeHtml(item.title)}" loading="lazy" />
+        </span>
+        <span class="curtain-card-text">
+          <span class="curtain-card-title">${escapeHtml(item.title)}</span>
+          <span class="curtain-card-sub">${item.price > 0 ? `$${escapeHtml(item.price)}` : "Free"} · ${escapeHtml(item.category)}</span>
+        </span>
+      </a>
+    `
+      )
+      .join("");
+
+    return `
+      <p class="curtain-eyebrow">${escapeHtml(t("navStore"))}</p>
+      <div class="curtain-grid">${cards}</div>
+      <div class="curtain-footer">
+        <a href="./store.html" class="curtain-all-link" data-close-curtain data-page-transition>${escapeHtml(t("storeVisitBtn"))}</a>
+      </div>
+    `;
+  }
+
   function renderSearchResults(query = "") {
     const q = query.trim().toLowerCase();
     const matches = q
@@ -664,6 +690,7 @@ function initNavigationExperience() {
     if (menuType === "work") curtainInner.innerHTML = renderWorkMenu();
     else if (menuType === "motion") curtainInner.innerHTML = renderMotionMenu();
     else if (menuType === "portfolio") curtainInner.innerHTML = renderPortfolioMenu();
+    else if (menuType === "store") curtainInner.innerHTML = renderStoreMenu();
     else if (menuType === "about") curtainInner.innerHTML = renderAboutMenu();
     else if (menuType === "lang") curtainInner.innerHTML = renderLangMenu();
     else if (menuType === "search") curtainInner.innerHTML = renderSearchMenu();
@@ -2949,6 +2976,278 @@ function initFaqAccordion() {
 }
 
 /* ================================
+   10e. Digital Store & Checkout Flow (store.html)
+   ================================ */
+const STORE_USER_KEY = "onegrain_store_user";
+
+function getStoreUser() {
+  try {
+    const raw = localStorage.getItem(STORE_USER_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveStoreUser(user) {
+  try {
+    if (user) localStorage.setItem(STORE_USER_KEY, JSON.stringify(user));
+    else localStorage.removeItem(STORE_USER_KEY);
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function initStorePage() {
+  const grid = document.getElementById("storeGrid");
+  const modal = document.getElementById("storeCheckoutModal");
+  if (!grid || !STORE_PRODUCTS?.length) return;
+
+  const appleSvg = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>`;
+
+  const paymentLogosHtml = `
+    <div class="payment-logos-row" aria-label="Accepted payment methods">
+      <span class="payment-logo-pill payment-logo-pill--apple" title="Apple Pay" aria-label="Apple Pay">
+        ${appleSvg}
+        <span>Pay</span>
+      </span>
+      <span class="payment-logo-pill payment-logo-pill--visa" title="Visa" aria-label="Visa">
+        <svg viewBox="0 0 60 20" aria-hidden="true">
+          <text x="50%" y="15" text-anchor="middle" fill="#1A1F71" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-weight="900" font-style="italic" font-size="16" letter-spacing="-0.5">VISA</text>
+        </svg>
+      </span>
+      <span class="payment-logo-pill payment-logo-pill--mc" title="Mastercard" aria-label="Mastercard">
+        <svg viewBox="0 0 38 24" aria-hidden="true">
+          <circle cx="14" cy="12" r="8.5" fill="#EB001B"/>
+          <circle cx="24" cy="12" r="8.5" fill="#F79E1B" fill-opacity="0.9"/>
+        </svg>
+      </span>
+      <span class="payment-logo-pill payment-logo-pill--amex" title="American Express" aria-label="American Express">
+        <svg viewBox="0 0 56 20" aria-hidden="true">
+          <text x="50%" y="14.5" text-anchor="middle" fill="#006FCF" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-weight="800" font-size="11.5" letter-spacing="0.4">AMEX</text>
+        </svg>
+      </span>
+    </div>
+  `;
+
+  grid.innerHTML = STORE_PRODUCTS.map((item) => {
+    const isFree = !item.price || item.price <= 0;
+    return `
+    <article class="store-card" data-product-id="${escapeHtml(item.id)}">
+      <div class="store-media" style="--store-bg:${escapeHtml(item.bg || "#ffffff")}">
+        <img src="${escapeHtml(item.media)}" alt="${escapeHtml(item.title)}" loading="eager" />
+        <span class="store-price-tag">${isFree ? "Free" : `$${escapeHtml(item.price)}`}</span>
+      </div>
+
+      <div class="store-body">
+        <div class="store-meta-top">
+          <span class="store-category">${escapeHtml(item.category)}</span>
+          <span class="store-format">${escapeHtml(item.format)}</span>
+        </div>
+
+        <h2 class="store-title">${escapeHtml(item.title)}</h2>
+        <p class="store-desc">${escapeHtml(item.description)}</p>
+
+        <div class="store-perks">
+          <span class="store-perk">✓ ${isFree ? "Free instant PDF download" : escapeHtml(t("storeInstantEmail"))}</span>
+          ${isFree ? "" : paymentLogosHtml}
+        </div>
+
+        <div class="store-card-footer">
+          <div class="store-price-block">
+            <span class="store-price-val">${isFree ? "Free" : `$${escapeHtml(item.price)}`}</span>
+            ${isFree ? "" : `<span class="store-price-cur">${escapeHtml(item.currency || "USD")}</span>`}
+          </div>
+          ${
+            isFree && item.downloadFile
+              ? `<a class="store-buy-btn" href="${escapeHtml(item.downloadFile)}" download="Calendar.pdf">Download Free ↓</a>`
+              : `<button type="button" class="store-buy-btn" data-store-buy="${escapeHtml(item.id)}">${escapeHtml(t("storeBuyNow"))} — $${escapeHtml(item.price)}</button>`
+          }
+        </div>
+      </div>
+    </article>
+  `;
+  }).join("");
+
+  function closeCheckout() {
+    if (!modal || modal.hidden) return;
+    modal.classList.remove("is-open");
+    document.body.style.overflow = "";
+    setTimeout(() => {
+      if (!modal.classList.contains("is-open")) modal.hidden = true;
+    }, 300);
+  }
+
+  function renderCheckout(product, step = "account") {
+    if (!modal) return;
+    const user = getStoreUser();
+    const activeStep = step === "account" && user?.email ? "payment" : step;
+
+    let bodyHtml = "";
+
+    if (activeStep === "account") {
+      bodyHtml = `
+        <div class="checkout-step">
+          <p class="checkout-step-label">Step 1 · Account</p>
+          <h3 class="checkout-step-title">${escapeHtml(t("storeAccountTitle"))}</h3>
+
+          <button type="button" class="checkout-apple-btn" id="checkoutAppleBtn">
+            ${appleSvg}
+            <span>${escapeHtml(t("storeContinueApple"))}</span>
+          </button>
+
+          <div class="checkout-divider"><span>${escapeHtml(t("storeOrEmail"))}</span></div>
+
+          <form class="checkout-form" id="checkoutAccountForm">
+            <input type="text" class="brief-input" id="checkoutName" placeholder="${escapeHtml(t("storeNamePlaceholder"))}" value="${escapeHtml(user?.name || "")}" autocomplete="name" />
+            <input type="email" class="brief-input" id="checkoutEmail" placeholder="${escapeHtml(t("storeEmailPlaceholder"))}" value="${escapeHtml(user?.email || "")}" autocomplete="email" required />
+            <button type="submit" class="store-buy-btn store-buy-btn--full">${escapeHtml(t("storeContinuePay"))}</button>
+          </form>
+        </div>
+      `;
+    } else if (activeStep === "payment") {
+      bodyHtml = `
+        <div class="checkout-step">
+          <div class="checkout-user-bar">
+            <div>
+              <span class="checkout-user-label">${escapeHtml(t("storeInstantEmail"))}</span>
+              <strong class="checkout-user-email">${escapeHtml(user?.email || "")}</strong>
+            </div>
+            <button type="button" class="checkout-switch-btn" id="checkoutSwitchUser">Change</button>
+          </div>
+
+          <div class="checkout-order-box">
+            <div class="checkout-order-row">
+              <span>${escapeHtml(product.title)}</span>
+              <strong>$${escapeHtml(product.price)}.00 USD</strong>
+            </div>
+            ${paymentLogosHtml}
+          </div>
+
+          <p class="checkout-preview-note">${escapeHtml(t("storePreviewNote"))}</p>
+
+          <button type="button" class="store-buy-btn store-buy-btn--full" id="checkoutPayNowBtn">
+            ${escapeHtml(t("storePayNow"))} — $${escapeHtml(product.price)}.00
+          </button>
+        </div>
+      `;
+    } else if (activeStep === "done") {
+      bodyHtml = `
+        <div class="checkout-step checkout-done">
+          <div class="checkout-done-icon" aria-hidden="true">✓</div>
+          <h3 class="checkout-step-title">${escapeHtml(t("storeOrderSuccessTitle"))}</h3>
+          <p class="checkout-done-text">${escapeHtml(t("storeOrderSuccessText"))}</p>
+          <p class="checkout-done-email">${escapeHtml(user?.email || "")}</p>
+          ${product.downloadFile ? `
+            <a class="store-buy-btn" href="${escapeHtml(product.downloadFile)}" download="One-Grain-Calendar-2027.pdf">
+              Download Calendar PDF ↓
+            </a>
+          ` : `
+            <button type="button" class="store-buy-btn" id="checkoutDoneCloseBtn">Done</button>
+          `}
+        </div>
+      `;
+    }
+
+    modal.innerHTML = `
+      <div class="guideline-sheet checkout-sheet">
+        <div class="guideline-topbar">
+          <div class="guideline-topbar-actions">
+            <button type="button" class="guideline-close-btn" id="closeCheckoutBtn" aria-label="Close checkout">✕</button>
+          </div>
+        </div>
+        <div class="checkout-inner">
+          <div class="checkout-product-mini">
+            <img src="${escapeHtml(product.media)}" alt="${escapeHtml(product.title)}" />
+            <div>
+              <p class="checkout-mini-cat">${escapeHtml(product.category)}</p>
+              <h2 class="checkout-mini-title" id="storeCheckoutTitle">${escapeHtml(product.title)}</h2>
+              <p class="checkout-mini-price">$${escapeHtml(product.price)}.00 ${escapeHtml(product.currency || "USD")}</p>
+            </div>
+          </div>
+          ${bodyHtml}
+        </div>
+      </div>
+    `;
+
+    modal.querySelector("#closeCheckoutBtn")?.addEventListener("click", closeCheckout);
+    modal.querySelector("#checkoutDoneCloseBtn")?.addEventListener("click", closeCheckout);
+
+    modal.querySelector("#checkoutAppleBtn")?.addEventListener("click", () => {
+      const emailInput = modal.querySelector("#checkoutEmail");
+      const appleEmail = emailInput?.value.trim() || "appleid@icloud.com";
+      saveStoreUser({ provider: "apple", name: "Apple ID User", email: appleEmail });
+      showToast("Signed in with Apple ID");
+      renderCheckout(product, "payment");
+    });
+
+    modal.querySelector("#checkoutAccountForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = modal.querySelector("#checkoutEmail")?.value.trim() || "";
+      const name = modal.querySelector("#checkoutName")?.value.trim() || "";
+      if (!email || !email.includes("@")) {
+        showToast("Please enter a valid email address");
+        modal.querySelector("#checkoutEmail")?.focus();
+        return;
+      }
+      saveStoreUser({ provider: "email", name, email });
+      renderCheckout(product, "payment");
+    });
+
+    modal.querySelector("#checkoutSwitchUser")?.addEventListener("click", () => {
+      saveStoreUser(null);
+      renderCheckout(product, "account");
+    });
+
+    modal.querySelector("#checkoutPayNowBtn")?.addEventListener("click", () => {
+      const currentUser = getStoreUser();
+      if (product.checkoutUrl) {
+        const sep = product.checkoutUrl.includes("?") ? "&" : "?";
+        const url = `${product.checkoutUrl}${sep}prefilled_email=${encodeURIComponent(currentUser?.email || "")}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+        closeCheckout();
+        return;
+      }
+      renderCheckout(product, "done");
+      if (product.downloadFile) {
+        const a = document.createElement("a");
+        a.href = product.downloadFile;
+        a.download = "One-Grain-Calendar-2027.pdf";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast("Downloading Calendar 2027 PDF...");
+      }
+    });
+  }
+
+  function openCheckout(productId) {
+    const product = STORE_PRODUCTS.find((p) => p.id === productId);
+    if (!product || !modal) return;
+    renderCheckout(product, "account");
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => modal.classList.add("is-open"));
+    });
+  }
+
+  grid.querySelectorAll("[data-store-buy]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openCheckout(btn.getAttribute("data-store-buy"));
+    });
+  });
+
+  modal?.addEventListener("click", (e) => {
+    if (e.target === modal) closeCheckout();
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeCheckout();
+  });
+}
+
+/* ================================
    Init
    ================================ */
 hydrateBrandSVGs();
@@ -2967,5 +3266,6 @@ initGuidelineModal();
 initHeroLogoStrip();
 initLanguageSwitcher();
 initProjectBriefForm();
+initStorePage();
 syncFavoriteUI();
 initOpeningSequence();

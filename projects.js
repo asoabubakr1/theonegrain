@@ -409,3 +409,21 @@ export const SHOWCASE_SLIDES = [
     bg: "#1A130C",
   },
 ];
+
+// Digital Store Products (add your live Lemon Squeezy / Stripe checkoutUrl & downloadFile when ready)
+export const STORE_PRODUCTS = [
+  {
+    id: "world-cities-calendar-2027",
+    title: "2027 World Cities Calendar",
+    category: "Free Digital Print",
+    price: 0,
+    currency: "USD",
+    format: "Print-Ready PDF · 12 Illustrated World Cities",
+    description:
+      "A free 12-month 2027 desk calendar illustrated across iconic world destinations — New York, London, Barcelona, Paris, Dubai, Istanbul, Rome, Norway and more — ready to download and print.",
+    media: "./assets/store/calendar-2027.jpg",
+    bg: "#FFFFFF",
+    checkoutUrl: "",
+    downloadFile: "./assets/store/Calendar-2027.pdf?v=2",
+  },
+];
