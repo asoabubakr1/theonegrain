@@ -349,19 +349,6 @@ export const MOTION_PROJECTS = [
     hasAudio: true,
   },
   {
-    client: "Webauthor",
-    title: "Digital-native mark animated for modern interfaces.",
-    scope: "Logo Motion · Digital Brand",
-    year: "2026",
-    description:
-      "Fluid transitions and crisp loop engineering built for SaaS product intros, loading screens, and brand moments across web and mobile.",
-    media: "./assets/motions/04-webauthor.mp4",
-    landscape: true,
-    bg: "#0D0D1A",
-    ink: "#7B8CFF",
-    hasAudio: true,
-  },
-  {
     client: "Cotton",
     title: "Soft tactile motion crafted for a clean everyday brand.",
     scope: "Logo Motion · Brand Identity",
