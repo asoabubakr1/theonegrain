@@ -1,6 +1,6 @@
 import { STUDIO_CONFIG } from "./config.js?v=9";
 import { HERO_SLIDES, PROJECTS, MOTION_PROJECTS, SHOWCASE_SLIDES, STORE_PRODUCTS } from "./projects.js?v=17";
-import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js?v=21";
+import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js?v=22";
 import { BRAND_PALETTES, PALETTE_CATEGORIES } from "./palettes-data.js?v=2";
 
 let currentLang = getSavedLang();
@@ -2851,12 +2851,38 @@ function initProjectBriefForm() {
     liveSummary.innerHTML = `<span class="brief-live-dot" aria-hidden="true"></span><span>${escapeHtml(parts.join("  ·  "))}</span>`;
   }
 
+  const motionServiceBtn = serviceBtns.find((b) =>
+    (b.getAttribute("data-brief-service") || "").toLowerCase().includes("motion")
+  );
+  const lowBudgetBtn = budgetBtns.find(
+    (b) => (b.getAttribute("data-brief-budget") || "").includes("300")
+  );
+  const nextBudgetBtn = budgetBtns.find(
+    (b) => (b.getAttribute("data-brief-budget") || "").includes("600 – $1,200")
+  );
+
+  function syncMotionBudgetRule() {
+    if (!lowBudgetBtn) return;
+    const motionSelected = Boolean(motionServiceBtn?.classList.contains("is-selected"));
+    lowBudgetBtn.disabled = motionSelected;
+    lowBudgetBtn.classList.toggle("is-disabled", motionSelected);
+    if (motionSelected && lowBudgetBtn.classList.contains("is-selected")) {
+      lowBudgetBtn.classList.remove("is-selected");
+      lowBudgetBtn.setAttribute("aria-pressed", "false");
+      if (nextBudgetBtn) {
+        nextBudgetBtn.classList.add("is-selected");
+        nextBudgetBtn.setAttribute("aria-pressed", "true");
+      }
+    }
+  }
+
   // Multi-select services
   serviceBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const next = !btn.classList.contains("is-selected");
       btn.classList.toggle("is-selected", next);
       btn.setAttribute("aria-pressed", String(next));
+      syncMotionBudgetRule();
       syncLiveSummary();
     });
   });
@@ -2864,6 +2890,7 @@ function initProjectBriefForm() {
   // Single-select budget
   budgetBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
+      if (btn.disabled) return;
       budgetBtns.forEach((b) => {
         const active = b === btn;
         b.classList.toggle("is-selected", active);
@@ -2885,6 +2912,7 @@ function initProjectBriefForm() {
     });
   });
 
+  syncMotionBudgetRule();
   syncLiveSummary();
 
   function buildBriefText() {

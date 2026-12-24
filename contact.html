@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=51" />
+  <link rel="stylesheet" href="./styles.css?v=52" />
 </head>
 <body class="about-page contact-page">
   <!-- Clean Fixed Header -->
@@ -206,6 +206,40 @@
             <button type="submit" class="brief-submit-btn brief-submit-btn--primary" id="briefSendEmailBtn" data-i18n="briefSendBtn">Send Project Brief ↗</button>
             <button type="button" class="brief-submit-btn brief-submit-btn--secondary" id="briefSendWhatsappBtn" data-i18n="briefWhatsappBtn">Send via WhatsApp ↗</button>
           </div>
+
+          <div class="brief-payments-bar">
+            <span class="brief-payments-label" data-i18n="briefPaymentsLabel">Accepted Payments</span>
+            <div class="payment-logos-row" aria-label="Accepted payment methods">
+              <span class="payment-logo-pill payment-logo-pill--fib" title="First Iraqi Bank (FIB)" aria-label="First Iraqi Bank FIB">
+                <svg viewBox="0 0 56 20" aria-hidden="true">
+                  <circle cx="10" cy="10" r="5.2" fill="#00A88F"/>
+                  <text x="35" y="14.5" text-anchor="middle" fill="#0B2E3C" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-weight="800" font-size="13" letter-spacing="0.4">FIB</text>
+                </svg>
+              </span>
+              <span class="payment-logo-pill payment-logo-pill--qicard" title="Qi Card Iraq" aria-label="Qi Card">
+                <svg viewBox="0 0 74 20" aria-hidden="true">
+                  <rect x="2" y="3" width="20" height="14" rx="4" fill="#F7941D"/>
+                  <text x="12" y="13.5" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-weight="800" font-size="10">Qi</text>
+                  <text x="48" y="14" text-anchor="middle" fill="#1D2B44" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-weight="700" font-size="11">Card</text>
+                </svg>
+              </span>
+              <span class="payment-logo-pill payment-logo-pill--apple" title="Apple Pay" aria-label="Apple Pay">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>
+                <span>Pay</span>
+              </span>
+              <span class="payment-logo-pill payment-logo-pill--visa" title="Visa" aria-label="Visa">
+                <svg viewBox="0 0 60 20" aria-hidden="true">
+                  <text x="50%" y="15" text-anchor="middle" fill="#1A1F71" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-weight="900" font-style="italic" font-size="16" letter-spacing="-0.5">VISA</text>
+                </svg>
+              </span>
+              <span class="payment-logo-pill payment-logo-pill--mc" title="Mastercard" aria-label="Mastercard">
+                <svg viewBox="0 0 38 24" aria-hidden="true">
+                  <circle cx="14" cy="12" r="8.5" fill="#EB001B"/>
+                  <circle cx="24" cy="12" r="8.5" fill="#F79E1B" fill-opacity="0.9"/>
+                </svg>
+              </span>
+            </div>
+          </div>
         </form>
       </div>
     </section>
@@ -289,6 +323,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./app.js?v=50"></script>
+  <script type="module" src="./app.js?v=51"></script>
 </body>
 </html>

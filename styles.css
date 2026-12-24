@@ -1381,6 +1381,47 @@ body.about-page {
   font-weight: 700;
 }
 
+.brief-pill:disabled,
+.brief-pill.is-disabled {
+  opacity: 0.34;
+  cursor: not-allowed;
+  pointer-events: none;
+  text-decoration: line-through;
+}
+
+.brief-payments-bar {
+  margin-top: 6px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(22, 51, 0, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+}
+
+.brief-payments-label {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.5;
+}
+
+.payment-logo-pill--fib svg {
+  width: 44px;
+  height: 16px;
+  display: block;
+}
+
+.payment-logo-pill--qicard svg {
+  width: 58px;
+  height: 16px;
+  display: block;
+}
+
 .brief-live-summary {
   padding: 14px 18px;
   border-radius: 16px;
@@ -2676,6 +2717,68 @@ html[dir="rtl"] .showcase-dot-fill {
   line-height: 1.48;
   color: var(--ink-muted);
   opacity: 0.8;
+}
+
+/* Delicate inline CTA strip right below Our Process on index.html */
+.process-home-cta {
+  margin-top: 6px;
+  padding: 20px 26px;
+  border-radius: 20px;
+  background: rgba(22, 51, 0, 0.04);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+
+.process-home-cta-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.process-home-cta-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.process-home-cta-sub {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  opacity: 0.78;
+}
+
+.process-home-cta-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--pine);
+  color: var(--hero-lime);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.process-home-cta-btn:hover {
+  background: #1f4403;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(22, 51, 0, 0.16);
 }
 
 @media (max-width: 1024px) {
