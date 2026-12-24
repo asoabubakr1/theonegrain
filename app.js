@@ -1,6 +1,6 @@
 import { STUDIO_CONFIG } from "./config.js?v=9";
-import { HERO_SLIDES, PROJECTS, MOTION_PROJECTS, SHOWCASE_SLIDES, STORE_PRODUCTS } from "./projects.js?v=15";
-import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js?v=20";
+import { HERO_SLIDES, PROJECTS, MOTION_PROJECTS, SHOWCASE_SLIDES, STORE_PRODUCTS } from "./projects.js?v=17";
+import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js?v=21";
 import { BRAND_PALETTES, PALETTE_CATEGORIES } from "./palettes-data.js?v=2";
 
 let currentLang = getSavedLang();
@@ -405,7 +405,7 @@ function initNavigationExperience() {
       <p class="curtain-eyebrow">${escapeHtml(t("navLogoMotion"))}</p>
       <div class="curtain-list">${items}</div>
       <div class="curtain-footer">
-        <a href="${motionStackSection ? "#motion" : "./index.html#motion"}" class="curtain-all-link" data-close-curtain ${motionStackSection ? "" : "data-page-transition"}>${escapeHtml(t("exploreLogoMotion"))}</a>
+        <a href="./motions.html" class="curtain-all-link" data-close-curtain data-page-transition>${escapeHtml(t("allLogoMotionsBtn"))} →</a>
       </div>
     `;
   }
@@ -3513,6 +3513,47 @@ function initPalettesPage() {
 }
 
 /* ================================
+   10g. Standalone All Logo Motions Archive Page (motions.html)
+   ================================ */
+function initMotionsArchivePage() {
+  const grid = document.getElementById("motionsArchiveGrid");
+  if (!grid || !MOTION_PROJECTS.length) return;
+
+  grid.innerHTML = MOTION_PROJECTS.map(
+    (project, idx) => `
+    <article class="logo-archive-card motion-archive-card" id="motion-${idx}">
+      <div class="logo-archive-media motion-archive-media" style="--archive-bg:${escapeHtml(project.bg || "#0d0d12")}">
+        ${buildVisualContent(project)}
+        <button type="button" class="card-fav-btn logo-archive-fav" data-fav-key="motion:${idx}" aria-label="Save ${escapeHtml(project.client)} style" aria-pressed="false" title="Save style">
+          ${HEART_SVG}
+        </button>
+      </div>
+
+      <div class="logo-archive-body">
+        <div class="logo-archive-meta">
+          <span>${escapeHtml(project.scope)}</span>
+          ${project.year ? `<span>· ${escapeHtml(project.year)}</span>` : ""}
+        </div>
+        <h2 class="logo-archive-title">${escapeHtml(project.client)}</h2>
+        <p class="logo-archive-sub">${escapeHtml(project.title)}</p>
+        <p class="logo-archive-desc">${escapeHtml(project.description)}</p>
+      </div>
+    </article>
+  `
+  ).join("");
+
+  wireAudioButtons(grid);
+  initVideoVisibilityPlayback();
+
+  grid.querySelectorAll(".card-fav-btn[data-fav-key]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-fav-key");
+      if (key) toggleFavorite(key);
+    });
+  });
+}
+
+/* ================================
    Init
    ================================ */
 hydrateBrandSVGs();
@@ -3523,6 +3564,7 @@ initShowcaseSection();
 initGuidelinePage();
 initFavoritesPage();
 initLogosArchivePage();
+initMotionsArchivePage();
 initFaqAccordion();
 initNavigationExperience();
 initPageTransitions();

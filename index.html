@@ -81,7 +81,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=49" />
+  <link rel="stylesheet" href="./styles.css?v=51" />
 </head>
 <body>
   <!-- Clean Fixed Header (Apple-grade clarity + One Grain identity) -->
@@ -280,6 +280,10 @@
         <p class="work-header-col" data-i18n="motionTitle">Logo Motion</p>
         <p class="work-header-col" data-i18n="motionSubtitle">Marks brought to life</p>
         <div class="motion-controls" aria-label="Logo motion gallery controls">
+          <a href="./motions.html" class="work-apple-all-link motion-all-link" data-page-transition>
+            <span data-i18n="allLogoMotionsBtn">All Logo Motions</span>
+            <span class="work-apple-chevron" aria-hidden="true">›</span>
+          </a>
           <button type="button" class="motion-arrow-btn" id="motionPrev" aria-label="Previous logo motion">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
@@ -477,6 +481,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./app.js?v=48"></script>
+  <script type="module" src="./app.js?v=50"></script>
 </body>
 </html>

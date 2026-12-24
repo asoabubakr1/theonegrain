@@ -3683,6 +3683,15 @@ html[dir="rtl"] .work-apple-chevron {
   transform: translateY(-1px);
 }
 
+.motion-archive-media {
+  aspect-ratio: 16 / 9;
+}
+
+.motion-all-link {
+  margin-inline-end: 8px;
+  font-size: 0.94rem;
+}
+
 @media (max-width: 768px) {
   .logos-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
