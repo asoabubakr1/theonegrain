@@ -12,18 +12,52 @@ export const HERO_SLIDES = [
     bg: "#163300",
   },
   {
-    media: "./assets/projects/02-one-grain-stage.jpg",
-    alt: "One Grain Brand Exhibition 02",
-    bg: "#111A16",
+    media: "./assets/projects/hero-02-khaje-khanm.jpg",
+    alt: "Khaje Khanm — Brand Identity",
+    bg: "#6B240C",
   },
   {
-    media: "./assets/projects/03-one-grain-wearable.jpg",
-    alt: "One Grain Brand Exhibition 03",
-    bg: "#182218",
+    media: "./assets/projects/hero-03-nawand.jpg",
+    alt: "Nawand — Medical Brand Identity",
+    bg: "#FFFFFF",
   },
 ];
 
 export const PROJECTS = [
+  {
+    id: "khaje-khanm",
+    client: "خەجێ خانم · Khaje Khanm",
+    title: "Warm Kurdish heritage identity for artisanal bakery & dairy.",
+    logoType: "Illustrated Emblem & Calligraphy",
+    scope: "Bakery & Dairy Identity · Packaging",
+    year: "2026",
+    description:
+      "Bespoke Kurdish calligraphic wordmark united with a warm illustrated portrait emblem, organic dairy-spot patterns, and rich roasted earth tones.",
+    media: "./assets/logos/logo-11.jpg",
+    bg: "#6B240C",
+    ink: "#F5EFE6",
+    guideline: {
+      summary:
+        "Khaje Khanm celebrates authentic Kurdish bakery, homemade dairy, and morning traditions — blending expressive hand-lettered Kurdish calligraphy with an iconic illustrated portrait mark and tactile packaging.",
+      clearSpace:
+        "Preserve generous breathing room equal to 25% of the emblem height on all sides. Apply in warm cream on deep cocoa (#6B240C) or cocoa ink on natural cream paper.",
+      typography:
+        "Custom hand-lettered Kurdish calligraphic emblem paired with clean modern Kurdish & Latin sans-serif typography across menus, bags, and signage.",
+      applications: [
+        "Bakery & Pastry Bags",
+        "Takeaway Coffee Cups",
+        "Print Menus & Cards",
+        "Storefront & Display Signage",
+      ],
+      colors: [
+        { name: "Deep Cocoa", hex: "#6B240C" },
+        { name: "Terracotta Roast", hex: "#994D1C" },
+        { name: "Harvest Gold", hex: "#E48F45" },
+        { name: "Warm Cream", hex: "#F5EFE6" },
+      ],
+      pdfUrl: "./assets/guidelines/khaje-khanm-guideline.pdf",
+    },
+  },
   {
     id: "nawand",
     client: "ناوەند · Nawand",
