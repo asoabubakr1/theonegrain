@@ -34,6 +34,7 @@ export const PROJECTS = [
     description:
       "Bespoke Kurdish calligraphic wordmark united with a warm illustrated portrait emblem, organic dairy-spot patterns, and rich roasted earth tones.",
     media: "./assets/logos/logo-11.jpg",
+    heroMedia: "./assets/projects/hero-02-khaje-khanm.jpg",
     bg: "#6B240C",
     ink: "#F5EFE6",
     guideline: {

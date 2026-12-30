@@ -1,5 +1,5 @@
 import { STUDIO_CONFIG } from "./config.js?v=9";
-import { HERO_SLIDES, PROJECTS, MOTION_PROJECTS, SHOWCASE_SLIDES, STORE_PRODUCTS } from "./projects.js?v=20";
+import { HERO_SLIDES, PROJECTS, MOTION_PROJECTS, SHOWCASE_SLIDES, STORE_PRODUCTS } from "./projects.js?v=21";
 import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js?v=23";
 
 let currentLang = "en";
@@ -1233,7 +1233,7 @@ function openGuideline(projectId, updateHash = true) {
 
       <div class="ob-case-body">
         <div class="ob-case-hero" style="--bf-bg:${escapeHtml(p.bg || "#f5f5f7")}">
-          <img src="${escapeHtml(p.media)}" alt="${escapeHtml(p.client)} — ${escapeHtml(p.title)}" />
+          <img src="${escapeHtml(p.heroMedia || p.media)}" alt="${escapeHtml(p.client)} — ${escapeHtml(p.title)}" />
         </div>
 
         <div class="ob-case-info">
@@ -1375,7 +1375,7 @@ function openGuideline(projectId, updateHash = true) {
       const nextId = card.getAttribute("data-open-guideline");
       if (nextId) {
         openGuideline(nextId);
-        guidelineModal.querySelector(".ob-case-sheet")?.scrollTo({ top: 0, behavior: "instant" });
+        guidelineModal.scrollTo({ top: 0, behavior: "instant" });
       }
     };
     card.addEventListener("click", openNext);

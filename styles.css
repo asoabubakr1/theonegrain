@@ -8956,3 +8956,170 @@ html[dir="rtl"] .ch-palette-dots {
     gap: 10px;
   }
 }
+
+
+/* ==========================================================================
+   Obrazur Exact Full-Scroll Case Study Modal (Desktop Wide + Mobile 100% Fullscreen)
+   ========================================================================== */
+.guideline-modal:has(.ob-case-sheet) {
+  display: block;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 36px 24px 56px;
+  background: rgba(0, 0, 0, 0.56);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.guideline-sheet.ob-case-sheet {
+  width: min(1140px, calc(100vw - 104px));
+  max-height: none;
+  overflow: visible;
+  margin: 0 auto;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 36px 96px rgba(0, 0, 0, 0.34);
+  transform: translate3d(0, 28px, 0) scale(0.98);
+}
+
+.guideline-modal.is-open .guideline-sheet.ob-case-sheet {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Floating Obrazur Frosted-Glass Sticky Bar (0px layout height so hero starts at top) */
+.ob-case-sheet .ob-case-bar {
+  position: sticky;
+  top: 16px;
+  z-index: 30;
+  height: 0;
+  overflow: visible;
+  padding: 0 28px;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 0;
+  pointer-events: none;
+  align-items: flex-start;
+}
+
+.ob-case-sheet .ob-case-bar__title,
+.ob-case-sheet .ob-case-bar__actions {
+  margin-top: 16px;
+  pointer-events: auto;
+}
+
+.ob-case-sheet .ob-case-bar__title {
+  background: rgba(24, 26, 22, 0.68);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+}
+
+.ob-case-sheet .ob-case-pill {
+  background: rgba(24, 26, 22, 0.68);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+}
+
+.ob-case-sheet .ob-case-pill:hover {
+  background: rgba(24, 26, 22, 0.85);
+}
+
+.ob-case-sheet .ob-case-pill--primary {
+  background: rgba(22, 51, 0, 0.88);
+  color: #ffffff;
+}
+
+.ob-case-sheet .ob-case-pill--primary:hover {
+  background: #163300;
+}
+
+.ob-case-sheet .ob-case-close {
+  width: 38px;
+  height: 38px;
+  background: rgba(24, 26, 22, 0.72);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+
+.ob-case-sheet .ob-case-close:hover {
+  background: rgba(24, 26, 22, 0.92);
+}
+
+.ob-case-sheet .ob-case-body {
+  padding: 16px 16px 40px;
+  gap: 44px;
+}
+
+/* Full edge-to-edge hero image immediately visible at the very top (no sidebars) */
+.ob-case-sheet .ob-case-hero {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: calc(100svh - 108px);
+  border-radius: 14px;
+  background: var(--bf-bg, #f5f5f7);
+  overflow: hidden;
+}
+
+.ob-case-sheet .ob-case-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .guideline-modal:has(.ob-case-sheet) {
+    padding: 0 !important;
+    background: #ffffff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .guideline-sheet.ob-case-sheet {
+    width: 100% !important;
+    min-height: 100dvh;
+    margin: 0;
+    border-radius: 0 !important;
+    box-shadow: none;
+  }
+
+  .ob-case-sheet .ob-case-bar {
+    top: 10px;
+    padding: 0 14px;
+  }
+
+  .ob-case-sheet .ob-case-bar__title,
+  .ob-case-sheet .ob-case-bar__actions {
+    margin-top: 10px;
+  }
+
+  .ob-case-sheet .ob-case-pill--primary {
+    display: none;
+  }
+
+  .ob-case-sheet .ob-case-body {
+    padding: 10px 10px 32px;
+    gap: 28px;
+  }
+
+  .ob-case-sheet .ob-case-hero {
+    border-radius: 10px;
+  }
+
+  .ob-case-sheet .ob-case-hero img {
+    max-height: none;
+  }
+
+  .ob-case-footer {
+    border-radius: 0;
+  }
+}
