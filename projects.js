@@ -56,6 +56,7 @@ export const PROJECTS = [
         { name: "Warm Cream", hex: "#F5EFE6" },
       ],
       pdfUrl: "./assets/guidelines/khaje-khanm-guideline.pdf",
+      pageCount: 18,
     },
   },
   {
@@ -92,6 +93,7 @@ export const PROJECTS = [
         { name: "Grey (7C)", hex: "#A4A6A9" },
       ],
       pdfUrl: "./assets/guidelines/nawand-guideline.pdf",
+      pageCount: 42,
     },
   },
   {
@@ -118,6 +120,7 @@ export const PROJECTS = [
         { name: "Nougat", hex: "#EDE6D6" },
       ],
       pdfUrl: "./assets/guidelines/canan-guideline.pdf",
+      pageCount: 1,
     },
   },
   {
@@ -310,6 +313,7 @@ export const PROJECTS = [
         { name: "White", hex: "#FFFFFF" },
       ],
       pdfUrl: "./assets/guidelines/sayo-nutrition-guideline.pdf",
+      pageCount: 4,
     },
   },
   {

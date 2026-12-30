@@ -88,7 +88,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=65" />
+  <link rel="stylesheet" href="./styles.css?v=67" />
 </head>
 <body>
   <!-- Clean Fixed Header (Apple-grade clarity + One Grain identity) -->
@@ -311,15 +311,15 @@
       </div>
     </section>
 
-    <!-- Section 01: Brand Identity (Apple iPad Card Carousel Style) -->
+    <!-- Section 01: Brand Identity (Apple Horizontal Carousel + Obrazur Hover & Case Modal) -->
     <section class="work-apple-section" id="work" aria-label="Brand identity projects">
       <div class="work-apple-header">
         <div class="work-apple-heading-wrap">
-          <p class="work-apple-eyebrow" data-i18n="workTitle">Brand Identity</p>
-          <h2 class="work-apple-headline" data-i18n="workSubtitle">This makes brands memorable.</h2>
+          <p class="work-apple-eyebrow">Brand Identity</p>
+          <h2 class="work-apple-headline">This makes brands memorable.</h2>
         </div>
         <a href="./logos.html" class="work-apple-all-link" data-page-transition>
-          <span data-i18n="allLogosBtn">All Logos</span>
+          <span>All Logos</span>
           <span class="work-apple-chevron" aria-hidden="true">›</span>
         </a>
       </div>
@@ -369,48 +369,40 @@
       <div class="motion-dots" id="motionDots" aria-label="Select logo motion project"></div>
     </section>
 
-    <!-- Section 03: Compact Our Process (Single Horizontal Row on Desktop) -->
-    <section class="process-section" id="process" aria-label="Our Process">
-      <div class="process-inner">
-        <div class="process-header">
-          <div class="work-header process-work-header">
-            <p class="work-header-index">03</p>
-            <p class="work-header-col" data-i18n="processSectionTitle">Our Process</p>
-            <p class="work-header-col" data-i18n="processSectionSubtitle">How we craft brands</p>
-          </div>
-          <a href="./process.html" class="process-full-btn" data-page-transition data-i18n="processViewFull">View Full Process ↗</a>
+    <!-- Section 03: Minimal Borderless Our Process (Obrazur Services Style) -->
+    <section class="ob-process-section" id="process" aria-label="Our Process">
+      <div class="ob-process-inner">
+        <div class="ob-process-lead">
+          <p class="ob-process-eyebrow">03 · Our Process</p>
+          <a href="./process.html" class="process-full-btn ob-process-btn" data-page-transition>View Full Process ↗</a>
         </div>
 
-        <ol class="process-compact-grid">
-          <li class="process-step-card">
-            <span class="process-step-num">01</span>
-            <h3 class="process-step-title" data-i18n="processStep1Title">Discovery</h3>
-            <p class="process-step-desc" data-i18n="processStep1Short">Understanding your brand story, market, and core goals.</p>
+        <ol class="ob-process-list">
+          <li class="ob-process-item ob-rv" style="--rd: 0s">
+            <a href="./process.html" class="ob-process-title" data-page-transition>Discovery</a>
+            <p class="ob-process-desc">Understanding your brand story, market, and core goals.</p>
           </li>
-          <li class="process-step-card">
-            <span class="process-step-num">02</span>
-            <h3 class="process-step-title" data-i18n="processStep2Title">Concept &amp; Logo</h3>
-            <p class="process-step-desc" data-i18n="processStep2Short">Sketching and crafting your primary mark and logo variations.</p>
+          <li class="ob-process-item ob-rv" style="--rd: 0.08s">
+            <a href="./process.html" class="ob-process-title" data-page-transition>Concept &amp; Logo</a>
+            <p class="ob-process-desc">Sketching and crafting your primary mark and logo variations.</p>
           </li>
-          <li class="process-step-card">
-            <span class="process-step-num">03</span>
-            <h3 class="process-step-title" data-i18n="processStep3Title">Visual Identity</h3>
-            <p class="process-step-desc" data-i18n="processStep3Short">Colors, typography, mockups, and Logo Motion (Optional).</p>
+          <li class="ob-process-item ob-rv" style="--rd: 0.16s">
+            <a href="./process.html" class="ob-process-title" data-page-transition>Visual Identity</a>
+            <p class="ob-process-desc">Colors, typography, mockups, and Logo Motion (Optional).</p>
           </li>
-          <li class="process-step-card">
-            <span class="process-step-num">04</span>
-            <h3 class="process-step-title" data-i18n="processStep4Title">Brand Guidelines</h3>
-            <p class="process-step-desc" data-i18n="processStep4Short">Delivering all master source files and your Brand Guideline.</p>
+          <li class="ob-process-item ob-rv" style="--rd: 0.24s">
+            <a href="./process.html" class="ob-process-title" data-page-transition>Brand Guidelines</a>
+            <p class="ob-process-desc">Delivering all master source files and your Brand Guideline.</p>
           </li>
         </ol>
+      </div>
 
-        <div class="process-home-cta">
-          <div class="process-home-cta-text">
-            <h3 class="process-home-cta-title" data-i18n="processCtaTitle">Ready to shape your brand?</h3>
-            <p class="process-home-cta-sub" data-i18n="processCtaSub">Tell us about your project and let’s build an identity that lasts.</p>
-          </div>
-          <a href="./contact.html" class="process-home-cta-btn" data-page-transition data-i18n="processStartBtn">Start Your Project ↗</a>
+      <div class="process-home-cta ob-process-cta">
+        <div class="process-home-cta-text">
+          <h3 class="process-home-cta-title">Ready to shape your brand?</h3>
+          <p class="process-home-cta-sub">Tell us about your project and let’s build an identity that lasts.</p>
         </div>
+        <a href="./contact.html" class="process-home-cta-btn" data-page-transition>Start Your Project ↗</a>
       </div>
     </section>
 
@@ -556,6 +548,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./app.js?v=56"></script>
+  <script type="module" src="./app.js?v=58"></script>
 </body>
 </html>

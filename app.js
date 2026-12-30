@@ -1,5 +1,5 @@
 import { STUDIO_CONFIG } from "./config.js?v=9";
-import { HERO_SLIDES, PROJECTS, MOTION_PROJECTS, SHOWCASE_SLIDES, STORE_PRODUCTS } from "./projects.js?v=19";
+import { HERO_SLIDES, PROJECTS, MOTION_PROJECTS, SHOWCASE_SLIDES, STORE_PRODUCTS } from "./projects.js?v=20";
 import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js?v=23";
 
 let currentLang = "en";
@@ -1164,78 +1164,109 @@ function openGuideline(projectId, updateHash = true) {
     .map((app) => `<span class="bf-app-pill">${escapeHtml(app)}</span>`)
     .join("");
 
+  const pageCount = Number(g.pageCount || 0);
+  const guidelinePagesHtml = pageCount > 0
+    ? Array.from({ length: pageCount }, (_, i) => {
+        const num = String(i + 1).padStart(2, "0");
+        return `
+          <figure class="ob-case-page">
+            <img src="./assets/guidelines/pages/${escapeHtml(p.id)}/page-${num}.jpg" alt="${escapeHtml(p.client)} Brand Guideline — Page ${i + 1}" loading="${i < 2 ? "eager" : "lazy"}" decoding="async" />
+          </figure>
+        `;
+      }).join("")
+    : "";
+
+  // Suggest 2 other available projects (preferring ones that have openable guidelines)
+  const suggestedProjects = PROJECTS
+    .filter((item) => item.id !== p.id && !item.guidelinePending)
+    .slice(0, 2);
+
+  const viewLettersModal = "View project"
+    .split("")
+    .map((ch, i) => `<span style="--i:${i}">${ch === " " ? "&nbsp;" : ch}</span>`)
+    .join("");
+
+  const moreProjectsHtml = suggestedProjects
+    .map(
+      (sp) => `
+      <article class="ob-more-card" data-open-guideline="${escapeHtml(sp.id)}" role="button" tabindex="0" aria-label="View ${escapeHtml(sp.client)}">
+        <div class="ob-more-card__media" style="--apple-card-bg:${escapeHtml(sp.bg || "#f5f5f7")}">
+          <img src="${escapeHtml(sp.media)}" alt="${escapeHtml(sp.client)} — ${escapeHtml(sp.title)}" loading="lazy" />
+          <span class="ob-card-view" aria-hidden="true">
+            <span class="ob-card-viewtext">
+              <span class="ob-card-viewline">${viewLettersModal}</span>
+            </span>
+          </span>
+        </div>
+        <div class="ob-work-card__meta">
+          <div class="ob-work-card__row">
+            <h4 class="ob-work-card__title">${escapeHtml(sp.client)}</h4>
+            <span class="ob-work-card__tag">${escapeHtml(sp.logoType || sp.scope)}</span>
+          </div>
+          <p class="ob-work-card__desc">${escapeHtml(sp.title)}</p>
+        </div>
+      </article>
+    `
+    )
+    .join("");
+
+  const footerWordmarkHtml = document.getElementById("footerLogo")?.innerHTML || "<span>One Grain</span>";
+  const behanceHref = STUDIO_CONFIG.contact.behanceUrl || "https://www.behance.net/throughonegrain";
+
   guidelineModal.innerHTML = `
-    <div class="guideline-sheet bf-sheet">
-      <div class="guideline-topbar bf-topbar">
-        <div class="guideline-topbar-actions">
-          <button type="button" class="guideline-close-btn bf-close-btn" id="closeGuidelineBtn" aria-label="Close guideline">✕</button>
+    <div class="guideline-sheet ob-case-sheet">
+      <div class="ob-case-bar">
+        <span class="ob-case-bar__title" id="guidelineTitle">${escapeHtml(p.client)}</span>
+        <div class="ob-case-bar__actions">
+          <button type="button" class="ob-case-pill${isFav ? " is-favorited" : ""}" id="bfFavBtn" data-fav-key="work:${escapeHtml(p.id)}" aria-pressed="${String(isFav)}">
+            ${HEART_SVG}
+            <span>${isFav ? "Saved" : "Save"}</span>
+          </button>
+          ${g.pdfUrl ? `
+            <a class="ob-case-pill ob-case-pill--primary" href="${escapeHtml(g.pdfUrl)}" download>
+              Download PDF ↓
+            </a>
+          ` : ""}
+          <button type="button" class="ob-case-close" id="closeGuidelineBtn" aria-label="Close project">✕</button>
         </div>
       </div>
 
-      <div class="bf-banner" style="--bf-bg:${escapeHtml(p.bg || "#163300")}"></div>
-
-      <div class="bf-header">
-        <div class="bf-avatar" style="--bf-bg:${escapeHtml(p.bg || "#000000")}">
-          <img src="${escapeHtml(p.avatar || `./assets/avatars/${p.id}.png?v=2`)}" alt="${escapeHtml(p.client)} logo" />
+      <div class="ob-case-body">
+        <div class="ob-case-hero" style="--bf-bg:${escapeHtml(p.bg || "#f5f5f7")}">
+          <img src="${escapeHtml(p.media)}" alt="${escapeHtml(p.client)} — ${escapeHtml(p.title)}" />
         </div>
 
-        <div class="bf-header-row">
-          <div class="bf-header-info">
-            <div class="bf-title-line">
-              <h2 class="bf-title" id="guidelineTitle">${escapeHtml(p.client)}</h2>
-              <span class="bf-year-badge">${escapeHtml(p.year || "2026")}</span>
-            </div>
-            <p class="bf-scope">${escapeHtml(p.logoType || p.scope)}</p>
-            <p class="bf-summary">${escapeHtml(g.summary || p.description)}</p>
-          </div>
+        <div class="ob-case-info">
+          <div class="ob-case-info__spacer" aria-hidden="true"></div>
+          <div class="ob-case-info__main">
+            <p class="ob-case-label">Overview</p>
+            <p class="ob-case-overview">${escapeHtml(g.summary || p.description)}</p>
+            ${g.clearSpace ? `<p class="ob-case-subtext">${escapeHtml(g.clearSpace)}</p>` : ""}
 
-          <div class="bf-header-actions">
-            <button type="button" class="bf-action-pill bf-fav-pill${isFav ? " is-favorited" : ""}" id="bfFavBtn" data-fav-key="work:${escapeHtml(p.id)}" aria-pressed="${String(isFav)}">
-              ${HEART_SVG}
-              <span>${isFav ? "Saved" : "Save"}</span>
-            </button>
-            ${g.pdfUrl ? `
-              <a class="bf-action-pill bf-action-pill--primary" href="${escapeHtml(g.pdfUrl)}" target="_blank" rel="noopener noreferrer">
-                ${escapeHtml(t("openPdfBtn"))}
-              </a>
-            ` : ""}
-          </div>
-        </div>
-
-        <nav class="bf-tabs" aria-label="Brand kit sections">
-          <button type="button" class="bf-tab is-active" data-bf-target="bf-logos">Logos</button>
-          ${colors.length ? `<button type="button" class="bf-tab" data-bf-target="bf-colors">Colors</button>` : ""}
-          ${g.typography ? `<button type="button" class="bf-tab" data-bf-target="bf-fonts">Fonts</button>` : ""}
-          ${appsHtml ? `<button type="button" class="bf-tab" data-bf-target="bf-apps">Applications</button>` : ""}
-        </nav>
-      </div>
-
-      <div class="bf-sections">
-        <section class="bf-section" id="bf-logos">
-          <div class="bf-section-head">
-            <h3 class="bf-section-title">Logos</h3>
-            <span class="bf-section-count">${escapeHtml(p.logoType || p.scope)}</span>
-          </div>
-          <div class="bf-logos-grid">
-            <div class="bf-logo-tile bf-logo-tile--main" style="--bf-bg:${escapeHtml(p.bg || "#f5f5f7")}">
-              <img src="${escapeHtml(p.media)}" alt="${escapeHtml(p.client)} brand visual" />
-            </div>
-            <div class="bf-spec-card">
-              <p class="bf-spec-eyebrow">${escapeHtml(t("clearSpaceLabel"))}</p>
-              <p class="bf-spec-text">${escapeHtml(g.clearSpace || p.description)}</p>
-              <div class="bf-spec-meta">
-                <span class="bf-meta-chip">${escapeHtml(p.scope)}</span>
-                <span class="bf-meta-chip">One Grain · ${escapeHtml(p.year || "2026")}</span>
+            <dl class="ob-case-meta">
+              <div>
+                <dt>Scope</dt>
+                <dd>${escapeHtml(p.logoType || p.scope)}</dd>
               </div>
-            </div>
+              <div>
+                <dt>Year</dt>
+                <dd>${escapeHtml(p.year || "2026")}</dd>
+              </div>
+            </dl>
           </div>
-        </section>
+        </div>
+
+        ${guidelinePagesHtml ? `
+          <section class="ob-case-gallery" id="bf-guideline-doc" aria-label="${escapeHtml(p.client)} Brand Guideline Pages">
+            ${guidelinePagesHtml}
+          </section>
+        ` : ""}
 
         ${colors.length ? `
-          <section class="bf-section" id="bf-colors">
-            <div class="bf-section-head">
-              <h3 class="bf-section-title">${escapeHtml(t("colorPaletteLabel"))}</h3>
-              <span class="bf-section-count">${colors.length} colors</span>
+          <section class="ob-case-section" id="bf-colors">
+            <div class="ob-case-section-head">
+              <h3 class="ob-case-section-title">Color Palette</h3>
+              <span class="ob-case-section-count">${colors.length} colors</span>
             </div>
             <div class="bf-colors-layout">
               <div class="bf-colors-hunt">${paletteHtml}</div>
@@ -1245,9 +1276,9 @@ function openGuideline(projectId, updateHash = true) {
         ` : ""}
 
         ${g.typography ? `
-          <section class="bf-section" id="bf-fonts">
-            <div class="bf-section-head">
-              <h3 class="bf-section-title">${escapeHtml(t("typographyLabel"))}</h3>
+          <section class="ob-case-section" id="bf-fonts">
+            <div class="ob-case-section-head">
+              <h3 class="ob-case-section-title">Typography</h3>
             </div>
             <div class="bf-font-card">
               <div class="bf-font-specimen" aria-hidden="true">Aa</div>
@@ -1260,14 +1291,65 @@ function openGuideline(projectId, updateHash = true) {
         ` : ""}
 
         ${appsHtml ? `
-          <section class="bf-section" id="bf-apps">
-            <div class="bf-section-head">
-              <h3 class="bf-section-title">${escapeHtml(t("applicationsLabel"))}</h3>
+          <section class="ob-case-section" id="bf-apps">
+            <div class="ob-case-section-head">
+              <h3 class="ob-case-section-title">Applications</h3>
             </div>
             <div class="bf-apps-wrap">${appsHtml}</div>
           </section>
         ` : ""}
+
+        ${moreProjectsHtml ? `
+          <section class="ob-case-section ob-more-section" aria-label="More projects">
+            <div class="ob-case-section-head">
+              <h3 class="ob-case-section-title">More projects</h3>
+              <a href="./logos.html" class="work-apple-all-link" data-page-transition>
+                <span>All Logos</span>
+                <span class="work-apple-chevron" aria-hidden="true">›</span>
+              </a>
+            </div>
+            <div class="ob-more-grid">
+              ${moreProjectsHtml}
+            </div>
+          </section>
+        ` : ""}
       </div>
+
+      <footer class="site-footer ob-case-footer">
+        <div class="footer-inner">
+          <a href="./index.html" class="footer-wordmark" aria-label="One Grain — home">${footerWordmarkHtml}</a>
+          <div class="footer-bottom">
+            <div class="footer-links-wrap">
+              <div class="footer-link-col">
+                <a href="./index.html#work">Brand Identity</a>
+                <a href="./index.html#motion">Logo Motion</a>
+              </div>
+              <div class="footer-link-col">
+                <a data-channel="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a data-channel="telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
+                <a data-channel="instagram" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a data-channel="email">Email</a>
+              </div>
+            </div>
+          </div>
+          <div class="footer-legal-row">
+            <div class="footer-legal-left">
+              <p class="footer-copyright">©2026 theonegrain.com</p>
+              <nav class="footer-legal-links" aria-label="Legal">
+                <a href="./privacy.html">Privacy Policy</a>
+                <a href="./legal.html">Legal &amp; Copyright</a>
+              </nav>
+            </div>
+            <div class="footer-lang-picker">
+              <a class="footer-behance-link" href="${escapeHtml(behanceHref)}" target="_blank" rel="noopener noreferrer" aria-label="Behance" title="Behance">
+                <svg viewBox="0 0 28 18" fill="currentColor" aria-hidden="true">
+                  <path d="M11.15 8.15c1.14-.55 1.85-1.58 1.85-2.95C13 2.55 11.02 1.2 8.08 1.2H1v15.4h7.56c3.28 0 5.44-1.62 5.44-4.54 0-1.92-.94-3.3-2.85-3.91ZM4.3 3.74h3.3c1.38 0 2.22.58 2.22 1.72 0 1.2-.84 1.76-2.22 1.76H4.3V3.74Zm3.66 10.32H4.3v-4.1h3.74c1.64 0 2.6.68 2.6 2.08 0 1.38-.96 2.02-2.68 2.02ZM23.56 3.55h-6.18V1.9h6.18v1.65Zm-3.04 1.67c-3.36 0-5.72 2.48-5.72 5.9 0 3.54 2.34 5.76 5.84 5.76 2.66 0 4.62-1.26 5.36-3.44h-2.94c-.44.8-1.26 1.24-2.34 1.24-1.58 0-2.64-.9-2.84-2.68h8.36c.08-.46.12-.96.12-1.44 0-3.28-2.26-5.34-5.84-5.34Zm-2.58 4.68c.22-1.44 1.18-2.36 2.58-2.36 1.42 0 2.34.9 2.52 2.36h-5.1Z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
     </div>
   `;
 
@@ -1285,6 +1367,25 @@ function openGuideline(projectId, updateHash = true) {
 
   guidelineModal.querySelector("#closeGuidelineBtn")?.addEventListener("click", () => closeGuideline());
   bindColorHuntPalette(guidelineModal, p);
+  hydrateContacts();
+
+  // Wire "More projects" cards inside modal
+  guidelineModal.querySelectorAll("[data-open-guideline]").forEach((card) => {
+    const openNext = () => {
+      const nextId = card.getAttribute("data-open-guideline");
+      if (nextId) {
+        openGuideline(nextId);
+        guidelineModal.querySelector(".ob-case-sheet")?.scrollTo({ top: 0, behavior: "instant" });
+      }
+    };
+    card.addEventListener("click", openNext);
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openNext();
+      }
+    });
+  });
 
   // Wire Save Style button inside Brandfetch header
   guidelineModal.querySelector("#bfFavBtn")?.addEventListener("click", (e) => {
@@ -1902,12 +2003,20 @@ function initWorkAppleGallery() {
   const workSection = document.getElementById("work");
   if (!track || !PROJECTS.length) return null;
 
-  const plusSvg = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="10" y1="4" x2="10" y2="16"/><line x1="4" y1="10" x2="16" y2="10"/></svg>`;
+  const viewLetters = "View project"
+    .split("")
+    .map((ch, i) => `<span style="--i:${i}">${ch === " " ? "&nbsp;" : ch}</span>`)
+    .join("");
 
   const cards = PROJECTS.map((project, idx) => {
     const card = document.createElement("article");
-    card.className = "work-apple-card";
+    card.className = "work-apple-card work-apple-card--clickable ob-rv";
+    card.style.setProperty("--rd", `${Math.min(idx, 3) * 0.08}s`);
     card.dataset.workIndex = String(idx);
+    card.dataset.guidelineId = project.id;
+    card.setAttribute("role", "button");
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("aria-label", `View ${project.client} brand guideline`);
 
     card.innerHTML = `
       <div class="work-apple-copy">
@@ -1922,24 +2031,33 @@ function initWorkAppleGallery() {
 
       <div class="work-apple-media" style="--apple-card-bg:${escapeHtml(project.bg || "#f5f5f7")}">
         <img src="${escapeHtml(project.media)}" alt="${escapeHtml(project.client)} — ${escapeHtml(project.title)}" loading="eager" decoding="async" />
-        <button type="button" class="work-apple-plus" data-guideline-id="${escapeHtml(project.id)}" aria-label="${escapeHtml(project.client)} Brand Guideline" title="Brand Guideline">
-          ${plusSvg}
-        </button>
+        <span class="ob-card-view" aria-hidden="true">
+          <span class="ob-card-viewtext">
+            <span class="ob-card-viewline">${viewLetters}</span>
+          </span>
+        </span>
       </div>
     `;
+
+    card.addEventListener("click", (e) => {
+      if (e.target.closest(".work-apple-fav")) return;
+      openGuideline(project.id);
+    });
+
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openGuideline(project.id);
+      }
+    });
 
     track.appendChild(card);
     return card;
   });
 
-  track.querySelectorAll("[data-guideline-id]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      openGuideline(btn.getAttribute("data-guideline-id"));
-    });
-  });
-
   track.querySelectorAll(".card-fav-btn[data-fav-key]").forEach((btn) => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
       const key = btn.getAttribute("data-fav-key");
       if (key) toggleFavorite(key);
     });
@@ -1962,6 +2080,25 @@ function initWorkAppleGallery() {
   track.addEventListener("scroll", syncPaddles, { passive: true });
   window.addEventListener("resize", syncPaddles, { passive: true });
   syncPaddles();
+
+  // Obrazur-style smooth scroll-reveal fade for all .ob-rv elements on the page
+  const rvNodes = Array.from(document.querySelectorAll(".ob-rv"));
+  if ("IntersectionObserver" in window && rvNodes.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("rv-in");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+    );
+    rvNodes.forEach((el) => io.observe(el));
+  } else {
+    rvNodes.forEach((el) => el.classList.add("rv-in"));
+  }
 
   function scrollToIndex(idx) {
     const clamped = Math.max(0, Math.min(cards.length - 1, idx));

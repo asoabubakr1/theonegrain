@@ -8236,3 +8236,723 @@ html[dir="rtl"] .ch-palette-dots {
     margin-top: 22px;
   }
 }
+
+
+/* ==========================================================================
+   Obrazur "Selected Work" Brand Identity Grid, "View project" Hover Pill,
+   Scroll-Reveal Fade, Full Brand Guideline Case Modal & Borderless Process
+   ========================================================================== */
+
+/* Scroll-reveal fade (.ob-rv -> .rv-in) */
+.ob-rv {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--rd, 0s),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--rd, 0s);
+  will-change: opacity, transform;
+}
+
+.ob-rv.rv-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-rv {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Section 01: Selected Work (Brand Identity) */
+.ob-work-section {
+  background: #ffffff;
+  padding: 56px clamp(20px, 3vw, 48px) 84px;
+}
+
+.ob-work-inner {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.ob-work-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.ob-work-eyebrow {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6e6e73;
+  letter-spacing: -0.01em;
+}
+
+.ob-work-headline {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(28px, 2.5vw, 38px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+  color: #111410;
+}
+
+.ob-work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 20px;
+  row-gap: 52px;
+}
+
+.ob-work-card {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  outline: none;
+}
+
+.ob-work-card:focus-visible .ob-work-card__media {
+  box-shadow: 0 0 0 3px rgba(22, 51, 0, 0.28);
+}
+
+.ob-work-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.278;
+  border-radius: 10px;
+  background: var(--apple-card-bg, #f5f5f7);
+  overflow: hidden;
+  border: 1px solid rgba(22, 51, 0, 0.06);
+}
+
+.ob-work-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.67s cubic-bezier(0, 0.01, 0.38, 0.95);
+}
+
+.ob-work-card:hover .ob-work-card__media img {
+  transform: scale(1.018);
+}
+
+.ob-work-fav {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 200ms ease, transform 200ms ease, background-color 180ms ease;
+}
+
+.ob-work-card:hover .ob-work-fav,
+.ob-work-fav.is-favorited,
+.ob-work-fav:focus-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Obrazur "View project" Frosted Glass Expanding Pill */
+.ob-card-view {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 2;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  max-width: 36px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: rgba(20, 24, 18, 0.62);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  transform: scale(0.4);
+  transform-origin: left center;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+    max-width 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) 0.1s,
+    opacity 0.2s ease,
+    visibility 0.2s ease;
+}
+
+.ob-work-card:hover .ob-card-view {
+  transform: scale(1);
+  max-width: 152px;
+  opacity: 1;
+  visibility: visible;
+}
+
+.ob-card-viewtext {
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.2;
+}
+
+.ob-card-viewline {
+  display: inline-flex;
+}
+
+.ob-card-viewline span {
+  display: inline-block;
+  transform: translateY(135%);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) calc(0.14s + var(--i, 0) * 16ms);
+}
+
+.ob-work-card:hover .ob-card-viewline span {
+  transform: translateY(0%);
+}
+
+@media (hover: none) {
+  .ob-card-view {
+    display: none;
+  }
+  .ob-work-fav {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ob-work-card__meta {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ob-work-card__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ob-work-card__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  color: #111410;
+}
+
+.ob-work-card__tag {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #f2f2f3;
+  color: #55555a;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ob-work-card__desc {
+  margin: 0;
+  max-width: 340px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: #6e6e73;
+  letter-spacing: -0.01em;
+}
+
+/* Obrazur Full Brand Guideline Case Modal */
+.ob-case-sheet {
+  width: min(1000px, calc(100vw - 32px));
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.28);
+  position: relative;
+}
+
+.ob-case-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid #ececee;
+}
+
+.ob-case-bar__title {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: #f2f2f3;
+  color: #111410;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.ob-case-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ob-case-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #f2f2f3;
+  color: #111410;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.ob-case-pill svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ob-case-pill:hover {
+  background: #e5e5e7;
+}
+
+.ob-case-pill.is-favorited {
+  color: #e11d48;
+}
+
+.ob-case-pill.is-favorited svg {
+  fill: #e11d48;
+  stroke: #e11d48;
+}
+
+.ob-case-pill--primary {
+  background: #163300;
+  color: #ffffff;
+}
+
+.ob-case-pill--primary:hover {
+  background: #234d04;
+}
+
+.ob-case-close {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: #f2f2f3;
+  color: #111410;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.ob-case-close:hover {
+  background: #e2e2e6;
+}
+
+.ob-case-body {
+  padding: 20px 24px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.ob-case-hero {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  background: var(--bf-bg, #f5f5f7);
+  overflow: hidden;
+  border: 1px solid rgba(22, 51, 0, 0.06);
+}
+
+.ob-case-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ob-case-info {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 24px;
+  padding: 8px 0 12px;
+}
+
+.ob-case-label {
+  margin: 0 0 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #6e6e73;
+}
+
+.ob-case-overview {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: #111410;
+}
+
+.ob-case-subtext {
+  margin: 14px 0 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #55555a;
+}
+
+.ob-case-meta {
+  margin: 28px 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.ob-case-meta dt {
+  font-size: 13px;
+  color: #6e6e73;
+  margin-bottom: 4px;
+}
+
+.ob-case-meta dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: #111410;
+}
+
+.ob-case-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 28px;
+  border-top: 1px solid #ececee;
+}
+
+.ob-case-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ob-case-section-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #111410;
+}
+
+.ob-case-section-count {
+  font-size: 13px;
+  color: #6e6e73;
+}
+
+.ob-case-doc-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ob-case-doc-links a {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #163300;
+  text-decoration: none;
+  transition: opacity 160ms ease;
+}
+
+.ob-case-doc-links a:hover {
+  opacity: 0.6;
+}
+
+.ob-case-pdf-frame {
+  width: 100%;
+  height: min(74vh, 720px);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f5f5f7;
+  border: 1px solid #e5e5e7;
+}
+
+.ob-case-pdf-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* Section 03: Borderless Minimal Our Process (Obrazur Services Style) */
+.ob-process-section {
+  background: #ffffff;
+  padding: 64px clamp(20px, 3vw, 48px) 64px;
+}
+
+.ob-process-inner {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+  column-gap: 32px;
+  row-gap: 28px;
+  align-items: start;
+}
+
+.ob-process-lead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.ob-process-eyebrow {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #6e6e73;
+  letter-spacing: -0.01em;
+}
+
+.ob-process-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 28px;
+}
+
+.ob-process-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.ob-process-title {
+  font-family: var(--font-sans);
+  font-size: clamp(19px, 1.55vw, 23px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  color: #111410;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.ob-process-title:hover {
+  color: #6e6e73;
+}
+
+.ob-process-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.42;
+  color: #6e6e73;
+  letter-spacing: -0.01em;
+}
+
+.ob-process-cta {
+  width: 100%;
+  max-width: 1600px;
+  margin: 44px auto 0;
+}
+
+@media (max-width: 1023px) {
+  .ob-work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+    row-gap: 36px;
+  }
+
+  .ob-process-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .ob-process-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ob-case-info {
+    grid-template-columns: 1fr;
+  }
+
+  .ob-case-info__spacer {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .ob-work-grid {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+  }
+
+  .ob-process-list {
+    grid-template-columns: 1fr;
+    row-gap: 22px;
+  }
+
+  .ob-case-body {
+    padding: 16px 16px 28px;
+  }
+
+  .ob-case-pdf-frame {
+    height: 62vh;
+  }
+}
+
+
+/* ==========================================================================
+   Apple Carousel + Obrazur "View project" Hover, Full-Scroll Guideline Pages,
+   "More projects" Suggestions & Full Lime Footer Inside Case Modal
+   ========================================================================== */
+.work-apple-card--clickable {
+  cursor: pointer;
+}
+
+.work-apple-card--clickable .work-apple-media img {
+  transition: transform 0.67s cubic-bezier(0, 0.01, 0.38, 0.95);
+}
+
+.work-apple-card--clickable:hover .work-apple-media img {
+  transform: scale(1.022);
+}
+
+.work-apple-card--clickable:hover .ob-card-view,
+.ob-more-card:hover .ob-card-view {
+  transform: scale(1);
+  max-width: 152px;
+  opacity: 1;
+  visibility: visible;
+}
+
+.work-apple-card--clickable:hover .ob-card-viewline span,
+.ob-more-card:hover .ob-card-viewline span {
+  transform: translateY(0%);
+}
+
+/* Stacked Full-Width Brand Guideline Pages (No iframe scrollbox) */
+.ob-case-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ob-case-page {
+  margin: 0;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f5f5f7;
+  border: 1px solid rgba(22, 51, 0, 0.06);
+}
+
+.ob-case-page img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* "More projects" 2-Column Suggestions inside Case Modal */
+.ob-more-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ob-more-card {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  outline: none;
+}
+
+.ob-more-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.45;
+  border-radius: 10px;
+  background: var(--apple-card-bg, #f5f5f7);
+  overflow: hidden;
+  border: 1px solid rgba(22, 51, 0, 0.06);
+}
+
+.ob-more-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.67s cubic-bezier(0, 0.01, 0.38, 0.95);
+}
+
+.ob-more-card:hover .ob-more-card__media img {
+  transform: scale(1.02);
+}
+
+/* Full Lime Footer inside Case Study Modal */
+.ob-case-footer {
+  margin-top: 16px;
+  border-radius: 0 0 20px 20px;
+}
+
+.ob-case-footer .footer-inner {
+  padding-inline: 28px;
+}
+
+@media (max-width: 640px) {
+  .ob-more-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .ob-case-gallery {
+    gap: 10px;
+  }
+}
