@@ -8153,3 +8153,79 @@ html[dir="rtl"] .ch-palette-dots {
     animation: none;
   }
 }
+
+
+/* ==========================================================================
+   Slim Homepage Team Profile Strip (Below Manifesto, Above Brand Identity)
+   ========================================================================== */
+.manifesto-section--with-team {
+  padding-top: 38px;
+  padding-bottom: 36px;
+}
+
+.home-team-header {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.home-team-strip {
+  width: 100%;
+  max-width: 1040px;
+  margin: 22px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  text-align: left;
+}
+
+.bf-team-card--slim {
+  border-radius: 15px;
+}
+
+.bf-team-card--slim .bf-team-banner {
+  height: 54px;
+}
+
+.bf-team-card--slim .bf-team-body {
+  padding: 0 15px 14px;
+}
+
+.bf-team-card--slim .bf-team-avatar {
+  width: 52px;
+  height: 52px;
+  margin-top: -26px;
+  border-width: 2.5px;
+}
+
+.bf-team-card--slim .bf-team-name-row {
+  margin-top: 8px;
+}
+
+.bf-team-card--slim .bf-team-name {
+  font-size: 15.5px;
+  gap: 5px;
+}
+
+.bf-team-card--slim .bf-verified-icon {
+  width: 15px;
+  height: 15px;
+}
+
+.bf-team-card--slim .bf-team-location {
+  font-size: 11px;
+}
+
+.bf-team-card--slim .bf-team-task {
+  margin-top: 4px;
+  font-size: 12.5px;
+}
+
+@media (max-width: 820px) {
+  .home-team-strip {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 22px;
+  }
+}

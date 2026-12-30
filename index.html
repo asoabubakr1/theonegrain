@@ -88,7 +88,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=55" />
+  <link rel="stylesheet" href="./styles.css?v=64" />
 </head>
 <body>
   <!-- Clean Fixed Header (Apple-grade clarity + One Grain identity) -->
@@ -230,11 +230,85 @@
       </section>
     </div>
 
-    <!-- Apple Vision Pro-style Centered Editorial Statement -->
-    <section class="manifesto-section" aria-label="Studio philosophy">
-      <p class="manifesto-text" data-i18n="heroStatement">
-        We create logos with heart and purpose. Every design starts by listening to your story and ends with a visual identity that truly represents you. We work with care, creativity, and full commitment.
-      </p>
+    <!-- Studio Heading + Compact Team Strip -->
+    <section class="manifesto-section manifesto-section--with-team" aria-label="One Grain studio and team">
+      <div class="home-team-header">
+        <h2 class="ob-title">
+          <span class="ob-title__primary">One Grain</span>
+          <span class="ob-title__muted">Brand Identity &amp; Logo Motion Studio</span>
+        </h2>
+      </div>
+
+      <div class="home-team-strip" aria-label="Studio team">
+        <!-- Akar Hadi -->
+        <article class="bf-team-card bf-team-card--slim">
+          <div class="bf-team-banner">
+            <img src="./assets/team/cover-akar.jpg" alt="" aria-hidden="true" />
+          </div>
+          <div class="bf-team-body">
+            <div class="bf-team-avatar">
+              <img src="./assets/team/akar-hadi.jpg" alt="Akar Hadi" class="bf-team-avatar-img--akar" />
+            </div>
+            <div class="bf-team-name-row">
+              <h3 class="bf-team-name">
+                <span>Akar Hadi</span>
+                <svg class="bf-verified-icon" viewBox="0 0 24 24" aria-label="Verified" role="img">
+                  <path fill="#38A1F3" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34Z"/>
+                  <path fill="#FFFFFF" d="M10.54 16.2 6.8 12.46l1.41-1.42 2.33 2.33 5.25-5.25 1.42 1.42-6.67 6.66Z"/>
+                </svg>
+              </h3>
+              <span class="bf-team-location">Kurdistan-Iraq</span>
+            </div>
+            <p class="bf-team-task">Founder &amp; Sketch Artist</p>
+          </div>
+        </article>
+
+        <!-- Aso Abubakr -->
+        <article class="bf-team-card bf-team-card--slim">
+          <div class="bf-team-banner">
+            <img src="./assets/team/cover-aso.jpg?v=2" alt="" aria-hidden="true" />
+          </div>
+          <div class="bf-team-body">
+            <div class="bf-team-avatar">
+              <img src="./assets/team/aso-abubakr.jpg" alt="Aso Abubakr" class="bf-team-avatar-img--aso" />
+            </div>
+            <div class="bf-team-name-row">
+              <h3 class="bf-team-name">
+                <span>Aso Abubakr</span>
+                <svg class="bf-verified-icon" viewBox="0 0 24 24" aria-label="Verified" role="img">
+                  <path fill="#38A1F3" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34Z"/>
+                  <path fill="#FFFFFF" d="M10.54 16.2 6.8 12.46l1.41-1.42 2.33 2.33 5.25-5.25 1.42 1.42-6.67 6.66Z"/>
+                </svg>
+              </h3>
+              <span class="bf-team-location">Türkiye</span>
+            </div>
+            <p class="bf-team-task">Co-Founder &amp; Designer</p>
+          </div>
+        </article>
+
+        <!-- Noor -->
+        <article class="bf-team-card bf-team-card--slim">
+          <div class="bf-team-banner">
+            <img src="./assets/team/cover-noor.jpg" alt="" aria-hidden="true" />
+          </div>
+          <div class="bf-team-body">
+            <div class="bf-team-avatar">
+              <img src="./assets/team/noor.jpg" alt="Noor" class="bf-team-avatar-img--noor" />
+            </div>
+            <div class="bf-team-name-row">
+              <h3 class="bf-team-name">
+                <span>Noor</span>
+                <svg class="bf-verified-icon" viewBox="0 0 24 24" aria-label="Verified" role="img">
+                  <path fill="#38A1F3" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34Z"/>
+                  <path fill="#FFFFFF" d="M10.54 16.2 6.8 12.46l1.41-1.42 2.33 2.33 5.25-5.25 1.42 1.42-6.67 6.66Z"/>
+                </svg>
+              </h3>
+              <span class="bf-team-location">Kazakhstan</span>
+            </div>
+            <p class="bf-team-task">Motion Designer</p>
+          </div>
+        </article>
+      </div>
     </section>
 
     <!-- Section 01: Brand Identity (Apple iPad Card Carousel Style) -->
