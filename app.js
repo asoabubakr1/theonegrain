@@ -1119,12 +1119,15 @@ function closeGuideline(updateHash = true) {
   if (!guidelineModal || guidelineModal.hidden) return;
   guidelineModal.classList.remove("is-open");
   document.body.style.overflow = "";
+  document.documentElement.style.overflow = "";
   if (updateHash && window.location.hash.startsWith("#guideline/")) {
     history.replaceState(null, "", "#work");
   }
   setTimeout(() => {
     if (!guidelineModal.classList.contains("is-open")) {
       guidelineModal.hidden = true;
+      guidelineModal.innerHTML = "";
+      guidelineModal.scrollTop = 0;
     }
   }, 320);
 }

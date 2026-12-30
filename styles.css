@@ -8961,7 +8961,20 @@ html[dir="rtl"] .ch-palette-dots {
 /* ==========================================================================
    Obrazur Exact Full-Scroll Case Study Modal (Desktop Wide + Mobile 100% Fullscreen)
    ========================================================================== */
-.guideline-modal:has(.ob-case-sheet) {
+.guideline-modal[hidden] {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+.guideline-modal:not(.is-open) {
+  pointer-events: none;
+}
+
+.guideline-modal.is-open {
+  pointer-events: auto;
+}
+
+.guideline-modal:not([hidden]):has(.ob-case-sheet) {
   display: block;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
