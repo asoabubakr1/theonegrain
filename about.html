@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <!-- Google tag -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KCC9B2MX"></script>
@@ -11,7 +11,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About Us — One Grain</title>
-  <meta name="description" content="About One Grain — an independent brand identity and logo motion studio working with ambitious companies worldwide." />
+  <meta name="description" content="About One Grain — an independent brand identity and logo motion studio led by Akar Hadi, Aso Abubakr, and Noor." />
   <link rel="canonical" href="https://theonegrain.com/about.html" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://theonegrain.com/about.html" />
@@ -32,11 +32,11 @@
   <link rel="mask-icon" href="./assets/logo-mark.svg?v=2" color="#163300" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=53" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=60" />
 </head>
-<body class="about-page">
-  <!-- Clean Fixed Header (Apple-grade clarity + One Grain identity) -->
+<body class="ob-page ob-about-page">
+  <!-- Clean Fixed Header -->
   <header class="topbar" id="topbar">
     <div class="topbar-inner">
       <a href="./index.html" class="brand-logo" id="headerLogo" aria-label="One Grain" data-page-transition></a>
@@ -44,13 +44,12 @@
       <span class="mobile-tagline" id="mobileTagline" aria-hidden="true">Brand Identity &amp; Motion</span>
 
       <nav class="topbar-nav" id="topbarNav" aria-label="Primary">
-        <a href="./index.html#work" class="nav-link" data-menu="work" data-page-transition data-i18n="navBrandIdentity">Brand Identity</a>
-        <a href="./index.html#motion" class="nav-link" data-menu="motion" data-page-transition data-i18n="navLogoMotion">Logo Motion</a>
-        <button type="button" class="nav-link" data-menu="portfolio" data-i18n="navLogoPortfolio">Logo Portfolio</button>
-        <a href="./store.html" class="nav-link" data-menu="store" data-page-transition data-i18n="navStore">Store</a>
-        <a href="./palettes.html" class="nav-link" data-page-transition data-i18n="navPalettes">Color Palette</a>
+        <a href="./index.html#work" class="nav-link" data-menu="work" data-page-transition>Brand Identity</a>
+        <a href="./index.html#motion" class="nav-link" data-menu="motion" data-page-transition>Logo Motion</a>
+        <button type="button" class="nav-link" data-menu="portfolio">Logo Portfolio</button>
+        <a href="./store.html" class="nav-link" data-menu="store" data-page-transition>Store</a>
         <span class="nav-divider" aria-hidden="true"></span>
-        <a href="./about.html" class="nav-link is-current" data-menu="about" aria-current="page" data-i18n="navAbout">About Us</a>
+        <a href="./about.html" class="nav-link is-current" data-menu="about" aria-current="page">About Us</a>
       </nav>
 
       <div class="topbar-right">
@@ -66,15 +65,7 @@
           </svg>
           <span class="fav-badge" id="favBadge" hidden>0</span>
         </a>
-        <a href="./contact.html" class="nav-cta" data-page-transition data-i18n="navContact">Contact</a>
-        <button type="button" class="icon-btn lang-toggle" id="langToggle" aria-label="Change language" aria-expanded="false" aria-controls="navCurtain">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9.5"/>
-            <path d="M2.5 12h19"/>
-            <path d="M12 2.5a14.5 14.5 0 0 1 0 19"/>
-            <path d="M12 2.5a14.5 14.5 0 0 0 0 19"/>
-          </svg>
-        </button>
+        <a href="./contact.html" class="nav-cta" data-page-transition>Contact</a>
         <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileSheet">
           <span></span>
           <span></span>
@@ -82,7 +73,6 @@
       </div>
     </div>
 
-    <!-- Frosted-glass Dropdown Curtain (Hover menus & Live Search) -->
     <div class="nav-curtain" id="navCurtain" aria-hidden="true">
       <div class="nav-curtain-inner" id="navCurtainInner"></div>
     </div>
@@ -96,7 +86,7 @@
       <nav class="mobile-nav" aria-label="Mobile navigation">
         <div class="mobile-accordion" data-mobile-group="work">
           <button type="button" class="mobile-nav-item" aria-expanded="false">
-            <span data-i18n="navBrandIdentity">Brand Identity</span>
+            <span>Brand Identity</span>
             <span class="mobile-chevron" aria-hidden="true"></span>
           </button>
           <div class="mobile-sublist" id="mobileWorkList" hidden></div>
@@ -104,7 +94,7 @@
 
         <div class="mobile-accordion" data-mobile-group="motion">
           <button type="button" class="mobile-nav-item" aria-expanded="false">
-            <span data-i18n="navLogoMotion">Logo Motion</span>
+            <span>Logo Motion</span>
             <span class="mobile-chevron" aria-hidden="true"></span>
           </button>
           <div class="mobile-sublist" id="mobileMotionList" hidden></div>
@@ -112,19 +102,24 @@
 
         <div class="mobile-accordion" data-mobile-group="portfolio">
           <button type="button" class="mobile-nav-item" aria-expanded="false">
-            <span data-i18n="navLogoPortfolio">Logo Portfolio</span>
+            <span>Logo Portfolio</span>
             <span class="mobile-chevron" aria-hidden="true"></span>
           </button>
           <div class="mobile-sublist" id="mobilePortfolioList" hidden></div>
         </div>
 
+        <a href="./store.html" class="mobile-nav-item" data-page-transition>
+          <span>Store</span>
+          <span class="mobile-arrow" aria-hidden="true">↗</span>
+        </a>
+
         <a href="./about.html" class="mobile-nav-item is-current" aria-current="page" data-close-mobile>
-          <span data-i18n="navAbout">About Us</span>
+          <span>About Us</span>
           <span class="mobile-arrow" aria-hidden="true">↗</span>
         </a>
 
         <a href="./contact.html" class="mobile-nav-item" data-page-transition>
-          <span data-i18n="navContact">Contact</span>
+          <span>Contact</span>
           <span class="mobile-arrow" aria-hidden="true">↗</span>
         </a>
       </nav>
@@ -138,45 +133,137 @@
     </div>
   </div>
 
-  <main id="top" class="about-main">
-    <section class="about-hero">
-      <div class="about-inner">
-        <p class="intro-eyebrow" data-i18n="aboutEyebrow">theonegrain.com · About Us</p>
-        <h1 class="intro-headline" data-i18n-html="aboutHeadline">
-          We make brands,<br />
-          We animate your logo
+  <main id="top" class="ob-main">
+    <!-- Intro Header -->
+    <section class="ob-about-intro ob-grid" aria-label="Studio introduction">
+      <div class="ob-about-intro__head">
+        <h1 class="ob-title">
+          <span class="ob-title__primary">One Grain</span>
+          <span class="ob-title__muted">Brand Identity &amp; Logo Motion Studio</span>
         </h1>
-        <p class="intro-copy about-lead" data-i18n="aboutLead">
-          One Grain is an independent brand identity and logo motion studio. We partner directly with founders and ambitious companies around the world to craft memorable marks, cohesive visual systems, and kinetic logos built to last.
-        </p>
+      </div>
+
+      <!-- 3 Compact Brandfetch-style Team Profile Cards -->
+      <div class="ob-team-profiles" aria-label="Studio team">
+        <!-- Akar Hadi -->
+        <article class="bf-team-card">
+          <div class="bf-team-banner">
+            <img src="./assets/team/cover-akar.jpg" alt="" aria-hidden="true" />
+          </div>
+          <div class="bf-team-body">
+            <div class="bf-team-avatar">
+              <img src="./assets/team/akar-hadi.jpg" alt="Akar Hadi" class="bf-team-avatar-img--akar" />
+            </div>
+            <h2 class="bf-team-name">
+              <span>Akar Hadi</span>
+              <img src="./assets/team/verified-badge.png" alt="Verified" class="bf-verified-icon" />
+            </h2>
+            <p class="bf-team-task">Founder &amp; Sketch Artist</p>
+          </div>
+        </article>
+
+        <!-- Aso Abubakr -->
+        <article class="bf-team-card">
+          <div class="bf-team-banner">
+            <img src="./assets/team/cover-aso.jpg?v=2" alt="" aria-hidden="true" />
+          </div>
+          <div class="bf-team-body">
+            <div class="bf-team-avatar">
+              <img src="./assets/team/aso-abubakr.jpg" alt="Aso Abubakr" class="bf-team-avatar-img--aso" />
+            </div>
+            <h2 class="bf-team-name">
+              <span>Aso Abubakr</span>
+              <img src="./assets/team/verified-badge.png" alt="Verified" class="bf-verified-icon" />
+            </h2>
+            <p class="bf-team-task">Co-Founder &amp; Designer</p>
+          </div>
+        </article>
+
+        <!-- Noor -->
+        <article class="bf-team-card">
+          <div class="bf-team-banner">
+            <img src="./assets/team/cover-noor.jpg" alt="" aria-hidden="true" />
+          </div>
+          <div class="bf-team-body">
+            <div class="bf-team-avatar">
+              <img src="./assets/team/noor.jpg" alt="Noor" class="bf-team-avatar-img--noor" />
+            </div>
+            <h2 class="bf-team-name">
+              <span>Noor</span>
+              <img src="./assets/team/verified-badge.png" alt="Verified" class="bf-verified-icon" />
+            </h2>
+            <p class="bf-team-task">Motion Designer</p>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section class="about-details" aria-label="Studio principles and disciplines">
-      <div class="about-inner about-grid">
-        <article class="about-block">
-          <p class="about-block-index">01</p>
-          <h2 class="about-block-title" data-i18n="aboutBlock1Title">Craft over noise</h2>
-          <p class="about-block-text" data-i18n="aboutBlock1Text">
-            Every strong brand begins with a single clear idea — one grain. We strip away visual clutter to build distinctive symbols, bespoke typography, and clear guidelines that hold up from billboards to mobile icons.
-          </p>
-        </article>
+    <!-- Structured Obrazur-style Info Rows -->
+    <section class="ob-info" aria-label="About One Grain">
+      <!-- Bio -->
+      <div class="ob-row ob-grid">
+        <p class="ob-row__label">Bio</p>
+        <div class="ob-row__value">
+          <p>Our approach is rooted in deep listening and a clear understanding of each client’s goals, translating meaningful stories into distinctive brand identities built for long-term value.</p>
+          <p>From initial hand-drawn sketches to refined typography, guidelines, and kinetic logo motion, we make sure your brand system is consistent, memorable, and ready to scale.</p>
+        </div>
+      </div>
 
-        <article class="about-block">
-          <p class="about-block-index">02</p>
-          <h2 class="about-block-title" data-i18n="aboutBlock2Title">Marks in motion</h2>
-          <p class="about-block-text" data-i18n="aboutBlock2Text">
-            Static logos live in a moving world. Alongside brand identity systems, we animate your logo with custom timing curves, weight, and rhythm so your brand feels unmistakable across screens, films, and digital products.
-          </p>
-        </article>
+      <!-- Years -->
+      <div class="ob-row ob-grid">
+        <p class="ob-row__label">Years</p>
+        <div class="ob-row__value">
+          <p>One Grain since 2025</p>
+          <p class="ob-muted">2 years of experience</p>
+        </div>
+      </div>
 
-        <article class="about-block">
-          <p class="about-block-index">03</p>
-          <h2 class="about-block-title" data-i18n="aboutBlock3Title">Direct collaboration</h2>
-          <p class="about-block-text" data-i18n="aboutBlock3Text">
-            No layers of account managers. You work directly with the studio from first sketch to final brand book and motion master files — remote worldwide, across English, Kurdish, and Arabic brand systems.
-          </p>
-        </article>
+      <!-- Services -->
+      <div class="ob-row ob-grid">
+        <p class="ob-row__label">Services</p>
+        <div class="ob-row__value ob-services-list">
+          <a href="./index.html#work" data-page-transition>Brand identity</a>
+          <a href="./logos.html" data-page-transition>Logo design</a>
+          <a href="./motions.html" data-page-transition>Logo motion</a>
+          <a href="./process.html" data-page-transition>Brand guidelines</a>
+          <a href="./store.html" data-page-transition>Store</a>
+        </div>
+      </div>
+
+      <!-- Process -->
+      <div class="ob-row ob-grid">
+        <p class="ob-row__label">Process</p>
+        <div class="ob-row__value ob-row__value--wide">
+          <ul class="ob-llist">
+            <li>
+              <span>01 · Discovery</span>
+              <span class="ob-llist__meta">Research &amp; Brief</span>
+            </li>
+            <li>
+              <span>02 · Concept &amp; Logo</span>
+              <span class="ob-llist__meta">Sketches &amp; Marks</span>
+            </li>
+            <li>
+              <span>03 · Visual Identity</span>
+              <span class="ob-llist__meta">System &amp; Optional Motion</span>
+            </li>
+            <li>
+              <span>04 · Brand Guidelines</span>
+              <span class="ob-llist__meta">Master Files &amp; Delivery</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Touch CTA -->
+    <section class="ob-touch ob-grid" aria-label="Start a project">
+      <div class="ob-touch__inner">
+        <h2 class="ob-display">Let’s build your brand</h2>
+        <div class="ob-touch__actions">
+          <a href="./contact.html" class="ob-btn ob-btn--dark" data-page-transition>Start a project</a>
+          <button type="button" class="ob-btn ob-btn--light" id="aboutCopyEmailBtn">Copy email</button>
+        </div>
       </div>
     </section>
   </main>
@@ -189,8 +276,8 @@
       <div class="footer-bottom">
         <div class="footer-links-wrap">
           <div class="footer-link-col">
-            <a href="./index.html#work" data-i18n="navBrandIdentity">Brand Identity</a>
-            <a href="./index.html#motion" data-i18n="navLogoMotion">Logo Motion</a>
+            <a href="./index.html#work">Brand Identity</a>
+            <a href="./index.html#motion">Logo Motion</a>
           </div>
           <div class="footer-link-col">
             <a data-channel="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -205,17 +292,17 @@
         <div class="footer-legal-left">
           <p class="footer-copyright">©2026 theonegrain.com</p>
           <nav class="footer-legal-links" aria-label="Legal">
-            <a href="./privacy.html" data-page-transition data-i18n="footerPrivacy">Privacy Policy</a>
-            <a href="./legal.html" data-page-transition data-i18n="footerLegal">Legal &amp; Copyright</a>
+            <a href="./privacy.html" data-page-transition>Privacy Policy</a>
+            <a href="./legal.html" data-page-transition>Legal &amp; Copyright</a>
           </nav>
         </div>
-        <div class="footer-lang-picker" id="footerLangBar" aria-label="Language switcher"></div>
+        <div class="footer-lang-picker" id="footerLangBar" aria-label="Social link"></div>
       </div>
     </div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./app.js?v=54"></script>
+  <script type="module" src="./app.js?v=56"></script>
 </body>
 </html>

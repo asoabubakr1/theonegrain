@@ -1,11 +1,10 @@
 import { STUDIO_CONFIG } from "./config.js?v=9";
 import { HERO_SLIDES, PROJECTS, MOTION_PROJECTS, SHOWCASE_SLIDES, STORE_PRODUCTS } from "./projects.js?v=19";
 import { LANGUAGES, TRANSLATIONS, getSavedLang, setSavedLang } from "./i18n.js?v=23";
-import { BRAND_PALETTES, PALETTE_CATEGORIES } from "./palettes-data.js?v=2";
 
-let currentLang = getSavedLang();
+let currentLang = "en";
 function t(key) {
-  return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.en[key] || "";
+  return TRANSLATIONS.en[key] || "";
 }
 
 function escapeHtml(str = "") {
@@ -2255,142 +2254,32 @@ function initHeroCarousel() {
   }
 }
 
-function applyLanguage(code) {
-  if (!TRANSLATIONS[code]) code = "en";
-  currentLang = code;
-  setSavedLang(code);
+function applyLanguage() {
+  currentLang = "en";
+  setSavedLang("en");
+  document.documentElement.lang = "en";
+  document.documentElement.dir = "ltr";
 
-  const langMeta = LANGUAGES.find((l) => l.code === code) || LANGUAGES[0];
-  document.documentElement.lang = langMeta.code;
-  document.documentElement.dir = langMeta.dir;
-
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const key = el.getAttribute("data-i18n");
-    const val = t(key);
-    if (val) el.textContent = val;
-  });
-
-  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
-    const key = el.getAttribute("data-i18n-html");
-    const val = t(key);
-    if (val) el.innerHTML = val;
-  });
-
-  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-    const key = el.getAttribute("data-i18n-placeholder");
-    const val = t(key);
-    if (val) el.setAttribute("placeholder", val);
-  });
-
-  // Update dynamic Brand Guideline buttons on stacking cards
-  document.querySelectorAll(".guideline-link-btn span").forEach((span) => {
-    span.textContent = t("brandGuidelineBtn");
-  });
-
-  // Update slogan bar text immediately
   const sloganText = document.getElementById("sloganText");
   if (sloganText) {
-    sloganText.textContent = (TRANSLATIONS[currentLang]?.taglines || TRANSLATIONS.en.taglines)[0];
+    sloganText.textContent = TRANSLATIONS.en.taglines[0];
   }
-
-  // Highlight active language button & update trigger label in footer
-  const activeLabel = document.getElementById("footerLangCurrent");
-  if (activeLabel) activeLabel.textContent = langMeta.label;
-
-  document.querySelectorAll(".footer-lang-btn").forEach((btn) => {
-    const isActive = btn.dataset.lang === currentLang;
-    btn.classList.toggle("is-active", isActive);
-    btn.setAttribute("aria-pressed", String(isActive));
-  });
 }
 
 function initLanguageSwitcher() {
   const picker = document.getElementById("footerLangBar");
   if (picker) {
-    const activeMeta = LANGUAGES.find((l) => l.code === currentLang) || LANGUAGES[0];
-    const buttons = LANGUAGES.map(
-      (l) => `
-      <button type="button" class="footer-lang-btn${l.code === currentLang ? " is-active" : ""}" data-lang="${l.code}" aria-pressed="${l.code === currentLang}">
-        <span>${escapeHtml(l.label)}</span>
-        <span class="footer-lang-check" aria-hidden="true">✓</span>
-      </button>
-    `
-    ).join("");
-
     const behanceHref = STUDIO_CONFIG.contact.behanceUrl || "https://www.behance.net/throughonegrain";
-
     picker.innerHTML = `
       <a class="footer-behance-link" href="${escapeHtml(behanceHref)}" target="_blank" rel="noopener noreferrer" aria-label="Behance" title="Behance">
         <svg viewBox="0 0 28 18" fill="currentColor" aria-hidden="true">
           <path d="M11.15 8.15c1.14-.55 1.85-1.58 1.85-2.95C13 2.55 11.02 1.2 8.08 1.2H1v15.4h7.56c3.28 0 5.44-1.62 5.44-4.54 0-1.92-.94-3.3-2.85-3.91ZM4.3 3.74h3.3c1.38 0 2.22.58 2.22 1.72 0 1.2-.84 1.76-2.22 1.76H4.3V3.74Zm3.66 10.32H4.3v-4.1h3.74c1.64 0 2.6.68 2.6 2.08 0 1.38-.96 2.02-2.68 2.02ZM23.56 3.55h-6.18V1.9h6.18v1.65Zm-3.04 1.67c-3.36 0-5.72 2.48-5.72 5.9 0 3.54 2.34 5.76 5.84 5.76 2.66 0 4.62-1.26 5.36-3.44h-2.94c-.44.8-1.26 1.24-2.34 1.24-1.58 0-2.64-.9-2.84-2.68h8.36c.08-.46.12-.96.12-1.44 0-3.28-2.26-5.34-5.84-5.34Zm-2.58 4.68c.22-1.44 1.18-2.36 2.58-2.36 1.42 0 2.34.9 2.52 2.36h-5.1Z"/>
         </svg>
       </a>
-      <span class="footer-lang-divider" aria-hidden="true"></span>
-      <div class="footer-lang-box" id="footerLangBox">
-        <button type="button" class="footer-lang-trigger" id="footerLangTrigger" aria-expanded="false" aria-haspopup="listbox">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9.5"/>
-            <path d="M2.5 12h19"/>
-            <path d="M12 2.5a14.5 14.5 0 0 1 0 19"/>
-            <path d="M12 2.5a14.5 14.5 0 0 0 0 19"/>
-          </svg>
-          <span id="footerLangCurrent">${escapeHtml(activeMeta.label)}</span>
-        </button>
-        <div class="footer-lang-menu" role="listbox" aria-label="Choose language">
-          ${buttons}
-        </div>
-      </div>
     `;
-
-    const langBox = picker.querySelector("#footerLangBox");
-    const trigger = picker.querySelector("#footerLangTrigger");
-    let hideTimer = null;
-
-    const setOpen = (open) => {
-      clearTimeout(hideTimer);
-      langBox?.classList.toggle("is-open", open);
-      trigger?.setAttribute("aria-expanded", String(open));
-    };
-
-    langBox?.addEventListener("mouseenter", () => {
-      if (window.innerWidth > 768) setOpen(true);
-    });
-
-    langBox?.addEventListener("mouseleave", () => {
-      if (window.innerWidth > 768) {
-        hideTimer = setTimeout(() => setOpen(false), 160);
-      }
-    });
-
-    trigger?.addEventListener("click", (e) => {
-      e.stopPropagation();
-      setOpen(!langBox?.classList.contains("is-open"));
-    });
-
-    picker.querySelectorAll(".footer-lang-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const nextLang = btn.dataset.lang;
-        setOpen(false);
-        if (!nextLang || nextLang === currentLang) return;
-        setSavedLang(nextLang);
-        document.body.classList.add("is-page-leaving");
-        setTimeout(() => {
-          window.scrollTo(0, 0);
-          window.location.href = window.location.pathname + window.location.search;
-        }, 220);
-      });
-    });
-
-    document.addEventListener("click", (e) => {
-      if (!langBox?.contains(e.target)) setOpen(false);
-    });
-
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") setOpen(false);
-    });
   }
 
-  applyLanguage(currentLang);
+  applyLanguage();
 }
 
 function initShowcaseSection() {
@@ -2823,33 +2712,41 @@ function initLogosArchivePage() {
 }
 
 /* ================================
-   10c. Interactive Project Inquiry / Brief Form (contact.html)
+   10c. Interactive Project Inquiry / Brief Form (contact.html) + About Copy Email
    ================================ */
 function initProjectBriefForm() {
+  // About page "Copy email" button
+  const aboutCopyBtn = document.getElementById("aboutCopyEmailBtn");
+  if (aboutCopyBtn) {
+    aboutCopyBtn.addEventListener("click", async () => {
+      const email = STUDIO_CONFIG.contact.email;
+      try {
+        await navigator.clipboard.writeText(email);
+        showToast(`Email copied — ${email}`);
+      } catch {
+        showToast(email);
+      }
+    });
+  }
+
+  // Contact page direct email label sync
+  const directEmailEl = document.getElementById("obDirectEmail");
+  if (directEmailEl && STUDIO_CONFIG.contact.email) {
+    directEmailEl.textContent = STUDIO_CONFIG.contact.email;
+  }
+
   const form = document.getElementById("projectBriefForm");
   if (!form) return;
 
   const serviceBtns = Array.from(form.querySelectorAll("[data-brief-service]"));
   const budgetBtns = Array.from(form.querySelectorAll("[data-brief-budget]"));
-  const timelineBtns = Array.from(form.querySelectorAll("[data-brief-timeline]"));
-  const nameInput = form.querySelector("#briefName");
-  const contactInput = form.querySelector("#briefContact");
-  const projectInput = form.querySelector("#briefProject");
+  const firstNameInput = form.querySelector("#briefFirstName");
+  const lastNameInput = form.querySelector("#briefLastName");
+  const emailInput = form.querySelector("#briefEmail");
+  const companyInput = form.querySelector("#briefCompany");
+  const websiteInput = form.querySelector("#briefWebsite");
+  const messageInput = form.querySelector("#briefMessage");
   const waBtn = form.querySelector("#briefSendWhatsappBtn");
-  const liveSummary = form.querySelector("#briefLiveSummary");
-
-  function syncLiveSummary() {
-    if (!liveSummary) return;
-    const services = serviceBtns
-      .filter((b) => b.classList.contains("is-selected"))
-      .map((b) => b.textContent.trim());
-    const budget =
-      budgetBtns.find((b) => b.classList.contains("is-selected"))?.textContent.trim() || "";
-    const timeline =
-      timelineBtns.find((b) => b.classList.contains("is-selected"))?.textContent.trim() || "";
-    const parts = [services.length ? services.join(" + ") : "Brand Identity", budget, timeline].filter(Boolean);
-    liveSummary.innerHTML = `<span class="brief-live-dot" aria-hidden="true"></span><span>${escapeHtml(parts.join("  ·  "))}</span>`;
-  }
 
   const motionServiceBtn = serviceBtns.find((b) =>
     (b.getAttribute("data-brief-service") || "").toLowerCase().includes("motion")
@@ -2883,7 +2780,6 @@ function initProjectBriefForm() {
       btn.classList.toggle("is-selected", next);
       btn.setAttribute("aria-pressed", String(next));
       syncMotionBudgetRule();
-      syncLiveSummary();
     });
   });
 
@@ -2896,24 +2792,17 @@ function initProjectBriefForm() {
         b.classList.toggle("is-selected", active);
         b.setAttribute("aria-pressed", String(active));
       });
-      syncLiveSummary();
     });
   });
 
-  // Single-select timeline
-  timelineBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      timelineBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle("is-selected", active);
-        b.setAttribute("aria-pressed", String(active));
-      });
-      syncLiveSummary();
+  // Clear invalid state on input
+  [firstNameInput, emailInput, messageInput].forEach((input) => {
+    input?.addEventListener("input", () => {
+      input.closest(".ob-field")?.classList.remove("is-invalid");
     });
   });
 
   syncMotionBudgetRule();
-  syncLiveSummary();
 
   function buildBriefText() {
     const services = serviceBtns
@@ -2922,33 +2811,46 @@ function initProjectBriefForm() {
     const budget =
       budgetBtns.find((b) => b.classList.contains("is-selected"))?.getAttribute("data-brief-budget") ||
       "Not specified";
-    const timeline =
-      timelineBtns.find((b) => b.classList.contains("is-selected"))?.getAttribute("data-brief-timeline") ||
-      "Flexible";
 
-    const name = nameInput?.value.trim() || "—";
-    const contact = contactInput?.value.trim() || "—";
-    const project = projectInput?.value.trim() || "—";
+    const fullName = [firstNameInput?.value.trim(), lastNameInput?.value.trim()].filter(Boolean).join(" ") || "—";
+    const emailVal = emailInput?.value.trim() || "—";
+    const companyVal = companyInput?.value.trim() || "—";
+    const websiteVal = websiteInput?.value.trim() || "—";
+    const messageVal = messageInput?.value.trim() || "—";
     const servicesLine = services.length ? services.join(", ") : "Brand Identity";
 
     return [
-      "Hi One Grain! Here is my project brief:",
+      "Hi One Grain! Here is my project inquiry:",
       "",
+      `• Name: ${fullName}`,
+      `• Email: ${emailVal}`,
+      `• Company: ${companyVal}`,
+      `• Website: ${websiteVal}`,
       `• Services: ${servicesLine}`,
       `• Estimated Budget: ${budget}`,
-      `• Timeline: ${timeline}`,
-      `• Name / Brand: ${name}`,
-      `• Contact: ${contact}`,
-      `• About the Project: ${project}`,
+      `• Message: ${messageVal}`,
     ].join("\n");
   }
 
-  function hasBasicInfo() {
-    const hasName = Boolean(nameInput?.value.trim());
-    const hasContact = Boolean(contactInput?.value.trim());
-    if (!hasName && !hasContact) {
-      showToast(t("briefValidationMsg") || "Please enter your name or contact info first.");
-      nameInput?.focus();
+  function validateRequired() {
+    let firstInvalid = null;
+    const checks = [
+      { el: firstNameInput, ok: Boolean(firstNameInput?.value.trim()) },
+      { el: emailInput, ok: Boolean(emailInput?.value.trim() && emailInput.value.includes("@")) },
+      { el: messageInput, ok: Boolean(messageInput?.value.trim()) },
+    ];
+    checks.forEach(({ el, ok }) => {
+      const wrap = el?.closest(".ob-field");
+      if (!ok) {
+        wrap?.classList.add("is-invalid");
+        if (!firstInvalid) firstInvalid = el;
+      } else {
+        wrap?.classList.remove("is-invalid");
+      }
+    });
+    if (firstInvalid) {
+      showToast("Please fill in the required fields (*).");
+      firstInvalid.focus();
       return false;
     }
     return true;
@@ -2956,11 +2858,11 @@ function initProjectBriefForm() {
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (!hasBasicInfo()) return;
+    if (!validateRequired()) return;
     const body = buildBriefText();
     const { email, emailSubject } = STUDIO_CONFIG.contact;
-    const brandName = nameInput?.value.trim();
-    const subject = brandName ? `${emailSubject} — ${brandName}` : emailSubject;
+    const companyOrName = companyInput?.value.trim() || firstNameInput?.value.trim();
+    const subject = companyOrName ? `${emailSubject} — ${companyOrName}` : emailSubject;
 
     try {
       await navigator.clipboard.writeText(body);
@@ -2968,7 +2870,7 @@ function initProjectBriefForm() {
       // Ignore clipboard permission errors
     }
 
-    showToast(t("briefSentToast") || "Project brief ready — opening email client");
+    showToast("Message ready — opening email client");
     window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 
@@ -3277,270 +3179,6 @@ function initStorePage() {
 }
 
 /* ================================
-   10f. 5-Tone Color Palette Library (palettes.html)
-   ================================ */
-function getHexLuminance(hex = "#000000") {
-  const clean = hex.replace("#", "").trim();
-  const full = clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean;
-  const num = parseInt(full, 16);
-  if (Number.isNaN(num)) return 0;
-  const toLin = (c) => {
-    const s = c / 255;
-    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
-  };
-  const r = toLin((num >> 16) & 255);
-  const g = toLin((num >> 8) & 255);
-  const b = toLin(num & 255);
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-
-function getContrastRatio(hexA, hexB) {
-  const l1 = getHexLuminance(hexA);
-  const l2 = getHexLuminance(hexB);
-  const bright = Math.max(l1, l2);
-  const dark = Math.min(l1, l2);
-  return (bright + 0.05) / (dark + 0.05);
-}
-
-function getRecommendedTextColor(bgHex, paletteColors = []) {
-  // Prefer the palette's own darkest or lightest tone if it passes strong WCAG AA/AAA (>= 6.5),
-  // otherwise use crisp #FFFFFF or #111111 for guaranteed readability.
-  const candidates = [paletteColors[0], paletteColors[paletteColors.length - 1], "#FFFFFF", "#111111"].filter(Boolean);
-  let best = "#FFFFFF";
-  let bestRatio = 0;
-
-  // First check palette's own tones for strong harmonious contrast
-  for (const cand of [paletteColors[0], paletteColors[paletteColors.length - 1]]) {
-    if (!cand || cand.toLowerCase() === bgHex.toLowerCase()) continue;
-    const ratio = getContrastRatio(bgHex, cand);
-    if (ratio >= 6.5 && ratio > bestRatio) {
-      bestRatio = ratio;
-      best = cand.toUpperCase();
-    }
-  }
-  if (bestRatio >= 6.5) return best;
-
-  // Fallback to pure white or near-black based on highest contrast
-  const whiteRatio = getContrastRatio(bgHex, "#FFFFFF");
-  const darkRatio = getContrastRatio(bgHex, "#111111");
-  return whiteRatio >= darkRatio ? "#FFFFFF" : "#111111";
-}
-
-function downloadFiveTonePng(palette) {
-  const W = 1200;
-  const H = 860;
-  const pad = 48;
-  const cardW = W - pad * 2;
-  const cardH = 620;
-  const colW = cardW / palette.colors.length;
-
-  const canvas = document.createElement("canvas");
-  canvas.width = W;
-  canvas.height = H;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(0, 0, W, H);
-
-  ctx.save();
-  ctx.beginPath();
-  if (ctx.roundRect) ctx.roundRect(pad, pad, cardW, cardH, 28);
-  else ctx.rect(pad, pad, cardW, cardH);
-  ctx.clip();
-
-  palette.colors.forEach((hex, idx) => {
-    const x = pad + idx * colW;
-    const textCol = getRecommendedTextColor(hex, palette.colors);
-    ctx.fillStyle = hex;
-    ctx.fillRect(x, pad, colW + 1, cardH);
-
-    ctx.fillStyle = textCol;
-    ctx.font = "700 26px -apple-system, BlinkMacSystemFont, Inter, sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText(hex.toUpperCase(), x + colW / 2, pad + cardH - 76);
-
-    ctx.font = "500 18px -apple-system, BlinkMacSystemFont, Inter, sans-serif";
-    ctx.globalAlpha = 0.85;
-    ctx.fillText(`Aa · Text ${textCol}`, x + colW / 2, pad + cardH - 42);
-    ctx.globalAlpha = 1;
-  });
-  ctx.restore();
-
-  ctx.textAlign = "left";
-  ctx.fillStyle = "#163300";
-  ctx.font = "700 36px -apple-system, BlinkMacSystemFont, Inter, sans-serif";
-  ctx.fillText(palette.name, pad, pad + cardH + 64);
-
-  ctx.fillStyle = "rgba(22, 51, 0, 0.52)";
-  ctx.font = "500 22px -apple-system, BlinkMacSystemFont, Inter, sans-serif";
-  ctx.fillText("5-Tone Brand Color Palette · theonegrain.com", pad, pad + cardH + 106);
-
-  const link = document.createElement("a");
-  link.download = `${palette.id}-palette.png`;
-  link.href = canvas.toDataURL("image/png");
-  link.click();
-  showToast(`Downloaded ${palette.name} PNG`);
-}
-
-function initPalettesPage() {
-  const grid = document.getElementById("palettesGrid");
-  const catsWrap = document.getElementById("paletteCategories");
-  const searchInput = document.getElementById("paletteSearchInput");
-  if (!grid || !BRAND_PALETTES?.length) return;
-
-  let activeCat = "all";
-  let query = "";
-
-  function buildWhatsappPaletteUrl(palette) {
-    const { whatsappNumber } = STUDIO_CONFIG.contact;
-    const codes = palette.colors.map((c) => c.toUpperCase()).join(", ");
-    const msg =
-      currentLang === "ku"
-        ? `سڵاو One Grain! ئەم کەڵەر پالێتەم هەڵبژاردووە بۆ براندەکەم:\n• ${palette.name}\n• ڕەنگەکان: ${codes}`
-        : currentLang === "ar"
-        ? `مرحباً One Grain! اخترت باليت الألوان هذا لعلامتي التجارية:\n• ${palette.name}\n• الألوان: ${codes}`
-        : `Hi One Grain! I love this 5-tone color palette for my brand:\n• ${palette.name}\n• Colors: ${codes}`;
-    return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
-  }
-
-  function renderCategories() {
-    if (!catsWrap) return;
-    const likedCount = getLikedPalettes().filter((id) => BRAND_PALETTES.some((p) => p.id === id)).length;
-    const cats = [
-      ...PALETTE_CATEGORIES,
-      ...(likedCount > 0 ? [{ id: "liked", label: `♥ Saved (${likedCount})` }] : []),
-    ];
-    catsWrap.innerHTML = cats
-      .map(
-        (c) => `
-      <button type="button" class="palettes-cat-pill${activeCat === c.id ? " is-active" : ""}" data-pal-cat="${escapeHtml(c.id)}" role="tab" aria-selected="${String(activeCat === c.id)}">
-        ${escapeHtml(c.label)}
-      </button>
-    `
-      )
-      .join("");
-
-    catsWrap.querySelectorAll("[data-pal-cat]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeCat = btn.getAttribute("data-pal-cat") || "all";
-        renderCategories();
-        renderGrid();
-      });
-    });
-  }
-
-  function renderGrid() {
-    const likedSet = new Set(getLikedPalettes());
-    const q = query.trim().toLowerCase();
-    const filtered = BRAND_PALETTES.filter((p) => {
-      if (activeCat === "liked" && !likedSet.has(p.id)) return false;
-      if (activeCat !== "all" && activeCat !== "liked" && p.category !== activeCat) return false;
-      if (!q) return true;
-      const hay = `${p.name} ${p.category} ${p.tags} ${p.colors.join(" ")}`.toLowerCase();
-      return hay.includes(q);
-    });
-
-    if (!filtered.length) {
-      grid.innerHTML = `<p class="palettes-empty">No palettes found matching "${escapeHtml(query.trim())}".</p>`;
-      return;
-    }
-
-    const textLabel = t("palettesTextHint") || "Text";
-    const sendLabel = t("palettesSendStudio") || "Send to One Grain ↗";
-
-    grid.innerHTML = filtered
-      .map((palette) => {
-        const isLiked = likedSet.has(palette.id);
-        const waUrl = buildWhatsappPaletteUrl(palette);
-        const stripsHtml = palette.colors
-          .map((hex) => {
-            const recText = getRecommendedTextColor(hex, palette.colors);
-            return `
-            <button type="button" class="pal-strip" style="background:${escapeHtml(hex)};color:${escapeHtml(recText)}" data-pal-copy="${escapeHtml(hex.toUpperCase())}" title="Copy ${escapeHtml(hex.toUpperCase())} · Recommended text: ${escapeHtml(recText)}">
-              <span class="pal-strip-hex">${escapeHtml(hex.toUpperCase())}</span>
-              <span class="pal-strip-text-guide">${escapeHtml(textLabel)}</span>
-            </button>
-          `;
-          })
-          .join("");
-
-        return `
-        <article class="pal-card" data-pal-id="${escapeHtml(palette.id)}">
-          <div class="pal-strips">${stripsHtml}</div>
-          <div class="pal-card-footer">
-            <div class="pal-card-info">
-              <h2 class="pal-card-name">${escapeHtml(palette.name)}</h2>
-              <span class="pal-card-cat">${escapeHtml(palette.category)} · 5 tones</span>
-            </div>
-            <div class="pal-card-actions">
-              <button type="button" class="pal-icon-btn pal-like-btn${isLiked ? " is-liked" : ""}" data-pal-like="${escapeHtml(palette.id)}" aria-label="Save ${escapeHtml(palette.name)}" aria-pressed="${String(isLiked)}" title="Save palette">
-                ${HEART_SVG}
-              </button>
-              <button type="button" class="pal-icon-btn" data-pal-download="${escapeHtml(palette.id)}" aria-label="Download ${escapeHtml(palette.name)} PNG" title="Download PNG">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              </button>
-              <a class="pal-send-btn" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(sendLabel)}</a>
-            </div>
-          </div>
-        </article>
-      `;
-      })
-      .join("");
-
-    grid.querySelectorAll("[data-pal-copy]").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const hex = btn.getAttribute("data-pal-copy");
-        if (!hex) return;
-        try {
-          await navigator.clipboard.writeText(hex);
-        } catch {
-          // ignore
-        }
-        const hexEl = btn.querySelector(".pal-strip-hex");
-        if (hexEl) {
-          const orig = hexEl.textContent;
-          hexEl.textContent = "Copied!";
-          setTimeout(() => {
-            hexEl.textContent = orig;
-          }, 900);
-        }
-        showToast(`Copied ${hex}`);
-      });
-    });
-
-    grid.querySelectorAll("[data-pal-like]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const id = btn.getAttribute("data-pal-like");
-        if (!id) return;
-        const liked = toggleLikedPalette(id);
-        btn.classList.toggle("is-liked", liked);
-        btn.setAttribute("aria-pressed", String(liked));
-        renderCategories();
-        if (activeCat === "liked") renderGrid();
-        showToast(liked ? "Palette saved" : "Removed from saved");
-      });
-    });
-
-    grid.querySelectorAll("[data-pal-download]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const id = btn.getAttribute("data-pal-download");
-        const pal = BRAND_PALETTES.find((p) => p.id === id);
-        if (pal) downloadFiveTonePng(pal);
-      });
-    });
-  }
-
-  searchInput?.addEventListener("input", () => {
-    query = searchInput.value;
-    renderGrid();
-  });
-
-  renderCategories();
-  renderGrid();
-}
-
-/* ================================
    10g. Standalone All Logo Motions Archive Page (motions.html)
    ================================ */
 function initMotionsArchivePage() {
@@ -3602,6 +3240,5 @@ initHeroLogoStrip();
 initLanguageSwitcher();
 initProjectBriefForm();
 initStorePage();
-initPalettesPage();
 syncFavoriteUI();
 initOpeningSequence();

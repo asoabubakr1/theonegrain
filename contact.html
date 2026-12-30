@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <!-- Google tag -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KCC9B2MX"></script>
@@ -32,10 +32,10 @@
   <link rel="mask-icon" href="./assets/logo-mark.svg?v=2" color="#163300" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=53" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=55" />
 </head>
-<body class="about-page contact-page">
+<body class="ob-page ob-contact-page">
   <!-- Clean Fixed Header -->
   <header class="topbar" id="topbar">
     <div class="topbar-inner">
@@ -44,13 +44,12 @@
       <span class="mobile-tagline" id="mobileTagline" aria-hidden="true">Brand Identity &amp; Motion</span>
 
       <nav class="topbar-nav" id="topbarNav" aria-label="Primary">
-        <a href="./index.html#work" class="nav-link" data-menu="work" data-page-transition data-i18n="navBrandIdentity">Brand Identity</a>
-        <a href="./index.html#motion" class="nav-link" data-menu="motion" data-page-transition data-i18n="navLogoMotion">Logo Motion</a>
-        <button type="button" class="nav-link" data-menu="portfolio" data-i18n="navLogoPortfolio">Logo Portfolio</button>
-        <a href="./store.html" class="nav-link" data-menu="store" data-page-transition data-i18n="navStore">Store</a>
-        <a href="./palettes.html" class="nav-link" data-page-transition data-i18n="navPalettes">Color Palette</a>
+        <a href="./index.html#work" class="nav-link" data-menu="work" data-page-transition>Brand Identity</a>
+        <a href="./index.html#motion" class="nav-link" data-menu="motion" data-page-transition>Logo Motion</a>
+        <button type="button" class="nav-link" data-menu="portfolio">Logo Portfolio</button>
+        <a href="./store.html" class="nav-link" data-menu="store" data-page-transition>Store</a>
         <span class="nav-divider" aria-hidden="true"></span>
-        <a href="./about.html" class="nav-link" data-menu="about" data-page-transition data-i18n="navAbout">About Us</a>
+        <a href="./about.html" class="nav-link" data-menu="about" data-page-transition>About Us</a>
       </nav>
 
       <div class="topbar-right">
@@ -66,15 +65,7 @@
           </svg>
           <span class="fav-badge" id="favBadge" hidden>0</span>
         </a>
-        <a href="./contact.html" class="nav-cta" aria-current="page" data-i18n="navContact">Contact</a>
-        <button type="button" class="icon-btn lang-toggle" id="langToggle" aria-label="Change language" aria-expanded="false" aria-controls="navCurtain">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9.5"/>
-            <path d="M2.5 12h19"/>
-            <path d="M12 2.5a14.5 14.5 0 0 1 0 19"/>
-            <path d="M12 2.5a14.5 14.5 0 0 0 0 19"/>
-          </svg>
-        </button>
+        <a href="./contact.html" class="nav-cta" aria-current="page">Contact</a>
         <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileSheet">
           <span></span>
           <span></span>
@@ -95,7 +86,7 @@
       <nav class="mobile-nav" aria-label="Mobile navigation">
         <div class="mobile-accordion" data-mobile-group="work">
           <button type="button" class="mobile-nav-item" aria-expanded="false">
-            <span data-i18n="navBrandIdentity">Brand Identity</span>
+            <span>Brand Identity</span>
             <span class="mobile-chevron" aria-hidden="true"></span>
           </button>
           <div class="mobile-sublist" id="mobileWorkList" hidden></div>
@@ -103,7 +94,7 @@
 
         <div class="mobile-accordion" data-mobile-group="motion">
           <button type="button" class="mobile-nav-item" aria-expanded="false">
-            <span data-i18n="navLogoMotion">Logo Motion</span>
+            <span>Logo Motion</span>
             <span class="mobile-chevron" aria-hidden="true"></span>
           </button>
           <div class="mobile-sublist" id="mobileMotionList" hidden></div>
@@ -111,29 +102,24 @@
 
         <div class="mobile-accordion" data-mobile-group="portfolio">
           <button type="button" class="mobile-nav-item" aria-expanded="false">
-            <span data-i18n="navLogoPortfolio">Logo Portfolio</span>
+            <span>Logo Portfolio</span>
             <span class="mobile-chevron" aria-hidden="true"></span>
           </button>
           <div class="mobile-sublist" id="mobilePortfolioList" hidden></div>
         </div>
 
         <a href="./store.html" class="mobile-nav-item" data-page-transition>
-          <span data-i18n="navStore">Store</span>
-          <span class="mobile-arrow" aria-hidden="true">↗</span>
-        </a>
-
-        <a href="./palettes.html" class="mobile-nav-item" data-page-transition>
-          <span data-i18n="navPalettes">Color Palette</span>
+          <span>Store</span>
           <span class="mobile-arrow" aria-hidden="true">↗</span>
         </a>
 
         <a href="./about.html" class="mobile-nav-item" data-page-transition>
-          <span data-i18n="navAbout">About Us</span>
+          <span>About Us</span>
           <span class="mobile-arrow" aria-hidden="true">↗</span>
         </a>
 
         <a href="./contact.html" class="mobile-nav-item is-current" aria-current="page" data-close-mobile>
-          <span data-i18n="navContact">Contact</span>
+          <span>Contact</span>
           <span class="mobile-arrow" aria-hidden="true">↗</span>
         </a>
       </nav>
@@ -147,150 +133,116 @@
     </div>
   </div>
 
-  <main id="top" class="about-main">
-    <section class="about-hero contact-hero">
-      <div class="about-inner">
-        <p class="intro-eyebrow" data-i18n="contactEyebrow">theonegrain.com · Contact</p>
-        <h1 class="intro-headline" data-i18n-html="contactHeadline">
-          Let’s build your<br />
-          next brand together
-        </h1>
-        <p class="intro-copy about-lead" data-i18n="contactLead">
-          Reach out directly for brand identity, logo motion, or complete visual systems. Global, remote worldwide — fast and direct communication with the studio.
+  <main id="top" class="ob-main">
+    <section class="ob-contact ob-grid" aria-label="Contact One Grain">
+      <div class="ob-contact__left">
+        <h1 class="ob-display">Let’s build your brand</h1>
+        <p class="ob-contact__direct">
+          Prefer email? Write to <a data-channel="email" id="obDirectEmail">asoabubakr@icloud.com</a>
         </p>
+
+        <div class="ob-contact__channels" aria-label="Direct channels">
+          <a data-channel="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+          <a data-channel="telegram" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+          <a data-channel="instagram" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        </div>
+
+        <div class="ob-contact__payments">
+          <span class="ob-contact__payments-label">Accepted Payments</span>
+          <div class="payment-logos-row" aria-label="Accepted payment methods">
+            <span class="payment-logo-pill payment-logo-pill--fib" title="First Iraqi Bank (FIB)" aria-label="First Iraqi Bank FIB">
+              <svg viewBox="0 0 56 20" aria-hidden="true">
+                <circle cx="10" cy="10" r="5.2" fill="#00A88F"/>
+                <text x="35" y="14.5" text-anchor="middle" fill="#0B2E3C" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-weight="800" font-size="13" letter-spacing="0.4">FIB</text>
+              </svg>
+            </span>
+            <span class="payment-logo-pill payment-logo-pill--qicard" title="Qi Card Iraq" aria-label="Qi Card">
+              <svg viewBox="0 0 74 20" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="4" fill="#F7941D"/>
+                <text x="12" y="13.5" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-weight="800" font-size="10">Qi</text>
+                <text x="48" y="14" text-anchor="middle" fill="#1D2B44" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-weight="700" font-size="11">Card</text>
+              </svg>
+            </span>
+            <span class="payment-logo-pill payment-logo-pill--apple" title="Apple Pay" aria-label="Apple Pay">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>
+              <span>Pay</span>
+            </span>
+            <span class="payment-logo-pill payment-logo-pill--visa" title="Visa" aria-label="Visa">
+              <svg viewBox="0 0 60 20" aria-hidden="true">
+                <text x="50%" y="15" text-anchor="middle" fill="#1A1F71" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-weight="900" font-style="italic" font-size="16" letter-spacing="-0.5">VISA</text>
+              </svg>
+            </span>
+            <span class="payment-logo-pill payment-logo-pill--mc" title="Mastercard" aria-label="Mastercard">
+              <svg viewBox="0 0 38 24" aria-hidden="true">
+                <circle cx="14" cy="12" r="8.5" fill="#EB001B"/>
+                <circle cx="24" cy="12" r="8.5" fill="#F79E1B" fill-opacity="0.9"/>
+              </svg>
+            </span>
+          </div>
+        </div>
       </div>
-    </section>
 
-    <section class="brief-section" aria-label="Project inquiry form">
-      <div class="about-inner">
-        <form class="brief-card" id="projectBriefForm" novalidate>
-          <div class="brief-head">
-            <p class="brief-eyebrow" data-i18n="briefEyebrow">Project Brief</p>
-            <h2 class="brief-title" data-i18n="briefTitle">Tell us about your project</h2>
-          </div>
+      <div class="ob-contact__right">
+        <form class="ob-form" id="projectBriefForm" novalidate>
+          <label class="ob-field">
+            <span class="ob-field__label">First name *</span>
+            <input type="text" class="ob-field__input" id="briefFirstName" name="first_name" autocomplete="given-name" required />
+          </label>
 
-          <div class="brief-group">
-            <p class="brief-label"><span class="brief-step-badge">1</span><span data-i18n="briefServicesLabel">Services Needed (select one or more)</span></p>
-            <div class="brief-pills" role="group" aria-label="Services Needed">
-              <button type="button" class="brief-pill is-selected" data-brief-service="Brand Identity" aria-pressed="true" data-i18n="briefSvcIdentity">Brand Identity</button>
-              <button type="button" class="brief-pill" data-brief-service="Logo Design" aria-pressed="false" data-i18n="briefSvcLogo">Logo Design</button>
-              <button type="button" class="brief-pill" data-brief-service="Logo Motion (Optional Add-on)" aria-pressed="false" data-i18n="briefSvcMotion">Logo Motion (Optional Add-on)</button>
-              <button type="button" class="brief-pill" data-brief-service="Brand Guidelines" aria-pressed="false" data-i18n="briefSvcGuidelines">Brand Guidelines</button>
+          <label class="ob-field">
+            <span class="ob-field__label">Last name</span>
+            <input type="text" class="ob-field__input" id="briefLastName" name="last_name" autocomplete="family-name" />
+          </label>
+
+          <label class="ob-field">
+            <span class="ob-field__label">Email *</span>
+            <input type="email" class="ob-field__input" id="briefEmail" name="email" autocomplete="email" required />
+          </label>
+
+          <label class="ob-field">
+            <span class="ob-field__label">Company name</span>
+            <input type="text" class="ob-field__input" id="briefCompany" name="company" autocomplete="organization" />
+          </label>
+
+          <label class="ob-field ob-field--full">
+            <span class="ob-field__label">Website link</span>
+            <input type="url" class="ob-field__input" id="briefWebsite" name="website" placeholder="https://" />
+          </label>
+
+          <div class="ob-form__pkg">
+            <p class="ob-form__pkg-label">What do you need?</p>
+            <div class="ob-chips" role="group" aria-label="What do you need?">
+              <button type="button" class="ob-chip is-selected" data-brief-service="Brand Identity" aria-pressed="true">Brand identity</button>
+              <button type="button" class="ob-chip" data-brief-service="Logo Design" aria-pressed="false">Logo design</button>
+              <button type="button" class="ob-chip" data-brief-service="Logo Motion (Optional Add-on)" aria-pressed="false">Logo motion</button>
+              <button type="button" class="ob-chip" data-brief-service="Brand Guidelines" aria-pressed="false">Brand guidelines</button>
+              <button type="button" class="ob-chip" data-brief-service="Not sure yet" aria-pressed="false">Not sure yet</button>
             </div>
           </div>
 
-          <div class="brief-group">
-            <p class="brief-label"><span class="brief-step-badge">2</span><span data-i18n="briefBudgetLabel">Estimated Budget</span></p>
-            <div class="brief-pills" role="radiogroup" aria-label="Estimated Budget">
-              <button type="button" class="brief-pill" data-brief-budget="$300 – $600" aria-pressed="false">$300 – $600</button>
-              <button type="button" class="brief-pill is-selected" data-brief-budget="$600 – $1,200" aria-pressed="true">$600 – $1,200</button>
-              <button type="button" class="brief-pill" data-brief-budget="$1,200 – $2,500" aria-pressed="false">$1,200 – $2,500</button>
-              <button type="button" class="brief-pill" data-brief-budget="$2,500+" aria-pressed="false">$2,500+</button>
+          <div class="ob-form__pkg ob-form__pkg--compact">
+            <p class="ob-form__pkg-label">Estimated budget</p>
+            <div class="ob-chips" role="radiogroup" aria-label="Estimated budget">
+              <button type="button" class="ob-chip" data-brief-budget="$300 – $600" aria-pressed="false">$300 – $600</button>
+              <button type="button" class="ob-chip is-selected" data-brief-budget="$600 – $1,200" aria-pressed="true">$600 – $1,200</button>
+              <button type="button" class="ob-chip" data-brief-budget="$1,200 – $2,500" aria-pressed="false">$1,200 – $2,500</button>
+              <button type="button" class="ob-chip" data-brief-budget="$2,500+" aria-pressed="false">$2,500+</button>
             </div>
           </div>
 
-          <div class="brief-group">
-            <p class="brief-label"><span class="brief-step-badge">3</span><span data-i18n="briefTimelineLabel">Preferred Timeline</span></p>
-            <div class="brief-pills" role="radiogroup" aria-label="Preferred Timeline">
-              <button type="button" class="brief-pill" data-brief-timeline="Urgent (1–2 Weeks)" aria-pressed="false" data-i18n="briefTimeUrgent">Urgent (1–2 Weeks)</button>
-              <button type="button" class="brief-pill is-selected" data-brief-timeline="Standard (3–4 Weeks)" aria-pressed="true" data-i18n="briefTimeStandard">Standard (3–4 Weeks)</button>
-              <button type="button" class="brief-pill" data-brief-timeline="Flexible" aria-pressed="false" data-i18n="briefTimeFlexible">Flexible</button>
-            </div>
-          </div>
+          <label class="ob-field ob-field--full">
+            <span class="ob-field__label">Message *</span>
+            <textarea class="ob-field__input ob-field__textarea" id="briefMessage" name="message" rows="6" required></textarea>
+          </label>
 
-          <div class="brief-group">
-            <p class="brief-label"><span class="brief-step-badge">4</span><span data-i18n="briefDetailsLabel">Your Details</span></p>
-            <div class="brief-fields-row">
-              <input type="text" class="brief-input" id="briefName" autocomplete="name" placeholder="Name / Brand Name" data-i18n-placeholder="briefNamePlaceholder" />
-              <input type="text" class="brief-input" id="briefContact" autocomplete="email" placeholder="Email or WhatsApp" data-i18n-placeholder="briefContactPlaceholder" />
-            </div>
-            <textarea class="brief-input brief-textarea" id="briefProject" rows="3" placeholder="Tell us briefly about your project..." data-i18n-placeholder="briefProjectPlaceholder"></textarea>
-          </div>
-
-          <div class="brief-live-summary" id="briefLiveSummary" aria-live="polite"></div>
-
-          <div class="brief-actions">
-            <button type="submit" class="brief-submit-btn brief-submit-btn--primary" id="briefSendEmailBtn" data-i18n="briefSendBtn">Send Project Brief ↗</button>
-            <button type="button" class="brief-submit-btn brief-submit-btn--secondary" id="briefSendWhatsappBtn" data-i18n="briefWhatsappBtn">Send via WhatsApp ↗</button>
-          </div>
-
-          <div class="brief-payments-bar">
-            <span class="brief-payments-label" data-i18n="briefPaymentsLabel">Accepted Payments</span>
-            <div class="payment-logos-row" aria-label="Accepted payment methods">
-              <span class="payment-logo-pill payment-logo-pill--fib" title="First Iraqi Bank (FIB)" aria-label="First Iraqi Bank FIB">
-                <svg viewBox="0 0 56 20" aria-hidden="true">
-                  <circle cx="10" cy="10" r="5.2" fill="#00A88F"/>
-                  <text x="35" y="14.5" text-anchor="middle" fill="#0B2E3C" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-weight="800" font-size="13" letter-spacing="0.4">FIB</text>
-                </svg>
-              </span>
-              <span class="payment-logo-pill payment-logo-pill--qicard" title="Qi Card Iraq" aria-label="Qi Card">
-                <svg viewBox="0 0 74 20" aria-hidden="true">
-                  <rect x="2" y="3" width="20" height="14" rx="4" fill="#F7941D"/>
-                  <text x="12" y="13.5" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-weight="800" font-size="10">Qi</text>
-                  <text x="48" y="14" text-anchor="middle" fill="#1D2B44" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-weight="700" font-size="11">Card</text>
-                </svg>
-              </span>
-              <span class="payment-logo-pill payment-logo-pill--apple" title="Apple Pay" aria-label="Apple Pay">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>
-                <span>Pay</span>
-              </span>
-              <span class="payment-logo-pill payment-logo-pill--visa" title="Visa" aria-label="Visa">
-                <svg viewBox="0 0 60 20" aria-hidden="true">
-                  <text x="50%" y="15" text-anchor="middle" fill="#1A1F71" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-weight="900" font-style="italic" font-size="16" letter-spacing="-0.5">VISA</text>
-                </svg>
-              </span>
-              <span class="payment-logo-pill payment-logo-pill--mc" title="Mastercard" aria-label="Mastercard">
-                <svg viewBox="0 0 38 24" aria-hidden="true">
-                  <circle cx="14" cy="12" r="8.5" fill="#EB001B"/>
-                  <circle cx="24" cy="12" r="8.5" fill="#F79E1B" fill-opacity="0.9"/>
-                </svg>
-              </span>
+          <div class="ob-form__footer">
+            <p class="ob-form__note">* Required fields</p>
+            <div class="ob-form__actions">
+              <button type="submit" class="ob-btn ob-btn--dark" id="briefSendEmailBtn">Send message</button>
+              <button type="button" class="ob-btn ob-btn--light" id="briefSendWhatsappBtn">Send via WhatsApp ↗</button>
             </div>
           </div>
         </form>
-      </div>
-    </section>
-
-    <section class="about-details contact-direct-section" aria-label="Direct contact channels">
-      <div class="about-inner">
-        <p class="contact-direct-heading" data-i18n="briefDirectHeading">Or reach out directly</p>
-      </div>
-      <div class="about-inner contact-grid">
-        <a class="contact-card" data-channel="whatsapp" target="_blank" rel="noopener noreferrer">
-          <div class="contact-card-top">
-            <span class="contact-card-index">01</span>
-            <span class="contact-card-arrow" aria-hidden="true">↗</span>
-          </div>
-          <h2 class="contact-card-title">WhatsApp</h2>
-          <p class="contact-card-desc" data-i18n="contactWhatsappDesc">Fastest way to start a conversation, share references, or discuss timelines.</p>
-        </a>
-
-        <a class="contact-card" data-channel="telegram" target="_blank" rel="noopener noreferrer">
-          <div class="contact-card-top">
-            <span class="contact-card-index">02</span>
-            <span class="contact-card-arrow" aria-hidden="true">↗</span>
-          </div>
-          <h2 class="contact-card-title">Telegram</h2>
-          <p class="contact-card-desc" data-i18n="contactTelegramDesc">Direct studio chat for quick project briefs, logo motion previews, and files.</p>
-        </a>
-
-        <a class="contact-card" data-channel="instagram" target="_blank" rel="noopener noreferrer">
-          <div class="contact-card-top">
-            <span class="contact-card-index">03</span>
-            <span class="contact-card-arrow" aria-hidden="true">↗</span>
-          </div>
-          <h2 class="contact-card-title">Instagram</h2>
-          <p class="contact-card-desc" data-i18n="contactInstagramDesc">Follow our latest brand identities, logo motion drops, and studio work.</p>
-        </a>
-
-        <a class="contact-card" data-channel="email" id="contactEmailCard">
-          <div class="contact-card-top">
-            <span class="contact-card-index">04</span>
-            <span class="contact-card-arrow" aria-hidden="true">↗</span>
-          </div>
-          <h2 class="contact-card-title">Email</h2>
-          <p class="contact-card-desc" data-i18n="contactEmailDesc">Send your full project scope, deck, or proposal directly to our studio inbox.</p>
-        </a>
       </div>
     </section>
   </main>
@@ -303,8 +255,8 @@
       <div class="footer-bottom">
         <div class="footer-links-wrap">
           <div class="footer-link-col">
-            <a href="./index.html#work" data-page-transition data-i18n="navBrandIdentity">Brand Identity</a>
-            <a href="./index.html#motion" data-page-transition data-i18n="navLogoMotion">Logo Motion</a>
+            <a href="./index.html#work" data-page-transition>Brand Identity</a>
+            <a href="./index.html#motion" data-page-transition>Logo Motion</a>
           </div>
           <div class="footer-link-col">
             <a data-channel="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -319,17 +271,17 @@
         <div class="footer-legal-left">
           <p class="footer-copyright">©2026 theonegrain.com</p>
           <nav class="footer-legal-links" aria-label="Legal">
-            <a href="./privacy.html" data-page-transition data-i18n="footerPrivacy">Privacy Policy</a>
-            <a href="./legal.html" data-page-transition data-i18n="footerLegal">Legal &amp; Copyright</a>
+            <a href="./privacy.html" data-page-transition>Privacy Policy</a>
+            <a href="./legal.html" data-page-transition>Legal &amp; Copyright</a>
           </nav>
         </div>
-        <div class="footer-lang-picker" id="footerLangBar" aria-label="Language switcher"></div>
+        <div class="footer-lang-picker" id="footerLangBar" aria-label="Social link"></div>
       </div>
     </div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./app.js?v=54"></script>
+  <script type="module" src="./app.js?v=56"></script>
 </body>
 </html>
